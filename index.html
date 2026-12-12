@@ -120,6 +120,10 @@
       opacity: 0;
       pointer-events: none;
     }
+    .kpi-label { font-size: clamp(0.75rem, 0.55vw + 0.48rem, 1.15rem); }
+    .kpi-value { font-size: clamp(2rem, 2.2vw + 0.65rem, 3.85rem); }
+    .kpi-hotspot-value { font-size: clamp(1.5rem, 1.65vw + 0.55rem, 3rem); }
+    .kpi-badge { font-size: clamp(0.72rem, 0.5vw + 0.42rem, 1.05rem); }
   </style>
 </head>
 <body class="min-h-screen bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-200 antialiased relative intro-active">
@@ -218,63 +222,63 @@
     <section class="shrink-0 grid grid-cols-2 lg:grid-cols-4 gap-3">
       <div style="--delay: 240ms; --glow-color: rgba(99, 102, 241, 0.55);" class="ops-reveal glass-glow-card bg-white/70 dark:bg-slate-900/45 backdrop-blur-xl border border-white/30 dark:border-white/5 rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.28)] px-4 py-3 flex items-center justify-between gap-2">
         <div class="min-w-0">
-          <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 block">Accidents (Month)</span>
-          <div class="flex items-baseline gap-2 mt-1">
-            <span id="kpi-total" class="text-3xl sm:text-4xl xl:text-5xl font-black tabular-nums text-slate-900 dark:text-white leading-none">0</span>
-            <span id="kpi-today-badge" class="text-xs sm:text-sm font-bold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">0 today</span>
+          <span class="kpi-label font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 block">Accidents (Month)</span>
+          <div class="flex items-baseline gap-2.5 mt-1">
+            <span id="kpi-total" class="kpi-value font-black tabular-nums text-slate-900 dark:text-white leading-none">0</span>
+            <span id="kpi-today-badge" class="kpi-badge font-bold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">0 today</span>
           </div>
         </div>
-        <span class="w-9 h-9 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
-          <i data-lucide="car" class="w-5 h-5"></i>
+        <span class="w-10 h-10 xl:w-12 xl:h-12 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+          <i data-lucide="car" class="w-5 h-5 xl:w-6 xl:h-6"></i>
         </span>
       </div>
 
       <div style="--delay: 140ms; --glow-color: rgba(244, 63, 94, 0.55);" class="ops-reveal glass-glow-card bg-white/70 dark:bg-slate-900/45 backdrop-blur-xl border border-white/30 dark:border-white/5 rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.28)] px-4 py-3 flex items-center justify-between gap-2">
         <div class="min-w-0">
-          <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 block">People Injured</span>
-          <div class="flex items-baseline gap-2 mt-1">
-            <span id="kpi-injured" class="text-3xl sm:text-4xl xl:text-5xl font-black tabular-nums text-slate-900 dark:text-white leading-none">0</span>
-            <span id="kpi-serious-badge" class="text-xs sm:text-sm font-bold px-2.5 py-0.5 rounded-full bg-rose-500/10 text-rose-600 dark:text-rose-400">0 serious/fatal</span>
+          <span class="kpi-label font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 block">People Injured</span>
+          <div class="flex items-baseline gap-2.5 mt-1">
+            <span id="kpi-injured" class="kpi-value font-black tabular-nums text-slate-900 dark:text-white leading-none">0</span>
+            <span id="kpi-serious-badge" class="kpi-badge font-bold px-2.5 py-0.5 rounded-full bg-rose-500/10 text-rose-600 dark:text-rose-400">0 serious/fatal</span>
           </div>
         </div>
-        <span class="w-9 h-9 rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
-          <i data-lucide="heart-pulse" class="w-5 h-5"></i>
+        <span class="w-10 h-10 xl:w-12 xl:h-12 rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+          <i data-lucide="heart-pulse" class="w-5 h-5 xl:w-6 xl:h-6"></i>
         </span>
       </div>
 
       <div style="--delay: 340ms; --glow-color: rgba(14, 165, 233, 0.55);" class="ops-reveal glass-glow-card bg-white/70 dark:bg-slate-900/45 backdrop-blur-xl border border-white/30 dark:border-white/5 rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.28)] px-4 py-3 flex items-center justify-between gap-2">
         <div class="min-w-0">
-          <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 block">Vehicles Involved</span>
-          <div class="flex items-baseline gap-2 mt-1">
-            <span id="kpi-vehicles" class="text-3xl sm:text-4xl xl:text-5xl font-black tabular-nums text-slate-900 dark:text-white leading-none">0</span>
-            <span class="text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400">this month</span>
+          <span class="kpi-label font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 block">Vehicles Involved</span>
+          <div class="flex items-baseline gap-2.5 mt-1">
+            <span id="kpi-vehicles" class="kpi-value font-black tabular-nums text-slate-900 dark:text-white leading-none">0</span>
+            <span class="kpi-badge font-semibold text-slate-500 dark:text-slate-400">this month</span>
           </div>
         </div>
-        <span class="w-9 h-9 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
-          <i data-lucide="bike" class="w-5 h-5"></i>
+        <span class="w-10 h-10 xl:w-12 xl:h-12 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
+          <i data-lucide="bike" class="w-5 h-5 xl:w-6 xl:h-6"></i>
         </span>
       </div>
 
       <div style="--delay: 440ms; --glow-color: rgba(245, 158, 11, 0.55);" class="ops-reveal glass-glow-card bg-white/70 dark:bg-slate-900/45 backdrop-blur-xl border border-white/30 dark:border-white/5 rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.28)] px-4 py-3 flex items-center justify-between gap-2">
         <div class="min-w-0">
-          <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 block">Top Hotspot Zone</span>
-          <div class="flex items-baseline gap-2 mt-1">
-            <span id="kpi-hotspot" class="text-2xl sm:text-3xl xl:text-4xl font-black text-slate-900 dark:text-white truncate leading-none">--</span>
-            <span id="kpi-hotspot-pct" class="text-xs sm:text-sm font-bold px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400">0%</span>
+          <span class="kpi-label font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 block">Top Hotspot Zone</span>
+          <div class="flex items-baseline gap-2.5 mt-1">
+            <span id="kpi-hotspot" class="kpi-hotspot-value font-black text-slate-900 dark:text-white truncate leading-none">--</span>
+            <span id="kpi-hotspot-pct" class="kpi-badge font-bold px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400">0%</span>
           </div>
         </div>
-        <span class="w-9 h-9 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
-          <i data-lucide="map-pin" class="w-5 h-5"></i>
+        <span class="w-10 h-10 xl:w-12 xl:h-12 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+          <i data-lucide="map-pin" class="w-5 h-5 xl:w-6 xl:h-6"></i>
         </span>
       </div>
     </section>
 
-    <!-- Main Auto-Fit Grid: Rotating Left Panel (4 cols) + Full-Height Custom Malé Map (8 cols) -->
+    <!-- Main Auto-Fit Grid: Charts (Left, 4 cols) + Custom Malé Map (Right, 8 cols) -->
     <section class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-3">
-      <!-- Left: Rotates every 10s between Driver/Vehicle Charts & Duty Debrief Stats (4 columns) -->
+      <!-- Left: Rotates every 15s across 3 chart pairs (4 columns) -->
       <div id="left-rotator-container" class="relative lg:col-span-4 min-h-0">
         <!-- Slide 1: Driver Age & Gender Pyramid + Top Vehicle Models (Unchanged) -->
-        <div id="left-slide-charts" class="lg:absolute lg:inset-0 grid grid-cols-1 lg:grid-rows-2 gap-3 min-h-0 transition-opacity duration-700 ease-in-out opacity-100 pointer-events-auto z-10">
+        <div id="left-slide-1" class="lg:absolute lg:inset-0 grid grid-cols-1 lg:grid-rows-2 gap-3 min-h-0 transition-opacity duration-700 ease-in-out opacity-100 pointer-events-auto z-10">
           <!-- Driver Age Group & Gender Pyramid -->
           <div style="--delay: 540ms; --glow-color: rgba(96, 165, 250, 0.45);" class="ops-reveal glass-glow-card bg-white/70 dark:bg-slate-900/45 backdrop-blur-xl border border-white/30 dark:border-white/5 rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.28)] p-4 shadow-sm flex flex-col min-h-[230px] lg:min-h-0">
             <div class="flex items-center justify-between mb-2 shrink-0">
@@ -301,32 +305,57 @@
           </div>
         </div>
 
-        <!-- Slide 2: Duty Debrief Visual Stats & Zone Breakdown -->
-        <div id="left-slide-debrief" class="hidden lg:grid lg:absolute lg:inset-0 grid-cols-1 lg:grid-rows-2 gap-3 min-h-0 transition-opacity duration-700 ease-in-out opacity-0 pointer-events-none z-0">
-          <!-- Top Card: Duty Debrief Summary & Comparison Chart -->
-          <div style="--glow-color: rgba(99, 102, 241, 0.5);" class="glass-glow-card bg-white/70 dark:bg-slate-900/45 backdrop-blur-xl border border-white/30 dark:border-white/5 rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.28)] p-4 flex flex-col min-h-[230px] lg:min-h-0">
-            <div class="flex items-center justify-between gap-2 mb-2 shrink-0">
-              <div class="flex items-center gap-2">
-                <span class="w-7 h-7 rounded-lg bg-indigo-500/15 text-indigo-500 dark:text-indigo-300 flex items-center justify-center shrink-0">
-                  <i data-lucide="clipboard-list" class="w-4 h-4"></i>
-                </span>
-                <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Duty Debrief</h2>
-              </div>
-              <div class="flex items-center gap-3 text-xs font-bold">
-                <span class="inline-flex items-center gap-1 text-sky-500"><span class="w-2 h-2 rounded-full bg-sky-400"></span>Mal&eacute;</span>
-                <span class="inline-flex items-center gap-1 text-indigo-400"><span class="w-2 h-2 rounded-full bg-indigo-400"></span>Bridge</span>
-              </div>
+        <!-- Slide 2: Accidents Per Day (Past 7 Days) + Accident Types -->
+        <div id="left-slide-2" class="hidden lg:grid lg:absolute lg:inset-0 grid-cols-1 lg:grid-rows-2 gap-3 min-h-0 transition-opacity duration-700 ease-in-out opacity-0 pointer-events-none z-0">
+          <!-- Accidents Per Day (Past 7 Days) -->
+          <div style="--glow-color: rgba(56, 189, 248, 0.5);" class="glass-glow-card bg-white/70 dark:bg-slate-900/45 backdrop-blur-xl border border-white/30 dark:border-white/5 rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.28)] p-4 shadow-sm flex flex-col min-h-[230px] lg:min-h-0">
+            <div class="flex items-center justify-between mb-2 shrink-0">
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Accidents Per Day</h2>
+              <span class="text-xs sm:text-sm font-semibold px-2.5 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Past 7 Days</span>
             </div>
-            <div id="debrief-summary-strip" class="grid grid-cols-3 gap-2 mb-2 shrink-0"></div>
             <div class="relative flex-1 min-h-0">
-              <canvas id="debriefChart"></canvas>
+              <canvas id="dailyTrendChart"></canvas>
             </div>
           </div>
 
-          <!-- Bottom Card: Zone Breakdown & Tow / Other Strip -->
-          <div style="--glow-color: rgba(56, 189, 248, 0.5);" class="glass-glow-card bg-white/70 dark:bg-slate-900/45 backdrop-blur-xl border border-white/30 dark:border-white/5 rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.28)] p-3.5 flex flex-col gap-2 min-h-[220px] lg:min-h-0">
-            <div id="debrief-split-body" class="flex-1 min-h-0 grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
-            <div id="debrief-other-strip" class="shrink-0 flex flex-wrap items-center gap-x-3 gap-y-1 pt-1.5 border-t border-slate-200/60 dark:border-white/10 text-[11px] font-semibold text-slate-600 dark:text-slate-300"></div>
+          <!-- Accident Types (Collision Pairs) -->
+          <div style="--glow-color: rgba(99, 102, 241, 0.5);" class="glass-glow-card bg-white/70 dark:bg-slate-900/45 backdrop-blur-xl border border-white/30 dark:border-white/5 rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.28)] p-4 shadow-sm flex flex-col min-h-[220px] lg:min-h-0">
+            <div class="flex items-center justify-between mb-2 shrink-0">
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Accident Types</h2>
+              <span class="text-xs sm:text-sm font-semibold px-2.5 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">This Month</span>
+            </div>
+            <div class="relative flex-1 min-h-0">
+              <canvas id="collisionTypeChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3: Peak Accident Times (Past 7 Days) + Duty Shift Lines (Past 7 Days) -->
+        <div id="left-slide-3" class="hidden lg:grid lg:absolute lg:inset-0 grid-cols-1 lg:grid-rows-2 gap-3 min-h-0 transition-opacity duration-700 ease-in-out opacity-0 pointer-events-none z-0">
+          <!-- Peak Accident Times -->
+          <div style="--glow-color: rgba(14, 165, 233, 0.55);" class="glass-glow-card bg-white/70 dark:bg-slate-900/45 backdrop-blur-xl border border-white/30 dark:border-white/5 rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.28)] p-4 shadow-sm flex flex-col min-h-[230px] lg:min-h-0">
+            <div class="flex items-center justify-between mb-2 shrink-0">
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Peak Accident Times</h2>
+              <span class="text-xs sm:text-sm font-semibold px-2.5 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Past 7 Days</span>
+            </div>
+            <div class="relative flex-1 min-h-0">
+              <canvas id="peakTimeChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Accidents by Duty (Night / Morning / Evening) -->
+          <div style="--glow-color: rgba(129, 140, 248, 0.5);" class="glass-glow-card bg-white/70 dark:bg-slate-900/45 backdrop-blur-xl border border-white/30 dark:border-white/5 rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.28)] p-4 shadow-sm flex flex-col min-h-[220px] lg:min-h-0">
+            <div class="flex items-center justify-between gap-2 mb-2 shrink-0">
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Accidents by Duty</h2>
+              <div class="flex items-center gap-2.5 text-xs sm:text-sm font-bold">
+                <span class="inline-flex items-center gap-1 text-indigo-400"><span class="w-2 h-2 rounded-full bg-indigo-400"></span>Night</span>
+                <span class="inline-flex items-center gap-1 text-sky-400"><span class="w-2 h-2 rounded-full bg-sky-400"></span>Morning</span>
+                <span class="inline-flex items-center gap-1 text-pink-400"><span class="w-2 h-2 rounded-full bg-pink-400"></span>Evening</span>
+              </div>
+            </div>
+            <div class="relative flex-1 min-h-0">
+              <canvas id="dutyShiftChart"></canvas>
+            </div>
           </div>
         </div>
       </div>
@@ -491,32 +520,6 @@ function doPost(e) {
       </div>
     </div>
 
-    <!-- Duty Debrief (WhatsApp Paste) -->
-    <div class="bg-white/70 dark:bg-slate-900/45 backdrop-blur-xl border border-white/30 dark:border-white/5 rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.28)] p-4 shadow-sm space-y-3">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
-          <i data-lucide="clipboard-list" class="w-4 h-4 text-sky-500"></i>
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">Duty Debrief (WhatsApp Paste)</span>
-          <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Auto-parses Dhivehi &amp; English counts onto /ops</span>
-        </div>
-        <div class="flex items-center gap-2">
-          <button id="debrief-clear-btn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors">Clear</button>
-          <button id="debrief-submit-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white shadow-sm transition-colors">
-            <i data-lucide="send" class="w-3.5 h-3.5"></i>
-            <span>Publish to /ops</span>
-          </button>
-        </div>
-      </div>
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
-        <div class="lg:col-span-6">
-          <textarea id="debrief-paste-input" rows="7" placeholder="Paste WhatsApp Duty Debrief message here..." class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500 leading-relaxed"></textarea>
-        </div>
-        <div id="debrief-parse-preview" class="lg:col-span-6 p-3 rounded-xl bg-slate-100/70 dark:bg-slate-950/50 border border-slate-200/80 dark:border-white/5 text-xs space-y-2">
-          <p class="text-slate-500 dark:text-slate-400">Paste a debrief message to preview extracted numbers.</p>
-        </div>
-      </div>
-    </div>
-
     <!-- Accident Input Form -->
     <form id="accident-form" class="bg-white/70 dark:bg-slate-900/45 backdrop-blur-xl border border-white/30 dark:border-white/5 rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.28)] p-6 shadow-sm space-y-6">
       <div class="space-y-4">
@@ -605,145 +608,7 @@ function doPost(e) {
 
   <script>
     (function () {
-      const STORAGE_KEY = 'trinm_traffic_accidents_v3';
-      const DEBRIEF_STORAGE_KEY = 'trinm_duty_debrief_v1';
-
-      function escHtml(s) {
-        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-      }
-
-      function getDefaultDebrief() {
-        return {
-          id: 'DEBRIEF-DEFAULT',
-          recordType: 'debrief',
-          createdAt: '2026-12-11T19:00:00.000Z',
-          date: '11/12/2026',
-          time: '16:00-00:00',
-          dutyIO: '1781/5662',
-          duty: '7289',
-          male: {
-            accidents: 4, licenseSeized: 0, casualInjuries: 1, seriousInjuries: 0,
-            towed: 0, arrest: 0, noScene: 1, hitAndRun: 0, resolved: 1,
-            soloFall: 0, sentCPC: 0, sentFCPD: 0
-          },
-          bridge: {
-            accidents: 1, licenseSeized: 0, casualInjuries: 0, seriousInjuries: 0,
-            towed: 0, arrest: 0, noScene: 0, hitAndRun: 0, resolved: 0,
-            soloFall: 0, sentCPC: 0, sentFCPD: 0
-          },
-          other: {
-            numberPlate: 0, incident: 0, towedVehicle: 0, towIncidents: 0, towYardIncident: 0
-          }
-        };
-      }
-
-      function loadDebrief() {
-        try {
-          const raw = localStorage.getItem(DEBRIEF_STORAGE_KEY);
-          if (raw) return JSON.parse(raw);
-        } catch (e) {}
-        return getDefaultDebrief();
-      }
-
-      function saveDebrief(obj) {
-        try {
-          localStorage.setItem(DEBRIEF_STORAGE_KEY, JSON.stringify(obj));
-        } catch (e) {}
-      }
-
-      let currentDebrief = loadDebrief();
-
-      function parseDutyDebrief(rawText) {
-        const lines = String(rawText || '').split(/\r?\n/);
-        const out = {
-          date: '',
-          time: '',
-          dutyIO: '',
-          duty: '',
-          male: {
-            accidents: 0, licenseSeized: 0, casualInjuries: 0, seriousInjuries: 0,
-            towed: 0, arrest: 0, noScene: 0, hitAndRun: 0, resolved: 0,
-            soloFall: 0, sentCPC: 0, sentFCPD: 0
-          },
-          bridge: {
-            accidents: 0, licenseSeized: 0, casualInjuries: 0, seriousInjuries: 0,
-            towed: 0, arrest: 0, noScene: 0, hitAndRun: 0, resolved: 0,
-            soloFall: 0, sentCPC: 0, sentFCPD: 0
-          },
-          other: {
-            numberPlate: 0, incident: 0, towedVehicle: 0, towIncidents: 0, towYardIncident: 0
-          }
-        };
-
-        let section = 'header';
-        let inOther = false;
-
-        lines.forEach(function (rawLine) {
-          const line = rawLine.trim();
-          if (!line) return;
-
-          if (/^mal[eé]\s*area/i.test(line)) {
-            section = 'male';
-            inOther = false;
-            return;
-          }
-          if (/^bridge\s*(and|&)?\s*highway/i.test(line)) {
-            section = 'bridge';
-            inOther = false;
-            return;
-          }
-
-          const clean = line.replace(/^[-.\s]+/, '').trim();
-          let key = '';
-          let valStr = '';
-          const colonIdx = clean.indexOf(':');
-          if (colonIdx !== -1) {
-            key = clean.slice(0, colonIdx).trim().toLowerCase();
-            valStr = clean.slice(colonIdx + 1).trim();
-          } else {
-            const m = clean.match(/^(.+?)\s+(\d+)$/);
-            if (m) {
-              key = m[1].trim().toLowerCase();
-              valStr = m[2].trim();
-            } else {
-              return;
-            }
-          }
-
-          if (key === 'date') { out.date = valStr; return; }
-          if (key === 'time') { out.time = valStr; return; }
-          if (/^duty\s*io/.test(key)) { out.dutyIO = valStr; return; }
-          if (key === 'duty') { out.duty = valStr; return; }
-
-          const numMatch = valStr.match(/\d+/);
-          const num = numMatch ? parseInt(numMatch[0], 10) : 0;
-
-          if (/number\s*plate/.test(key)) { inOther = true; out.other.numberPlate = num; return; }
-          if (/tow\s*yard/.test(key)) { inOther = true; out.other.towYardIncident = num; return; }
-          if (/tow\s*incidents?/.test(key)) { inOther = true; out.other.towIncidents = num; return; }
-          if (inOther && /towed\s*vehicle/.test(key)) { out.other.towedVehicle = num; return; }
-          if (inOther && /incident/.test(key)) { out.other.incident = num; return; }
-          if (/^incident/.test(key) && section === 'bridge') { inOther = true; out.other.incident = num; return; }
-
-          const target = section === 'bridge' ? out.bridge : (section === 'male' ? out.male : null);
-          if (!target) return;
-
-          if (/^accidents?/.test(key)) target.accidents = num;
-          else if (/license\s*seized/.test(key)) target.licenseSeized = num;
-          else if (/casual\s*injur/.test(key)) target.casualInjuries = num;
-          else if (/serious\s*injur/.test(key)) target.seriousInjuries = num;
-          else if (/towed\s*vehicle/.test(key)) target.towed = num;
-          else if (/arrest/.test(key) && 'arrest' in target) target.arrest = num;
-          else if (/scene\s*nei/.test(key)) target.noScene = num;
-          else if (/hit\s*(&|and)?\s*run/.test(key)) target.hitAndRun = num;
-          else if (/hallu\s*kohfa|hallukohfa/.test(key)) target.resolved = num;
-          else if (/amill?ayah\s*vettunu/.test(key)) target.soloFall = num;
-          else if (/cpc\s*ah\s*fonuvunu/.test(key)) target.sentCPC = num;
-          else if (/fcpd\s*ah\s*fonuvunu/.test(key)) target.sentFCPD = num;
-        });
-
-        return out;
-      }
+      const STORAGE_KEY = 'trinm_traffic_accidents_v5';
       const THEME_KEY = 'trinm_ops_theme_v1';
 
       function hoursAgoInCurrentMonth(h) {
@@ -763,138 +628,1325 @@ function doPost(e) {
 
       function getDefaultAccidents() {
         return [
-          {
-            id: 'ACC-2026-089',
-            location: 'Bridge',
-            street: 'Sinamalé Bridge Mid-Span',
-            lat: 4.1733,
-            lng: 73.5245,
-            notes: 'Wet road surface; rear-end collision during peak hour.',
-            createdAt: hoursAgoInCurrentMonth(1),
-            vehicles: [
-              { reg: 'AB1A P4821', model: 'Honda PCX 150', damage: 'Major', insurance: 'Allied - Valid' },
-              { reg: 'AB1B C1904', model: 'Toyota Vitz', damage: 'Minor', insurance: 'Amana - Valid' }
-            ],
-            people: [
-              { role: 'Driver', gender: 'Male', idCard: 'A284910', name: 'Hussain Shareef', phone: '778-4412', license: 'DL-49201', ageGroup: '18–24', injuries: 'Minor' },
-              { role: 'Driver', gender: 'Female', idCard: 'A193044', name: 'Aminath Latheef', phone: '790-2210', license: 'DL-18442', ageGroup: '35–44', injuries: 'None' }
-            ]
-          },
-          {
-            id: 'ACC-2026-088',
-            location: 'Highway',
-            street: 'Hulhumalé Link Road',
-            lat: 4.1985,
-            lng: 73.5355,
-            notes: 'Overtaking from left shoulder; rider hospitalized.',
-            createdAt: hoursAgoInCurrentMonth(4),
-            vehicles: [
-              { reg: 'AB1A P7730', model: 'Yamaha NMAX', damage: 'Totaled', insurance: 'Expired' },
-              { reg: 'AB1C G3011', model: 'Suzuki Swift', damage: 'Moderate', insurance: 'Allied - Valid' }
-            ],
-            people: [
-              { role: 'Driver', gender: 'Male', idCard: 'A284910', name: 'Hussain Shareef', phone: '778-4412', license: 'DL-49201', ageGroup: '18–24', injuries: 'Serious' },
-              { role: 'Driver', gender: 'Male', idCard: 'A140229', name: 'Mohamed Rasheed', phone: '777-8190', license: 'DL-09311', ageGroup: '45–54', injuries: 'None' }
-            ]
-          },
-          {
-            id: 'ACC-2026-087',
-            location: 'Malé',
-            street: 'Majeedhee Magu / Chaandhanee',
-            lat: 4.1750,
-            lng: 73.5119,
-            notes: 'Intersection collision between two motorcycles.',
-            createdAt: hoursAgoInCurrentMonth(9),
-            vehicles: [
-              { reg: 'AB1A P1120', model: 'Honda Airblade', damage: 'Moderate', insurance: 'Allied - Valid' },
-              { reg: 'AB1A P5502', model: 'Honda PCX 150', damage: 'Minor', insurance: 'Ceylinco - Valid' }
-            ],
-            people: [
-              { role: 'Driver', gender: 'Male', idCard: 'A312098', name: 'Ahmed Naufal', phone: '765-9012', license: 'DL-55210', ageGroup: '25–34', injuries: 'Minor' },
-              { role: 'Passenger', gender: 'Female', idCard: 'A319400', name: 'Mariyam Zoya', phone: '761-3340', license: '', ageGroup: '18–24', injuries: 'Minor' },
-              { role: 'Driver', gender: 'Female', idCard: 'A204811', name: 'Fathimath Shiyama', phone: '779-1029', license: 'DL-23019', ageGroup: '25–34', injuries: 'None' }
-            ]
-          },
-          {
-            id: 'ACC-2026-086',
-            location: 'Malé',
-            street: 'Boduthakurufaanu Magu',
-            lat: 4.1782,
-            lng: 73.5082,
-            notes: 'Driver struck parked delivery van.',
-            createdAt: hoursAgoInCurrentMonth(18),
-            vehicles: [
-              { reg: 'AB1A P9012', model: 'Honda Airblade', damage: 'Major', insurance: 'Allied - Valid' },
-              { reg: 'AB1B V8820', model: 'Nissan NV200', damage: 'Minor', insurance: 'Amana - Valid' }
-            ],
-            people: [
-              { role: 'Driver', gender: 'Male', idCard: 'A312098', name: 'Ahmed Naufal', phone: '765-9012', license: 'DL-55210', ageGroup: '25–34', injuries: 'Minor' }
-            ]
-          },
-          {
-            id: 'ACC-2026-085',
-            location: 'Highway',
-            street: 'Hulhumalé Phase 1 Entry',
-            lat: 4.2117,
-            lng: 73.5401,
-            notes: 'Lost control on curve; single vehicle.',
-            createdAt: hoursAgoInCurrentMonth(26),
-            vehicles: [
-              { reg: 'AB1A P3319', model: 'Yamaha NMAX', damage: 'Major', insurance: 'Allied - Valid' }
-            ],
-            people: [
-              { role: 'Driver', gender: 'Female', idCard: 'A299104', name: 'Aishath Shifana', phone: '782-5519', license: 'DL-41009', ageGroup: '18–24', injuries: 'Serious' }
-            ]
-          },
-          {
-            id: 'ACC-2026-084',
-            location: 'Malé',
-            street: 'Ameenee Magu',
-            lat: 4.1718,
-            lng: 73.5065,
-            notes: 'Pedestrian crossing incident; minor bruising.',
-            createdAt: hoursAgoInCurrentMonth(35),
-            vehicles: [
-              { reg: 'AB1A P6210', model: 'Honda PCX 150', damage: 'Minor', insurance: 'Ceylinco - Valid' }
-            ],
-            people: [
-              { role: 'Driver', gender: 'Male', idCard: 'A178220', name: 'Hassan Didi', phone: '771-4098', license: 'DL-15022', ageGroup: '35–44', injuries: 'None' },
-              { role: 'Pedestrian', gender: 'Female', idCard: 'A098412', name: 'Fathimath Waheeda', phone: '774-1180', license: '', ageGroup: '55+', injuries: 'Minor' }
-            ]
-          },
-          {
-            id: 'ACC-2026-083',
-            location: 'Bridge',
-            street: 'Bridge Approach Ramp',
-            lat: 4.1742,
-            lng: 73.5192,
-            notes: 'Two-vehicle fender bender.',
-            createdAt: hoursAgoInCurrentMonth(44),
-            vehicles: [
-              { reg: 'AB1B C4410', model: 'Toyota Vitz', damage: 'Minor', insurance: 'Allied - Valid' },
-              { reg: 'AB1C G1092', model: 'Suzuki Swift', damage: 'Minor', insurance: 'Amana - Valid' }
-            ],
-            people: [
-              { role: 'Driver', gender: 'Male', idCard: 'A221094', name: 'Yoosuf Maumoon', phone: '791-6620', license: 'DL-30112', ageGroup: '25–34', injuries: 'None' },
-              { role: 'Driver', gender: 'Female', idCard: 'A164500', name: 'Aishath Rishma', phone: '776-3091', license: 'DL-19881', ageGroup: '35–44', injuries: 'None' }
-            ]
-          },
-          {
-            id: 'ACC-2026-071',
-            location: 'Malé',
-            street: 'Sosun Magu (Archived Last Month)',
-            lat: 4.1765,
-            lng: 73.5142,
-            notes: 'Archived prior-month record (hidden from /ops TV, accessible in /record).',
-            createdAt: previousMonthIso(5),
-            vehicles: [
-              { reg: 'AB1A P2109', model: 'Honda Airblade', damage: 'Minor', insurance: 'Allied - Valid' }
-            ],
-            people: [
-              { role: 'Driver', gender: 'Male', idCard: 'A210445', name: 'Ismail Fauzy', phone: '773-9901', license: 'DL-29100', ageGroup: '25–34', injuries: 'None' }
-            ]
-          }
-        ];
+  {
+    "id": "ACC-2026-001",
+    "location": "Malé",
+    "street": "Boduthakurufaanumagu / MMA kairi",
+    "lat": 4.179574,
+    "lng": 73.510419,
+    "notes": "Slight | Action: Others",
+    "accidentType": "Motorcycle × Car",
+    "createdAt": "2026-12-01T08:20:00+05:00",
+    "vehicles": [
+      {
+        "reg": "—",
+        "model": "Motorcycle",
+        "damage": "—",
+        "insurance": "—"
+      },
+      {
+        "reg": "—",
+        "model": "Car",
+        "damage": "—",
+        "insurance": "—"
+      }
+    ],
+    "people": []
+  },
+  {
+    "id": "ACC-2026-002",
+    "location": "Malé",
+    "street": "T-Jetty / Miskih kairi",
+    "lat": 4.170948,
+    "lng": 73.502544,
+    "notes": "Slight | Action: Closed",
+    "accidentType": "Pickup × Van",
+    "createdAt": "2026-12-01T12:00:00+05:00",
+    "vehicles": [
+      {
+        "reg": "—",
+        "model": "Pickup",
+        "damage": "—",
+        "insurance": "—"
+      },
+      {
+        "reg": "—",
+        "model": "Van",
+        "damage": "—",
+        "insurance": "—"
+      }
+    ],
+    "people": []
+  },
+  {
+    "id": "ACC-2026-003",
+    "location": "Malé",
+    "street": "Kulhidhoshumagu / M. Fenfoagge kairi",
+    "lat": 4.177228,
+    "lng": 73.505195,
+    "notes": "Slight | Action: Others",
+    "accidentType": "Motorcycle × Motorcycle",
+    "createdAt": "2026-12-01T18:36:00+05:00",
+    "vehicles": [
+      {
+        "reg": "—",
+        "model": "Motorcycle",
+        "damage": "—",
+        "insurance": "—"
+      },
+      {
+        "reg": "—",
+        "model": "Motorcycle",
+        "damage": "—",
+        "insurance": "—"
+      }
+    ],
+    "people": []
+  },
+  {
+    "id": "ACC-2026-004",
+    "location": "Malé",
+    "street": "Maaveyomagu / Honey Corner kairi",
+    "lat": 4.175191,
+    "lng": 73.507342,
+    "notes": "Slight | Action: Others",
+    "accidentType": "Motorcycle × Motorcycle",
+    "createdAt": "2026-12-01T07:50:00+05:00",
+    "vehicles": [
+      {
+        "reg": "—",
+        "model": "Motorcycle",
+        "damage": "—",
+        "insurance": "—"
+      },
+      {
+        "reg": "—",
+        "model": "Motorcycle",
+        "damage": "—",
+        "insurance": "—"
+      }
+    ],
+    "people": []
+  },
+  {
+    "id": "ACC-2026-005",
+    "location": "Malé",
+    "street": "Maaveyomagu / Koaru Kendi Magu gulhunu kanmathi",
+    "lat": 4.174027,
+    "lng": 73.506556,
+    "notes": "Slight | Action: Others",
+    "accidentType": "Motorcycle × Car",
+    "createdAt": "2026-12-02T14:16:00+05:00",
+    "vehicles": [
+      {
+        "reg": "—",
+        "model": "Motorcycle",
+        "damage": "—",
+        "insurance": "—"
+      },
+      {
+        "reg": "—",
+        "model": "Car",
+        "damage": "—",
+        "insurance": "—"
+      }
+    ],
+    "people": []
+  },
+  {
+    "id": "ACC-2026-006",
+    "location": "Malé",
+    "street": "Boduthakurufaanumagu / Chicking kairi",
+    "lat": 4.172426,
+    "lng": 73.516754,
+    "notes": "Slight | Action: Others",
+    "accidentType": "Motorcycle × Car",
+    "createdAt": "2026-12-02T11:31:00+05:00",
+    "vehicles": [
+      {
+        "reg": "—",
+        "model": "Motorcycle",
+        "damage": "—",
+        "insurance": "—"
+      },
+      {
+        "reg": "—",
+        "model": "Car",
+        "damage": "—",
+        "insurance": "—"
+      }
+    ],
+    "people": []
+  },
+  {
+    "id": "ACC-2026-007",
+    "location": "Malé",
+    "street": "Boduthakurufaanumagu / 1 Number Jetty kairi",
+    "lat": 4.179371,
+    "lng": 73.5112,
+    "notes": "Slight | Action: Others",
+    "accidentType": "Motorcycle × Motorcycle",
+    "createdAt": "2026-12-02T13:18:00+05:00",
+    "vehicles": [
+      {
+        "reg": "—",
+        "model": "Motorcycle",
+        "damage": "—",
+        "insurance": "—"
+      },
+      {
+        "reg": "—",
+        "model": "Motorcycle",
+        "damage": "—",
+        "insurance": "—"
+      }
+    ],
+    "people": []
+  },
+  {
+    "id": "ACC-2026-008",
+    "location": "Bridge",
+    "street": "Highway / Hulhumale- male lane (Hulhumale bend)",
+    "lat": null,
+    "lng": null,
+    "notes": "Slight | Action: Others",
+    "accidentType": "Motorcycle × Bus",
+    "createdAt": "2026-12-02T16:09:00+05:00",
+    "vehicles": [
+      {
+        "reg": "—",
+        "model": "Motorcycle",
+        "damage": "—",
+        "insurance": "—"
+      },
+      {
+        "reg": "—",
+        "model": "Bus",
+        "damage": "—",
+        "insurance": "—"
+      }
+    ],
+    "people": []
+  },
+  {
+    "id": "ACC-2026-009",
+    "location": "Highway",
+    "street": "Bridge highway / Hulhumale-male lane Airportai dhimaalun",
+    "lat": null,
+    "lng": null,
+    "notes": "Slight | Action: Others",
+    "accidentType": "Car × Van",
+    "createdAt": "2026-12-02T21:32:00+05:00",
+    "vehicles": [
+      {
+        "reg": "—",
+        "model": "Car",
+        "damage": "—",
+        "insurance": "—"
+      },
+      {
+        "reg": "—",
+        "model": "Van",
+        "damage": "—",
+        "insurance": "—"
+      }
+    ],
+    "people": []
+  },
+  {
+    "id": "ACC-2026-010",
+    "location": "Malé",
+    "street": "Industrial zone / Wamco office , Sto petrol Shed kairi",
+    "lat": 4.168776,
+    "lng": 73.50168,
+    "notes": "Not Injured | Action: Closed",
+    "accidentType": "Pickup × Motorcycle",
+    "createdAt": "2026-12-03T16:15:00+05:00",
+    "vehicles": [
+      {
+        "reg": "—",
+        "model": "Pickup",
+        "damage": "—",
+        "insurance": "—"
+      },
+      {
+        "reg": "—",
+        "model": "Motorcycle",
+        "damage": "—",
+        "insurance": "—"
+      }
+    ],
+    "people": []
+  },
+  {
+    "id": "ACC-2026-011",
+    "location": "Malé",
+    "street": "Ameeru ahmedmagu / Raees office kairi",
+    "lat": 4.178548,
+    "lng": 73.512275,
+    "notes": "Not Injured | Action: Closed",
+    "accidentType": "Motorcycle × Car",
+    "createdAt": "2026-12-03T09:15:00+05:00",
+    "vehicles": [
+      {
+        "reg": "—",
+        "model": "Motorcycle",
+        "damage": "—",
+        "insurance": "—"
+      },
+      {
+        "reg": "—",
+        "model": "Car",
+        "damage": "—",
+        "insurance": "—"
+      }
+    ],
+    "people": []
+  },
+  {
+    "id": "ACC-2026-012",
+    "location": "Malé",
+    "street": "Ameeneemagu / Burger point kairi",
+    "lat": 4.171556,
+    "lng": 73.508878,
+    "notes": "Not Injured | Action: Closed",
+    "accidentType": "Motorcycle × Car",
+    "createdAt": "2026-12-03T17:56:00+05:00",
+    "vehicles": [
+      {
+        "reg": "—",
+        "model": "Motorcycle",
+        "damage": "—",
+        "insurance": "—"
+      },
+      {
+        "reg": "—",
+        "model": "Car",
+        "damage": "—",
+        "insurance": "—"
+      }
+    ],
+    "people": []
+  },
+  {
+    "id": "ACC-2026-013",
+    "location": "Malé",
+    "street": "Boduthakurufaanumagu / Moonlight hingun gulhunu kanmthi",
+    "lat": 4.170289,
+    "lng": 73.516553,
+    "notes": "Minor Injuries | Action: TOWED",
+    "accidentType": "Car × Pedestrian",
+    "createdAt": "2026-12-03T12:36:00+05:00",
+    "vehicles": [
+      {
+        "reg": "—",
+        "model": "Car",
+        "damage": "—",
+        "insurance": "—"
+      }
+    ],
+    "people": []
+  },
+  {
+    "id": "ACC-2026-014",
+    "location": "Malé",
+    "street": "Ameeneemagu / galolhu police kairi",
+    "lat": 4.170953,
+    "lng": 73.510823,
+    "notes": "Minor Injuries | Action: TOWED",
+    "accidentType": "Motorcycle × Motorcycle",
+    "createdAt": "2026-12-03T11:48:00+05:00",
+    "vehicles": [
+      {
+        "reg": "—",
+        "model": "Motorcycle",
+        "damage": "—",
+        "insurance": "—"
+      },
+      {
+        "reg": "—",
+        "model": "Motorcycle",
+        "damage": "—",
+        "insurance": "—"
+      }
+    ],
+    "people": [
+      {
+        "role": "Casualty",
+        "gender": "Unknown",
+        "idCard": "",
+        "name": "Reported Casualty",
+        "phone": "",
+        "license": "",
+        "ageGroup": "",
+        "injuries": "Minor"
+      }
+    ]
+  },
+  {
+    "id": "ACC-2026-015",
+    "location": "Malé",
+    "street": "Boduthakurufaanumagu / Maafaithakurufaanumagu gulhey kanmathi",
+    "lat": 4.16938,
+    "lng": 73.506865,
+    "notes": "Not Injured | Action: Others",
+    "accidentType": "Motorcycle × Car",
+    "createdAt": "2026-12-03T10:49:00+05:00",
+    "vehicles": [
+      {
+        "reg": "—",
+        "model": "Motorcycle",
+        "damage": "—",
+        "insurance": "—"
+      },
+      {
+        "reg": "—",
+        "model": "Car",
+        "damage": "—",
+        "insurance": "—"
+      }
+    ],
+    "people": []
+  },
+  {
+    "id": "ACC-2026-016",
+    "location": "Malé",
+    "street": "Moonlight hingun / Lonuziyaarai park kairi",
+    "lat": 4.171683,
+    "lng": 73.516683,
+    "notes": "Not Injured | Action: Others",
+    "accidentType": "Car × Car",
+    "createdAt": "2026-12-03T10:43:00+05:00",
+    "vehicles": [
+      {
+        "reg": "—",
+        "model": "Car",
+        "damage": "—",
+        "insurance": "—"
+      },
+      {
+        "reg": "—",
+        "model": "Car",
+        "damage": "—",
+        "insurance": "—"
+      }
+    ],
+    "people": []
+  },
+  {
+    "id": "ACC-2026-017",
+    "location": "Malé",
+    "street": "Iskandharumagu / Bisburu kairi",
+    "lat": 4.172936,
+    "lng": 73.504892,
+    "notes": "Not Injured | Action: Others",
+    "accidentType": "Motorcycle × Car",
+    "createdAt": "2026-12-03T12:15:00+05:00",
+    "vehicles": [
+      {
+        "reg": "—",
+        "model": "Motorcycle",
+        "damage": "—",
+        "insurance": "—"
+      },
+      {
+        "reg": "—",
+        "model": "Car",
+        "damage": "—",
+        "insurance": "—"
+      }
+    ],
+    "people": []
+  },
+  {
+    "id": "ACC-2026-018",
+    "location": "Malé",
+    "street": "Violate magu / 1O1 Gadgets fihaara kairi",
+    "lat": 4.175515,
+    "lng": 73.516627,
+    "notes": "Not Injured | Action: Others",
+    "accidentType": "Motorcycle × Car",
+    "createdAt": "2026-12-03T19:30:00+05:00",
+    "vehicles": [
+      {
+        "reg": "—",
+        "model": "Motorcycle",
+        "damage": "—",
+        "insurance": "—"
+      },
+      {
+        "reg": "—",
+        "model": "Car",
+        "damage": "—",
+        "insurance": "—"
+      }
+    ],
+    "people": []
+  },
+  {
+    "id": "ACC-2026-019",
+    "location": "Malé",
+    "street": "Boduthakurufaanumagu / Salman miskih kairi",
+    "lat": 4.175822,
+    "lng": 73.518152,
+    "notes": "Minor Injuries | Action: Others",
+    "accidentType": "Motorcycle × Motorcycle",
+    "createdAt": "2026-12-03T20:12:00+05:00",
+    "vehicles": [
+      {
+        "reg": "—",
+        "model": "Motorcycle",
+        "damage": "—",
+        "insurance": "—"
+      },
+      {
+        "reg": "—",
+        "model": "Motorcycle",
+        "damage": "—",
+        "insurance": "—"
+      }
+    ],
+    "people": []
+  },
+  {
+    "id": "ACC-2026-020",
+    "location": "Malé",
+    "street": "Falhumatheemagu / Police towyard kairi",
+    "lat": 4.169932,
+    "lng": 73.512401,
+    "notes": "Not Injured | Action: Others",
+    "accidentType": "Car × Pickup",
+    "createdAt": "2026-12-03T18:20:00+05:00",
+    "vehicles": [
+      {
+        "reg": "—",
+        "model": "Car",
+        "damage": "—",
+        "insurance": "—"
+      },
+      {
+        "reg": "—",
+        "model": "Pickup",
+        "damage": "—",
+        "insurance": "—"
+      }
+    ],
+    "people": []
+  },
+  {
+    "id": "ACC-2026-021",
+    "location": "Malé",
+    "street": "Boduthakurufaanumagu / Oxygen café kairi",
+    "lat": 4.173301,
+    "lng": 73.517792,
+    "notes": "Not Injured | Action: Others",
+    "accidentType": "Car × Pickup",
+    "createdAt": "2026-12-03T11:55:00+05:00",
+    "vehicles": [
+      {
+        "reg": "—",
+        "model": "Car",
+        "damage": "—",
+        "insurance": "—"
+      },
+      {
+        "reg": "—",
+        "model": "Pickup",
+        "damage": "—",
+        "insurance": "—"
+      }
+    ],
+    "people": []
+  },
+  {
+    "id": "ACC-2026-022",
+    "location": "Malé",
+    "street": "Ameeneemagu / Koarukendi hingun gulhunu kanmathi",
+    "lat": 4.171874,
+    "lng": 73.505925,
+    "notes": "Minor Injuries | Action: TOWED",
+    "accidentType": "Motorcycle × Car",
+    "createdAt": "2026-12-04T23:13:00+05:00",
+    "vehicles": [
+      {
+        "reg": "—",
+        "model": "Motorcycle",
+        "damage": "—",
+        "insurance": "—"
+      },
+      {
+        "reg": "—",
+        "model": "Car",
+        "damage": "—",
+        "insurance": "—"
+      }
+    ],
+    "people": [
+      {
+        "role": "Casualty",
+        "gender": "Unknown",
+        "idCard": "",
+        "name": "Reported Casualty",
+        "phone": "",
+        "license": "",
+        "ageGroup": "",
+        "injuries": "Minor"
+      }
+    ]
+  },
+  {
+    "id": "ACC-2026-023",
+    "location": "Malé",
+    "street": "Boduthakurufaanumagu / Majeedheemagu gulhunu kanmthi",
+    "lat": 4.174328,
+    "lng": 73.51787,
+    "notes": "Not Injured | Action: Closed",
+    "accidentType": "Motorcycle × Car",
+    "createdAt": "2026-12-04T06:56:00+05:00",
+    "vehicles": [
+      {
+        "reg": "—",
+        "model": "Motorcycle",
+        "damage": "—",
+        "insurance": "—"
+      },
+      {
+        "reg": "—",
+        "model": "Car",
+        "damage": "—",
+        "insurance": "—"
+      }
+    ],
+    "people": []
+  },
+  {
+    "id": "ACC-2026-024",
+    "location": "Malé",
+    "street": "Dhihleemagu",
+    "lat": null,
+    "lng": null,
+    "notes": "Not Injured | Action: Closed",
+    "accidentType": "Hit & Run",
+    "createdAt": "2026-12-04T19:12:00+05:00",
+    "vehicles": [],
+    "people": []
+  },
+  {
+    "id": "ACC-2026-025",
+    "location": "Malé",
+    "street": "Boduthakurufaanumagu / ADK general trading kairi",
+    "lat": 4.178589,
+    "lng": 73.504951,
+    "notes": "Not Injured | Action: Others",
+    "accidentType": "Pickup × Pickup",
+    "createdAt": "2026-12-05T14:20:00+05:00",
+    "vehicles": [
+      {
+        "reg": "—",
+        "model": "Pickup",
+        "damage": "—",
+        "insurance": "—"
+      },
+      {
+        "reg": "—",
+        "model": "Pickup",
+        "damage": "—",
+        "insurance": "—"
+      }
+    ],
+    "people": []
+  },
+  {
+    "id": "ACC-2026-026",
+    "location": "Malé",
+    "street": "Moonlight hingun / Lonuziyaaraimagu gulhunu kanmathi",
+    "lat": 4.171987,
+    "lng": 73.516684,
+    "notes": "Not Injured | Action: Others",
+    "accidentType": "Pickup × Pickup",
+    "createdAt": "2026-12-05T11:33:00+05:00",
+    "vehicles": [
+      {
+        "reg": "—",
+        "model": "Pickup",
+        "damage": "—",
+        "insurance": "—"
+      },
+      {
+        "reg": "—",
+        "model": "Pickup",
+        "damage": "—",
+        "insurance": "—"
+      }
+    ],
+    "people": []
+  },
+  {
+    "id": "ACC-2026-027",
+    "location": "Malé",
+    "street": "Thabureyzeehingun / Aasaharaa kairi",
+    "lat": 4.171061,
+    "lng": 73.507674,
+    "notes": "Not Injured | Action: Others",
+    "accidentType": "Car × Car",
+    "createdAt": "2026-12-05T18:30:00+05:00",
+    "vehicles": [
+      {
+        "reg": "—",
+        "model": "Car",
+        "damage": "—",
+        "insurance": "—"
+      },
+      {
+        "reg": "—",
+        "model": "Car",
+        "damage": "—",
+        "insurance": "—"
+      }
+    ],
+    "people": []
+  },
+  {
+    "id": "ACC-2026-028",
+    "location": "Highway",
+    "street": "Sinamale Bridge and highway / Male hulhumale lane",
+    "lat": null,
+    "lng": null,
+    "notes": "Not Injured | Action: Closed",
+    "accidentType": "Motorcycle × Motorcycle",
+    "createdAt": "2026-12-05T23:30:00+05:00",
+    "vehicles": [
+      {
+        "reg": "—",
+        "model": "Motorcycle",
+        "damage": "—",
+        "insurance": "—"
+      },
+      {
+        "reg": "—",
+        "model": "Motorcycle",
+        "damage": "—",
+        "insurance": "—"
+      }
+    ],
+    "people": []
+  },
+  {
+    "id": "ACC-2026-029",
+    "location": "Bridge",
+    "street": "Bridge Male hulhumale (bridge mathi )",
+    "lat": null,
+    "lng": null,
+    "notes": "Not Injured | Action: Others",
+    "accidentType": "Car × Pickup",
+    "createdAt": "2026-12-05T19:18:00+05:00",
+    "vehicles": [
+      {
+        "reg": "—",
+        "model": "Car",
+        "damage": "—",
+        "insurance": "—"
+      },
+      {
+        "reg": "—",
+        "model": "Pickup",
+        "damage": "—",
+        "insurance": "—"
+      }
+    ],
+    "people": []
+  },
+  {
+    "id": "ACC-2026-030",
+    "location": "Malé",
+    "street": "Boduthakurufaanumagu / Maafaithakurufaanumagu gulhey kanmathi",
+    "lat": 4.16938,
+    "lng": 73.506865,
+    "notes": "Minor Injuries | Action: Others",
+    "accidentType": "Motorcycle × Motorcycle",
+    "createdAt": "2026-12-06T14:38:00+05:00",
+    "vehicles": [
+      {
+        "reg": "—",
+        "model": "Motorcycle",
+        "damage": "—",
+        "insurance": "—"
+      },
+      {
+        "reg": "—",
+        "model": "Motorcycle",
+        "damage": "—",
+        "insurance": "—"
+      }
+    ],
+    "people": [
+      {
+        "role": "Casualty",
+        "gender": "Unknown",
+        "idCard": "",
+        "name": "Reported Casualty",
+        "phone": "",
+        "license": "",
+        "ageGroup": "",
+        "injuries": "Minor"
+      }
+    ]
+  },
+  {
+    "id": "ACC-2026-031",
+    "location": "Malé",
+    "street": "Moonlight hingun / Senehiyaa kurimathi",
+    "lat": 4.171584,
+    "lng": 73.516663,
+    "notes": "Not Injured | Action: Others",
+    "accidentType": "Motorcycle × Car",
+    "createdAt": "2026-12-05T20:20:00+05:00",
+    "vehicles": [
+      {
+        "reg": "—",
+        "model": "Motorcycle",
+        "damage": "—",
+        "insurance": "—"
+      },
+      {
+        "reg": "—",
+        "model": "Car",
+        "damage": "—",
+        "insurance": "—"
+      }
+    ],
+    "people": []
+  },
+  {
+    "id": "ACC-2026-032",
+    "location": "Malé",
+    "street": "Kandidhonmanik goalhi / Mohamed ismail didi goalhi kanmathi",
+    "lat": 4.179652,
+    "lng": 73.509837,
+    "notes": "Not Injured | Action: Others",
+    "accidentType": "Hit & Run",
+    "createdAt": "2026-12-06T16:00:00+05:00",
+    "vehicles": [
+      {
+        "reg": "—",
+        "model": "Vehicle",
+        "damage": "—",
+        "insurance": "—"
+      }
+    ],
+    "people": []
+  },
+  {
+    "id": "ACC-2026-033",
+    "location": "Malé",
+    "street": "Boduthakurufaanumagu / Koimalaa hingun gulhunu kanmathi",
+    "lat": 4.169588,
+    "lng": 73.512434,
+    "notes": "Not Injured | Action: Others",
+    "accidentType": "Motorcycle × Car",
+    "createdAt": "2026-12-06T07:45:00+05:00",
+    "vehicles": [
+      {
+        "reg": "—",
+        "model": "Motorcycle",
+        "damage": "—",
+        "insurance": "—"
+      },
+      {
+        "reg": "—",
+        "model": "Car",
+        "damage": "—",
+        "insurance": "—"
+      }
+    ],
+    "people": []
+  },
+  {
+    "id": "ACC-2026-034",
+    "location": "Malé",
+    "street": "Haveereehingun / Sto tinu fihaara kairi",
+    "lat": 4.17726,
+    "lng": 73.502399,
+    "notes": "Not Injured | Action: Others",
+    "accidentType": "Pickup × Motorcycle",
+    "createdAt": "2026-12-07T16:17:00+05:00",
+    "vehicles": [
+      {
+        "reg": "—",
+        "model": "Pickup",
+        "damage": "—",
+        "insurance": "—"
+      },
+      {
+        "reg": "—",
+        "model": "Motorcycle",
+        "damage": "—",
+        "insurance": "—"
+      }
+    ],
+    "people": []
+  },
+  {
+    "id": "ACC-2026-035",
+    "location": "Malé",
+    "street": "Boduthakurufaanumagu / City Garden kairi",
+    "lat": 4.178731,
+    "lng": 73.513399,
+    "notes": "Not Injured | Action: Others",
+    "accidentType": "Car × Car",
+    "createdAt": "2026-12-07T17:30:00+05:00",
+    "vehicles": [
+      {
+        "reg": "—",
+        "model": "Car",
+        "damage": "—",
+        "insurance": "—"
+      },
+      {
+        "reg": "—",
+        "model": "Car",
+        "damage": "—",
+        "insurance": "—"
+      }
+    ],
+    "people": []
+  },
+  {
+    "id": "ACC-2026-036",
+    "location": "Malé",
+    "street": "Boduthakurufaanumagu / Dhonmanik sky view kairi",
+    "lat": 4.176318,
+    "lng": 73.518014,
+    "notes": "Not Injured | Action: Others",
+    "accidentType": "Motorcycle × Motorcycle",
+    "createdAt": "2026-12-07T11:46:00+05:00",
+    "vehicles": [
+      {
+        "reg": "—",
+        "model": "Motorcycle",
+        "damage": "—",
+        "insurance": "—"
+      },
+      {
+        "reg": "—",
+        "model": "Motorcycle",
+        "damage": "—",
+        "insurance": "—"
+      }
+    ],
+    "people": []
+  },
+  {
+    "id": "ACC-2026-037",
+    "location": "Malé",
+    "street": "Orchidmagu / Suprem Court kairi",
+    "lat": 4.178727,
+    "lng": 73.509006,
+    "notes": "Not Injured | Action: Others",
+    "accidentType": "Motorcycle × Car",
+    "createdAt": "2026-12-07T08:04:00+05:00",
+    "vehicles": [
+      {
+        "reg": "—",
+        "model": "Motorcycle",
+        "damage": "—",
+        "insurance": "—"
+      },
+      {
+        "reg": "—",
+        "model": "Car",
+        "damage": "—",
+        "insurance": "—"
+      }
+    ],
+    "people": []
+  },
+  {
+    "id": "ACC-2026-038",
+    "location": "Malé",
+    "street": "Iskandharu koshi 2 ethere",
+    "lat": 4.172142,
+    "lng": 73.504857,
+    "notes": "Not Injured | Action: Others",
+    "accidentType": "Single Vehicle",
+    "createdAt": "2026-12-07T17:00:00+05:00",
+    "vehicles": [
+      {
+        "reg": "—",
+        "model": "Single Vehicle",
+        "damage": "—",
+        "insurance": "—"
+      }
+    ],
+    "people": []
+  },
+  {
+    "id": "ACC-2026-039",
+    "location": "Malé",
+    "street": "Sosunmagu / Cactus kairi",
+    "lat": 4.17669,
+    "lng": 73.515085,
+    "notes": "Not Injured | Action: Others",
+    "accidentType": "Motorcycle × Car",
+    "createdAt": "2026-12-07T09:47:00+05:00",
+    "vehicles": [
+      {
+        "reg": "—",
+        "model": "Motorcycle",
+        "damage": "—",
+        "insurance": "—"
+      },
+      {
+        "reg": "—",
+        "model": "Car",
+        "damage": "—",
+        "insurance": "—"
+      }
+    ],
+    "people": []
+  },
+  {
+    "id": "ACC-2026-040",
+    "location": "Malé",
+    "street": "Boduthakurufaanumagu / Roashaneemagu gulhey kanmathi",
+    "lat": 4.175662,
+    "lng": 73.51802,
+    "notes": "Not Injured | Action: Others",
+    "accidentType": "Pickup × Van",
+    "createdAt": "2026-12-07T15:55:00+05:00",
+    "vehicles": [
+      {
+        "reg": "—",
+        "model": "Pickup",
+        "damage": "—",
+        "insurance": "—"
+      },
+      {
+        "reg": "—",
+        "model": "Van",
+        "damage": "—",
+        "insurance": "—"
+      }
+    ],
+    "people": []
+  },
+  {
+    "id": "ACC-2026-041",
+    "location": "Malé",
+    "street": "Majeedheemagu / Zikuraa miskih kairi",
+    "lat": 4.175329,
+    "lng": 73.508617,
+    "notes": "Not Injured | Action: Others",
+    "accidentType": "Motorcycle × Pedestrian",
+    "createdAt": "2026-12-07T12:42:00+05:00",
+    "vehicles": [
+      {
+        "reg": "—",
+        "model": "Motorcycle",
+        "damage": "—",
+        "insurance": "—"
+      }
+    ],
+    "people": [
+      {
+        "role": "Casualty",
+        "gender": "Unknown",
+        "idCard": "",
+        "name": "Reported Casualty",
+        "phone": "",
+        "license": "",
+        "ageGroup": "",
+        "injuries": "Minor"
+      }
+    ]
+  },
+  {
+    "id": "ACC-2026-042",
+    "location": "Malé",
+    "street": "Champaa magu",
+    "lat": 4.176299,
+    "lng": 73.507592,
+    "notes": "Not Injured | Action: Others",
+    "accidentType": "Single Vehicle",
+    "createdAt": "2026-12-07T20:30:00+05:00",
+    "vehicles": [
+      {
+        "reg": "—",
+        "model": "Single Vehicle",
+        "damage": "—",
+        "insurance": "—"
+      }
+    ],
+    "people": []
+  },
+  {
+    "id": "ACC-2026-043",
+    "location": "Malé",
+    "street": "Ameeneemagu / MWSC building kairi",
+    "lat": 4.171517,
+    "lng": 73.508897,
+    "notes": "Not Injured | Action: Others",
+    "accidentType": "Motorcycle × Motorcycle",
+    "createdAt": "2026-12-07T09:29:00+05:00",
+    "vehicles": [
+      {
+        "reg": "—",
+        "model": "Motorcycle",
+        "damage": "—",
+        "insurance": "—"
+      },
+      {
+        "reg": "—",
+        "model": "Motorcycle",
+        "damage": "—",
+        "insurance": "—"
+      }
+    ],
+    "people": [
+      {
+        "role": "Casualty",
+        "gender": "Unknown",
+        "idCard": "",
+        "name": "Reported Casualty",
+        "phone": "",
+        "license": "",
+        "ageGroup": "",
+        "injuries": "Minor"
+      }
+    ]
+  },
+  {
+    "id": "ACC-2026-044",
+    "location": "Malé",
+    "street": "Filigasmagu / Ace hardware kairi",
+    "lat": 4.174525,
+    "lng": 73.517266,
+    "notes": "Not Injured | Action: Others",
+    "accidentType": "Car × Pickup",
+    "createdAt": "2026-12-08T15:02:00+05:00",
+    "vehicles": [
+      {
+        "reg": "—",
+        "model": "Car",
+        "damage": "—",
+        "insurance": "—"
+      },
+      {
+        "reg": "—",
+        "model": "Pickup",
+        "damage": "—",
+        "insurance": "—"
+      }
+    ],
+    "people": []
+  },
+  {
+    "id": "ACC-2026-045",
+    "location": "Malé",
+    "street": "Boduthakurufaanumagu / Dhonmanik sky view kairi",
+    "lat": 4.176318,
+    "lng": 73.518014,
+    "notes": "Not Injured | Action: Closed",
+    "accidentType": "Motorcycle × Van",
+    "createdAt": "2026-12-08T13:48:00+05:00",
+    "vehicles": [
+      {
+        "reg": "—",
+        "model": "Motorcycle",
+        "damage": "—",
+        "insurance": "—"
+      },
+      {
+        "reg": "—",
+        "model": "Van",
+        "damage": "—",
+        "insurance": "—"
+      }
+    ],
+    "people": []
+  },
+  {
+    "id": "ACC-2026-046",
+    "location": "Malé",
+    "street": "Boduthakurufaanumagu / Nasandhura kairi",
+    "lat": 4.177662,
+    "lng": 73.516958,
+    "notes": "Not Injured | Action: Others",
+    "accidentType": "Hit & Run",
+    "createdAt": "2026-12-08T11:32:00+05:00",
+    "vehicles": [],
+    "people": []
+  },
+  {
+    "id": "ACC-2026-047",
+    "location": "Malé",
+    "street": "Boduthakurfaanumagu / Carniva kairi",
+    "lat": 4.176755,
+    "lng": 73.517875,
+    "notes": "Not Injured | Action: Others",
+    "accidentType": "Motorcycle × Bus",
+    "createdAt": "2026-12-08T16:08:00+05:00",
+    "vehicles": [
+      {
+        "reg": "—",
+        "model": "Motorcycle",
+        "damage": "—",
+        "insurance": "—"
+      },
+      {
+        "reg": "—",
+        "model": "Bus",
+        "damage": "—",
+        "insurance": "—"
+      }
+    ],
+    "people": []
+  },
+  {
+    "id": "ACC-2026-048",
+    "location": "Malé",
+    "street": "Kanbaa aisaa ranihingun / IGMH kairi",
+    "lat": 4.173302,
+    "lng": 73.502345,
+    "notes": "Not Injured | Action: Others",
+    "accidentType": "Motorcycle × Car",
+    "createdAt": "2026-12-08T11:10:00+05:00",
+    "vehicles": [
+      {
+        "reg": "—",
+        "model": "Motorcycle",
+        "damage": "—",
+        "insurance": "—"
+      },
+      {
+        "reg": "—",
+        "model": "Car",
+        "damage": "—",
+        "insurance": "—"
+      }
+    ],
+    "people": []
+  },
+  {
+    "id": "ACC-2026-049",
+    "location": "Malé",
+    "street": "Ameer Ahmed magu / Nasandhura furgasmagu",
+    "lat": 4.177266,
+    "lng": 73.516673,
+    "notes": "Not Injured | Action: Others",
+    "accidentType": "Hit & Run",
+    "createdAt": "2026-12-08T09:16:00+05:00",
+    "vehicles": [],
+    "people": []
+  },
+  {
+    "id": "ACC-2026-050",
+    "location": "Malé",
+    "street": "Koarukendihingun / Night Mart kairi",
+    "lat": 4.172504,
+    "lng": 73.505988,
+    "notes": "Not Injured | Action: Others",
+    "accidentType": "Hit & Run",
+    "createdAt": "2026-12-08T11:55:00+05:00",
+    "vehicles": [
+      {
+        "reg": "—",
+        "model": "Vehicle",
+        "damage": "—",
+        "insurance": "—"
+      }
+    ],
+    "people": []
+  },
+  {
+    "id": "ACC-2026-051",
+    "location": "Malé",
+    "street": "Dhilbahaarumagu / Grill hut kairi",
+    "lat": 4.174368,
+    "lng": 73.508048,
+    "notes": "Not Injured | Action: Others",
+    "accidentType": "Motorcycle × Van",
+    "createdAt": "2026-12-08T14:21:00+05:00",
+    "vehicles": [
+      {
+        "reg": "—",
+        "model": "Motorcycle",
+        "damage": "—",
+        "insurance": "—"
+      },
+      {
+        "reg": "—",
+        "model": "Van",
+        "damage": "—",
+        "insurance": "—"
+      }
+    ],
+    "people": []
+  },
+  {
+    "id": "ACC-2026-052",
+    "location": "Malé",
+    "street": "Fareedheemagu / Redwave kairi",
+    "lat": 4.177931,
+    "lng": 73.509274,
+    "notes": "Not Injured | Action: Others",
+    "accidentType": "Hit & Run",
+    "createdAt": "2026-12-08T17:00:00+05:00",
+    "vehicles": [
+      {
+        "reg": "—",
+        "model": "Vehicle",
+        "damage": "—",
+        "insurance": "—"
+      }
+    ],
+    "people": []
+  },
+  {
+    "id": "ACC-2026-053",
+    "location": "Malé",
+    "street": "Majeedheemagu / Thelasemia center kairi",
+    "lat": 4.174588,
+    "lng": 73.515413,
+    "notes": "Not Injured | Action: Others",
+    "accidentType": "Motorcycle × Motorcycle",
+    "createdAt": "2026-12-08T12:45:00+05:00",
+    "vehicles": [
+      {
+        "reg": "—",
+        "model": "Motorcycle",
+        "damage": "—",
+        "insurance": "—"
+      },
+      {
+        "reg": "—",
+        "model": "Motorcycle",
+        "damage": "—",
+        "insurance": "—"
+      }
+    ],
+    "people": []
+  },
+  {
+    "id": "ACC-2026-054",
+    "location": "Malé",
+    "street": "Majeedheemagu / Henveiru Sto phermacy kairi",
+    "lat": 4.174579,
+    "lng": 73.515503,
+    "notes": "Not Injured | Action: Others",
+    "accidentType": "Motorcycle × Pedestrian",
+    "createdAt": "2026-12-08T21:27:00+05:00",
+    "vehicles": [
+      {
+        "reg": "—",
+        "model": "Motorcycle",
+        "damage": "—",
+        "insurance": "—"
+      }
+    ],
+    "people": []
+  }
+];
       }
 
       function loadAccidents() {
@@ -1009,23 +2061,9 @@ function doPost(e) {
             if (data.records.length === 0 && accidents.length > 0 && !silent) {
               await pushToCloud({ action: 'replaceAll', records: accidents });
             } else {
-              const debriefs = data.records.filter(function (r) { return r && r.recordType === 'debrief'; });
-              const casesOnly = data.records.filter(function (r) { return r && r.recordType !== 'debrief'; });
-              let changed = false;
-              if (debriefs.length > 0) {
-                debriefs.sort(function (a, b) { return String(b.createdAt || '').localeCompare(String(a.createdAt || '')); });
-                if (JSON.stringify(currentDebrief) !== JSON.stringify(debriefs[0])) {
-                  currentDebrief = debriefs[0];
-                  saveDebrief(currentDebrief);
-                  changed = true;
-                }
-              }
-              if (JSON.stringify(accidents) !== JSON.stringify(casesOnly)) {
-                accidents = casesOnly;
+              if (JSON.stringify(accidents) !== JSON.stringify(data.records)) {
+                accidents = data.records;
                 saveAccidents(accidents);
-                changed = true;
-              }
-              if (changed) {
                 renderAll();
               }
             }
@@ -1082,8 +2120,11 @@ function doPost(e) {
       let isKiosk = false;
       let ageChartInstance = null;
       let modelChartInstance = null;
-      let debriefChartInstance = null;
-      let activeLeftSlide = 'charts';
+      let dailyTrendChartInstance = null;
+      let collisionTypeChartInstance = null;
+      let peakTimeChartInstance = null;
+      let dutyShiftChartInstance = null;
+      let activeLeftSlide = 1;
       let pickedLatLng = { lat: 4.1753, lng: 73.5089 };
       let mapAnimatedOnce = false;
       const currentMapStyle = 'grid';
@@ -1267,7 +2308,7 @@ function doPost(e) {
 
         if (options.mode === 'ops') {
           const monthlyMale = getCurrentMonthAccidents().filter(function (acc) {
-            return acc.location === 'Malé';
+            return acc.location === 'Malé' && typeof acc.lat === 'number' && typeof acc.lng === 'number' && isFinite(acc.lat) && isFinite(acc.lng);
           });
 
           const pinsG = svg.append('g').attr('filter', isDark ? 'url(#map-neon-glow)' : null);
@@ -1361,7 +2402,6 @@ function doPost(e) {
         }
         renderMaps();
         renderCharts();
-        renderOpsDebrief();
       }
 
       function setRoute(route) {
@@ -1765,8 +2805,310 @@ function doPost(e) {
             }
           }
         });
+        // --- New Chart Helpers (Past 7 Days, Collision Types, Peak Hours, Duty Shifts) ---
+        function toLocalDateKey(dt) {
+          return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
+        }
+
+        function inferVehicleCategory(v) {
+          if (!v) return 'Other';
+          if (v.type) return String(v.type).trim();
+          const m = String(v.model || '').toLowerCase();
+          if (/bus|coaster/.test(m)) return 'Bus';
+          if (/pickup|hilux|l200|triton|navara|ranger|truck|lorry|canter|d-max|dmax/.test(m)) return 'Pickup';
+          if (/van|nv200|hiace|every|townace/.test(m)) return 'Van';
+          if (/pcx|airblade|nmax|click|wave|scoopy|aerox|dio|vario|moto|bike|scooter|vespa|yamaha|honda/.test(m) && !/civic|accord|fit|city|vezel|cr-v/.test(m)) return 'Motorcycle';
+          if (/bicycle|cycle/.test(m)) return 'Bicycle';
+          if (/car|vitz|swift|corolla|civic|fit|alto|wagon|aqua|prius|march|note|mazda|sedan|suv/.test(m)) return 'Car';
+          return 'Vehicle';
+        }
+
+        function getCollisionTypeLabel(a) {
+          if (a && a.accidentType) return String(a.accidentType).trim();
+          const vs = Array.isArray(a.vehicles) ? a.vehicles : [];
+          if (vs.length === 0) return 'Unspecified';
+          if (vs.length === 1) return 'Solo ' + inferVehicleCategory(vs[0]);
+          const cats = vs.slice(0, 2).map(inferVehicleCategory).sort();
+          return cats[0] + ' × ' + cats[1];
+        }
+
+        const past7Days = [];
+        const nowRef = new Date();
+        for (let offset = 6; offset >= 0; offset--) {
+          const d = new Date(nowRef.getFullYear(), nowRef.getMonth(), nowRef.getDate() - offset);
+          past7Days.push({
+            key: toLocalDateKey(d),
+            label: d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+          });
+        }
+        const dayIndexMap = {};
+        past7Days.forEach(function (d, idx) { dayIndexMap[d.key] = idx; });
+
+        const dailyCounts = [0, 0, 0, 0, 0, 0, 0];
+        const nightCounts = [0, 0, 0, 0, 0, 0, 0];   // 00:00 - 07:59
+        const morningCounts = [0, 0, 0, 0, 0, 0, 0]; // 08:00 - 15:59
+        const eveningCounts = [0, 0, 0, 0, 0, 0, 0]; // 16:00 - 23:59
+        const twoHourCounts = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+
+        accidents.forEach(function (a) {
+          if (!a.createdAt) return;
+          const dt = new Date(a.createdAt);
+          if (isNaN(dt.getTime())) return;
+          const idx = dayIndexMap[toLocalDateKey(dt)];
+          if (idx === undefined) return;
+          dailyCounts[idx]++;
+          const hr = dt.getHours();
+          twoHourCounts[Math.floor(hr / 2)]++;
+          if (hr < 8) nightCounts[idx]++;
+          else if (hr < 16) morningCounts[idx]++;
+          else eveningCounts[idx]++;
+        });
+
+        // 3. Accidents Per Day (Past 7 Days - Line Graph)
+        const dailyCanvas = document.getElementById('dailyTrendChart');
+        if (dailyCanvas) {
+          const dCtx = dailyCanvas.getContext('2d');
+          const lineGrad = dCtx.createLinearGradient(0, 0, 0, 180);
+          lineGrad.addColorStop(0, isDark ? 'rgba(56, 189, 248, 0.32)' : 'rgba(14, 165, 233, 0.25)');
+          lineGrad.addColorStop(1, 'rgba(56, 189, 248, 0.0)');
+          if (dailyTrendChartInstance) dailyTrendChartInstance.destroy();
+          dailyTrendChartInstance = new Chart(dCtx, {
+            type: 'line',
+            data: {
+              labels: past7Days.map(function (d) { return d.label; }),
+              datasets: [{
+                label: 'Accidents',
+                data: dailyCounts,
+                borderColor: '#38bdf8',
+                backgroundColor: lineGrad,
+                borderWidth: 2.5,
+                tension: 0.35,
+                fill: true,
+                pointRadius: 3.5,
+                pointHoverRadius: 5,
+                pointBackgroundColor: '#38bdf8',
+                pointBorderColor: isDark ? '#0f172a' : '#ffffff',
+                pointBorderWidth: 1.5
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              animation: chartsAnimatedOnce ? false : { duration: 1200, easing: 'easeOutQuart' },
+              plugins: { legend: { display: false } },
+              scales: {
+                x: {
+                  ticks: { color: textColor, font: { family: 'Inter', size: 12.5, weight: '700' } },
+                  grid: { display: false }
+                },
+                y: {
+                  beginAtZero: true,
+                  suggestedMax: Math.max(3, Math.max.apply(null, dailyCounts) + 1),
+                  ticks: { stepSize: 1, color: textColor, font: { size: 13, weight: '600' } },
+                  grid: { color: gridColor }
+                }
+              }
+            }
+          });
+        }
+
+        // 4. Accident Types (Collision Pairs - Horizontal Bar Graph matching Top Vehicle Models)
+        const collisionCounts = {};
+        monthly.forEach(function (a) {
+          const label = getCollisionTypeLabel(a);
+          collisionCounts[label] = (collisionCounts[label] || 0) + 1;
+        });
+        const collisionEntries = Object.keys(collisionCounts)
+          .map(function (k) { return [k, collisionCounts[k]]; })
+          .sort(function (a, b) { return b[1] - a[1]; })
+          .slice(0, 6);
+
+        const collisionCanvas = document.getElementById('collisionTypeChart');
+        if (collisionCanvas) {
+          const cCtx = collisionCanvas.getContext('2d');
+          if (collisionTypeChartInstance) collisionTypeChartInstance.destroy();
+          collisionTypeChartInstance = new Chart(cCtx, {
+            type: 'bar',
+            data: {
+              labels: collisionEntries.length ? collisionEntries.map(function (e) { return e[0]; }) : ['No Data'],
+              datasets: [{
+                label: 'Cases',
+                data: collisionEntries.length ? collisionEntries.map(function (e) { return e[1]; }) : [0],
+                backgroundColor: function (context) {
+                  const chart = context.chart;
+                  const area = chart.chartArea;
+                  if (!area) return 'rgba(129, 140, 248, 0.85)';
+                  const g = chart.ctx.createLinearGradient(area.left, 0, area.right, 0);
+                  g.addColorStop(0, 'rgba(99, 102, 241, 0.72)');
+                  g.addColorStop(1, '#38bdf8');
+                  return g;
+                },
+                glowColor: isDark ? 'rgba(129, 140, 248, 0.7)' : 'rgba(99, 102, 241, 0.25)',
+                borderRadius: 6,
+                barPercentage: 0.65
+              }]
+            },
+            plugins: [barGlowPlugin],
+            options: {
+              indexAxis: 'y',
+              responsive: true,
+              maintainAspectRatio: false,
+              animation: chartsAnimatedOnce ? false : { duration: 1400, easing: 'easeOutQuart' },
+              layout: { padding: { left: 10, right: 12, top: 2, bottom: 2 } },
+              plugins: { legend: { display: false } },
+              scales: {
+                x: { beginAtZero: true, ticks: { stepSize: 1, color: textColor, font: { size: 13, weight: '600' } }, grid: { color: gridColor } },
+                y: {
+                  afterFit: function (scale) { scale.width = Math.max(scale.width, 150); },
+                  ticks: { autoSkip: false, padding: 8, color: textColor, font: { family: 'Inter', size: 12.5, weight: '700' } },
+                  grid: { display: false }
+                }
+              }
+            }
+          });
+        }
+
+        // 5. Peak Accident Times (Past 7 Days - 2-hour buckets)
+        const peakCanvas = document.getElementById('peakTimeChart');
+        if (peakCanvas) {
+          const pCtx = peakCanvas.getContext('2d');
+          const twoHourLabels = ['00h', '02h', '04h', '06h', '08h', '10h', '12h', '14h', '16h', '18h', '20h', '22h'];
+          const peakMax = Math.max(1, Math.max.apply(null, twoHourCounts));
+          if (peakTimeChartInstance) peakTimeChartInstance.destroy();
+          peakTimeChartInstance = new Chart(pCtx, {
+            type: 'bar',
+            data: {
+              labels: twoHourLabels,
+              datasets: [{
+                label: 'Accidents',
+                data: twoHourCounts,
+                backgroundColor: twoHourCounts.map(function (v) {
+                  return v === peakMax && v > 0 ? '#38bdf8' : (isDark ? 'rgba(96, 165, 250, 0.5)' : 'rgba(59, 130, 246, 0.55)');
+                }),
+                glowColor: isDark ? 'rgba(56, 189, 248, 0.65)' : 'rgba(14, 165, 233, 0.22)',
+                borderRadius: 5,
+                barPercentage: 0.72
+              }]
+            },
+            plugins: [barGlowPlugin],
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              animation: chartsAnimatedOnce ? false : { duration: 1200, easing: 'easeOutQuart' },
+              plugins: { legend: { display: false } },
+              scales: {
+                x: {
+                  ticks: { autoSkip: false, color: textColor, font: { family: 'Inter', size: 12, weight: '700' } },
+                  grid: { display: false }
+                },
+                y: {
+                  beginAtZero: true,
+                  suggestedMax: Math.max(2, peakMax + 1),
+                  ticks: { stepSize: 1, color: textColor, font: { size: 13, weight: '600' } },
+                  grid: { color: gridColor }
+                }
+              }
+            }
+          });
+        }
+
+        // 6. Accidents by Duty (3 Lines: Night 00-08, Morning 08-16, Evening 16-24 over Past 7 Days)
+        const dutyCanvas = document.getElementById('dutyShiftChart');
+        if (dutyCanvas) {
+          const sCtx = dutyCanvas.getContext('2d');
+          const dutyMax = Math.max(2, Math.max.apply(null, nightCounts.concat(morningCounts, eveningCounts)) + 1);
+          if (dutyShiftChartInstance) dutyShiftChartInstance.destroy();
+          dutyShiftChartInstance = new Chart(sCtx, {
+            type: 'line',
+            data: {
+              labels: past7Days.map(function (d) { return d.label; }),
+              datasets: [
+                {
+                  label: 'Night (00:00–08:00)',
+                  data: nightCounts,
+                  borderColor: '#818cf8',
+                  backgroundColor: '#818cf8',
+                  borderWidth: 2.5,
+                  tension: 0.3,
+                  pointRadius: 3,
+                  pointHoverRadius: 5
+                },
+                {
+                  label: 'Morning (08:00–16:00)',
+                  data: morningCounts,
+                  borderColor: '#38bdf8',
+                  backgroundColor: '#38bdf8',
+                  borderWidth: 2.5,
+                  tension: 0.3,
+                  pointRadius: 3,
+                  pointHoverRadius: 5
+                },
+                {
+                  label: 'Evening (16:00–00:00)',
+                  data: eveningCounts,
+                  borderColor: '#f472b6',
+                  backgroundColor: '#f472b6',
+                  borderWidth: 2.5,
+                  tension: 0.3,
+                  pointRadius: 3,
+                  pointHoverRadius: 5
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              animation: chartsAnimatedOnce ? false : { duration: 1200, easing: 'easeOutQuart' },
+              plugins: { legend: { display: false } },
+              scales: {
+                x: {
+                  ticks: { color: textColor, font: { family: 'Inter', size: 12.5, weight: '700' } },
+                  grid: { display: false }
+                },
+                y: {
+                  beginAtZero: true,
+                  suggestedMax: dutyMax,
+                  ticks: { stepSize: 1, color: textColor, font: { size: 13, weight: '600' } },
+                  grid: { color: gridColor }
+                }
+              }
+            }
+          });
+        }
+
         chartsAnimatedOnce = true;
       }
+
+      function setLeftSlide(slideNum) {
+        activeLeftSlide = slideNum;
+        [1, 2, 3].forEach(function (n) {
+          const el = document.getElementById('left-slide-' + n);
+          if (!el) return;
+          if (n === slideNum) {
+            el.classList.remove('hidden', 'opacity-0', 'pointer-events-none', 'z-0');
+            el.classList.add('opacity-100', 'pointer-events-auto', 'z-10');
+          } else {
+            el.classList.remove('opacity-100', 'pointer-events-auto', 'z-10');
+            el.classList.add('opacity-0', 'pointer-events-none', 'z-0', 'hidden', 'lg:grid');
+          }
+        });
+        if (slideNum === 1) {
+          if (ageChartInstance) ageChartInstance.resize();
+          if (modelChartInstance) modelChartInstance.resize();
+        } else if (slideNum === 2) {
+          if (dailyTrendChartInstance) dailyTrendChartInstance.resize();
+          if (collisionTypeChartInstance) collisionTypeChartInstance.resize();
+        } else if (slideNum === 3) {
+          if (peakTimeChartInstance) peakTimeChartInstance.resize();
+          if (dutyShiftChartInstance) dutyShiftChartInstance.resize();
+        }
+      }
+
+      setInterval(function () {
+        if (currentRoute !== 'ops') return;
+        const nextSlide = activeLeftSlide >= 3 ? 1 : activeLeftSlide + 1;
+        setLeftSlide(nextSlide);
+      }, 15000);
 
       function addVehicleRow() {
         const container = document.getElementById('vehicles-container');
@@ -1873,201 +3215,8 @@ function doPost(e) {
         addPersonRow();
       }
 
-      function renderOpsDebrief() {
-        const summaryEl = document.getElementById('debrief-summary-strip');
-        const bodyEl = document.getElementById('debrief-split-body');
-        const otherEl = document.getElementById('debrief-other-strip');
-        const chartCanvas = document.getElementById('debriefChart');
-        if (!summaryEl || !bodyEl || !otherEl || !chartCanvas) return;
-
-        const d = currentDebrief || getDefaultDebrief();
-        const m = d.male || {};
-        const b = d.bridge || {};
-        const o = d.other || {};
-
-        const totalAcc = (m.accidents || 0) + (b.accidents || 0);
-        const totalInj = (m.casualInjuries || 0) + (m.seriousInjuries || 0) + (b.casualInjuries || 0) + (b.seriousInjuries || 0);
-        const totalAction = (m.towed || 0) + (b.towed || 0) + (o.towedVehicle || 0) + (m.arrest || 0) + (b.arrest || 0);
-
-        summaryEl.innerHTML =
-          '<div class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-sky-500/10 border border-sky-400/25">' +
-            '<i data-lucide="car" class="w-4 h-4 text-sky-400 shrink-0"></i>' +
-            '<div class="min-w-0"><div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 leading-none">Accidents</div><div class="text-base font-black text-slate-900 dark:text-white tabular-nums leading-tight mt-0.5">' + String(totalAcc).padStart(2, '0') + '</div></div>' +
-          '</div>' +
-          '<div class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-rose-500/10 border border-rose-400/25">' +
-            '<i data-lucide="heart-pulse" class="w-4 h-4 text-rose-400 shrink-0"></i>' +
-            '<div class="min-w-0"><div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 leading-none">Injuries</div><div class="text-base font-black text-slate-900 dark:text-white tabular-nums leading-tight mt-0.5">' + String(totalInj).padStart(2, '0') + '</div></div>' +
-          '</div>' +
-          '<div class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-amber-500/10 border border-amber-400/25">' +
-            '<i data-lucide="shield-alert" class="w-4 h-4 text-amber-400 shrink-0"></i>' +
-            '<div class="min-w-0"><div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 leading-none">Tow / Arrest</div><div class="text-base font-black text-slate-900 dark:text-white tabular-nums leading-tight mt-0.5">' + String(totalAction).padStart(2, '0') + '</div></div>' +
-          '</div>';
-
-        const isDark = document.documentElement.classList.contains('dark');
-        const gridColor = isDark ? 'rgba(148, 163, 184, 0.14)' : 'rgba(15, 23, 42, 0.07)';
-        const labelColor = isDark ? '#cbd5e1' : '#334155';
-        const chartLabels = ['Accidents', 'Casual Inj.', 'Serious Inj.', 'No Scene', 'Resolved', 'Hit & Run', 'Arrest', 'Towed'];
-        const maleChartData = [m.accidents || 0, m.casualInjuries || 0, m.seriousInjuries || 0, m.noScene || 0, m.resolved || 0, m.hitAndRun || 0, m.arrest || 0, m.towed || 0];
-        const bridgeChartData = [b.accidents || 0, b.casualInjuries || 0, b.seriousInjuries || 0, b.noScene || 0, b.resolved || 0, b.hitAndRun || 0, b.arrest || 0, b.towed || 0];
-        const chartMax = Math.max(2, Math.max.apply(null, maleChartData.concat(bridgeChartData)));
-
-        if (debriefChartInstance) debriefChartInstance.destroy();
-        debriefChartInstance = new Chart(chartCanvas.getContext('2d'), {
-          type: 'bar',
-          data: {
-            labels: chartLabels,
-            datasets: [
-              {
-                label: 'Malé',
-                data: maleChartData,
-                backgroundColor: 'rgba(56, 189, 248, 0.85)',
-                borderRadius: 4,
-                barPercentage: 0.78,
-                categoryPercentage: 0.72
-              },
-              {
-                label: 'Bridge',
-                data: bridgeChartData,
-                backgroundColor: 'rgba(129, 140, 248, 0.85)',
-                borderRadius: 4,
-                barPercentage: 0.78,
-                categoryPercentage: 0.72
-              }
-            ]
-          },
-          options: {
-            indexAxis: 'y',
-            responsive: true,
-            maintainAspectRatio: false,
-            animation: { duration: 450 },
-            plugins: {
-              legend: { display: false },
-              tooltip: {
-                backgroundColor: isDark ? 'rgba(15,23,42,0.94)' : 'rgba(255,255,255,0.96)',
-                titleColor: isDark ? '#f8fafc' : '#0f172a',
-                bodyColor: isDark ? '#cbd5e1' : '#334155',
-                borderColor: 'rgba(99,102,241,0.35)',
-                borderWidth: 1
-              }
-            },
-            scales: {
-              x: {
-                beginAtZero: true,
-                suggestedMax: chartMax,
-                ticks: { stepSize: 1, color: labelColor, font: { size: 10, weight: '700' } },
-                grid: { color: gridColor }
-              },
-              y: {
-                ticks: { color: labelColor, font: { size: 10, weight: '700' } },
-                grid: { display: false }
-              }
-            }
-          },
-          plugins: [barGlowPlugin]
-        });
-
-        function buildZoneHtml(title, iconName, accentClass, activeCls, numActiveCls, items) {
-          const pills = items.map(function (it) {
-            const active = it.val > 0;
-            const cls = active
-              ? activeCls + ' font-bold'
-              : 'bg-slate-100/60 dark:bg-slate-800/45 text-slate-500 dark:text-slate-400 border-transparent font-medium';
-            const numCls = active ? numActiveCls + ' font-black' : 'text-slate-500 dark:text-slate-400 font-bold';
-            return '<div class="flex items-center justify-between gap-1 px-1.5 py-0.5 rounded-md border text-[10px] leading-tight ' + cls + '">' +
-              '<span class="truncate">' + it.label + '</span>' +
-              '<span class="tabular-nums ' + numCls + '">' + String(it.val).padStart(2, '0') + '</span>' +
-            '</div>';
-          }).join('');
-          return '<div class="p-2 rounded-xl bg-slate-100/50 dark:bg-slate-950/40 border border-white/20 dark:border-white/5 flex flex-col justify-between min-h-0">' +
-            '<div class="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider mb-1 ' + accentClass + '">' +
-              '<i data-lucide="' + iconName + '" class="w-3.5 h-3.5 shrink-0"></i>' +
-              '<span>' + title + '</span>' +
-            '</div>' +
-            '<div class="grid grid-cols-2 gap-1 flex-1 content-start">' + pills + '</div>' +
-          '</div>';
-        }
-
-        const maleItems = [
-          { label: 'Accidents', val: m.accidents || 0 },
-          { label: 'Casual Inj.', val: m.casualInjuries || 0 },
-          { label: 'Serious Inj.', val: m.seriousInjuries || 0 },
-          { label: 'No Scene', val: m.noScene || 0 },
-          { label: 'Resolved', val: m.resolved || 0 },
-          { label: 'Hit & Run', val: m.hitAndRun || 0 },
-          { label: 'Arrest', val: m.arrest || 0 },
-          { label: 'Lic. Seized', val: m.licenseSeized || 0 },
-          { label: 'Towed', val: m.towed || 0 },
-          { label: 'Solo Fall', val: m.soloFall || 0 },
-          { label: 'Sent CPC', val: m.sentCPC || 0 },
-          { label: 'Sent FCPD', val: m.sentFCPD || 0 }
-        ];
-
-        const bridgeItems = [
-          { label: 'Accidents', val: b.accidents || 0 },
-          { label: 'Casual Inj.', val: b.casualInjuries || 0 },
-          { label: 'Serious Inj.', val: b.seriousInjuries || 0 },
-          { label: 'No Scene', val: b.noScene || 0 },
-          { label: 'Resolved', val: b.resolved || 0 },
-          { label: 'Hit & Run', val: b.hitAndRun || 0 },
-          { label: 'Arrest', val: b.arrest || 0 },
-          { label: 'Lic. Seized', val: b.licenseSeized || 0 },
-          { label: 'Towed', val: b.towed || 0 },
-          { label: 'Solo Fall', val: b.soloFall || 0 },
-          { label: 'Sent CPC', val: b.sentCPC || 0 },
-          { label: 'Sent FCPD', val: b.sentFCPD || 0 }
-        ];
-
-        bodyEl.innerHTML =
-          buildZoneHtml('Malé Area', 'map-pin', 'text-sky-600 dark:text-sky-300', 'bg-sky-500/15 dark:bg-sky-400/15 text-sky-700 dark:text-sky-200 border-sky-400/35', 'text-sky-600 dark:text-sky-300', maleItems) +
-          buildZoneHtml('Bridge & Hwy', 'route', 'text-indigo-600 dark:text-indigo-300', 'bg-indigo-500/15 dark:bg-indigo-400/15 text-indigo-700 dark:text-indigo-200 border-indigo-400/35', 'text-indigo-600 dark:text-indigo-300', bridgeItems);
-
-        const otherPairs = [
-          ['Plate', o.numberPlate || 0],
-          ['Incident', o.incident || 0],
-          ['Towed', o.towedVehicle || 0],
-          ['Tow Inc.', o.towIncidents || 0],
-          ['Tow Yard', o.towYardIncident || 0]
-        ];
-        otherEl.innerHTML =
-          '<span class="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-300"><i data-lucide="truck" class="w-3.5 h-3.5"></i>Tow:</span>' +
-          otherPairs.map(function (p) {
-            const active = p[1] > 0;
-            return '<span class="' + (active ? 'text-amber-600 dark:text-amber-300 font-bold' : '') + '">' + p[0] + ': <strong class="tabular-nums">' + String(p[1]).padStart(2, '0') + '</strong></span>';
-          }).join('');
-
-        if (window.lucide) lucide.createIcons();
-      }
-
-      function setLeftSlide(slideName) {
-        activeLeftSlide = slideName;
-        const chartsSlide = document.getElementById('left-slide-charts');
-        const debriefSlide = document.getElementById('left-slide-debrief');
-        if (!chartsSlide || !debriefSlide) return;
-
-        if (slideName === 'debrief') {
-          chartsSlide.classList.remove('opacity-100', 'pointer-events-auto', 'z-10');
-          chartsSlide.classList.add('opacity-0', 'pointer-events-none', 'z-0', 'hidden', 'lg:grid');
-          debriefSlide.classList.remove('hidden', 'opacity-0', 'pointer-events-none', 'z-0');
-          debriefSlide.classList.add('opacity-100', 'pointer-events-auto', 'z-10');
-          if (debriefChartInstance) debriefChartInstance.resize();
-        } else {
-          debriefSlide.classList.remove('opacity-100', 'pointer-events-auto', 'z-10');
-          debriefSlide.classList.add('opacity-0', 'pointer-events-none', 'z-0', 'hidden', 'lg:grid');
-          chartsSlide.classList.remove('hidden', 'opacity-0', 'pointer-events-none', 'z-0');
-          chartsSlide.classList.add('opacity-100', 'pointer-events-auto', 'z-10');
-          if (ageChartInstance) ageChartInstance.resize();
-          if (modelChartInstance) modelChartInstance.resize();
-        }
-      }
-
-      setInterval(function () {
-        if (currentRoute !== 'ops') return;
-        setLeftSlide(activeLeftSlide === 'charts' ? 'debrief' : 'charts');
-      }, 10000);
-
       function renderAll() {
         renderKPIs();
-        renderOpsDebrief();
         renderRecordList();
         renderCharts();
         setTimeout(renderMaps, 30);
@@ -2243,57 +3392,6 @@ function doPost(e) {
           showToast('Restored default Maldives Police Service crest.', 'success');
         });
       }
-
-      (function initDebriefUI() {
-        const pasteEl = document.getElementById('debrief-paste-input');
-        const previewEl = document.getElementById('debrief-parse-preview');
-        const submitBtn = document.getElementById('debrief-submit-btn');
-        const clearBtn = document.getElementById('debrief-clear-btn');
-        if (!pasteEl || !previewEl) return;
-
-        function renderPreview(text) {
-          if (!text.trim()) {
-            previewEl.innerHTML = '<p class="text-slate-500 dark:text-slate-400">Paste a debrief message to preview extracted numbers.</p>';
-            return;
-          }
-          const p = parseDutyDebrief(text);
-          previewEl.innerHTML =
-            '<div class="grid grid-cols-2 gap-2">' +
-              '<div><strong class="text-sky-500">Malé Area:</strong> Acc ' + p.male.accidents + ', Cas ' + p.male.casualInjuries + ', Ser ' + p.male.seriousInjuries + ', NoScn ' + p.male.noScene + ', Res ' + p.male.resolved + ', H&R ' + p.male.hitAndRun + '</div>' +
-              '<div><strong class="text-indigo-400">Bridge &amp; Hwy:</strong> Acc ' + p.bridge.accidents + ', Cas ' + p.bridge.casualInjuries + ', Ser ' + p.bridge.seriousInjuries + ', Arr ' + p.bridge.arrest + ', NoScn ' + p.bridge.noScene + ', Res ' + p.bridge.resolved + '</div>' +
-            '</div>';
-        }
-
-        pasteEl.addEventListener('input', function () {
-          renderPreview(pasteEl.value);
-        });
-
-        if (clearBtn) {
-          clearBtn.addEventListener('click', function () {
-            pasteEl.value = '';
-            renderPreview('');
-          });
-        }
-
-        if (submitBtn) {
-          submitBtn.addEventListener('click', function () {
-            const raw = pasteEl.value.trim();
-            if (!raw) {
-              showToast('Paste a Duty Debrief message first.', 'error');
-              return;
-            }
-            const parsed = parseDutyDebrief(raw);
-            parsed.id = 'DEBRIEF-' + Date.now();
-            parsed.recordType = 'debrief';
-            parsed.createdAt = new Date().toISOString();
-            currentDebrief = parsed;
-            saveDebrief(currentDebrief);
-            pushToCloud({ action: 'add', record: currentDebrief });
-            renderOpsDebrief();
-            showToast('Duty Debrief published to /ops.', 'success');
-          });
-        }
-      })();
 
       const greetInput = document.getElementById('greeting-name-input');
       if (greetInput) {
