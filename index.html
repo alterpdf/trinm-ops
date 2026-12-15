@@ -519,7 +519,11 @@
         <h1 class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">Record Traffic Accident</h1>
         <p class="text-sm text-slate-500 dark:text-slate-400">Log accidents to update the live operations dashboard and historical archive.</p>
       </div>
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-2 flex-wrap">
+        <button id="open-license-import-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-sky-500/10 hover:bg-sky-500/20 text-sky-600 dark:text-sky-400 border border-sky-500/30 transition-colors">
+          <i data-lucide="clipboard-paste" class="w-4 h-4"></i>
+          <span>Import License</span>
+        </button>
         <button id="export-json-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors">
           <i data-lucide="download" class="w-4 h-4"></i>
           <span>Export All JSON</span>
@@ -535,8 +539,21 @@
     <!-- Accident Input Form (Left Desktop Column) -->
     <form id="accident-form" class="xl:col-span-7 bg-white/85 dark:bg-[#12151C]/85 backdrop-blur-md border border-slate-200/80 dark:border-white/[0.08] rounded-xl p-6 space-y-5">
       <div class="space-y-4">
-        <h2 class="text-sm font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">1. Location &amp; Map Pin</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">1. Incident Details &amp; Map Pin</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div>
+            <label for="f-datetime" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">Date &amp; Time *</label>
+            <input id="f-datetime" type="datetime-local" required class="w-full px-3.5 py-2.5 rounded-md bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          </div>
+
+          <div>
+            <label for="f-road-surface" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">Road Surface *</label>
+            <select id="f-road-surface" required class="w-full px-4 py-2.5 rounded-md bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500">
+              <option value="Dry">Dry</option>
+              <option value="Wet">Wet</option>
+            </select>
+          </div>
+
           <div>
             <label for="f-location" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">Location Zone *</label>
             <select id="f-location" required class="w-full px-4 py-2.5 rounded-md bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500">
@@ -548,9 +565,20 @@
 
           <div>
             <label for="f-street" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">Road / Landmark</label>
-            <input id="f-street" type="text" placeholder="e.g., Majeedhee Magu" class="w-full px-4 py-2.5 rounded-md bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            <input id="f-street" type="text" placeholder="e.g., Orchid magu Reefside kairi" class="w-full px-4 py-2.5 rounded-md bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500" />
           </div>
-
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+          <div class="sm:col-span-2">
+            <label class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">Scene IO(s)</label>
+            <div class="flex flex-wrap items-center gap-2 px-3 py-2 rounded-md bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700">
+              <span id="f-primary-io-badge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-mono font-bold bg-sky-500/15 text-sky-600 dark:text-sky-400 border border-sky-500/30">--</span>
+              <div id="f-co-ios-chips" class="flex flex-wrap items-center gap-1.5"></div>
+              <input id="f-co-io-input" type="text" list="officers-service-datalist" placeholder="Add 2nd IO (e.g., 1234) &amp; Enter" class="flex-1 min-w-[160px] bg-transparent text-xs font-mono text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none" />
+              <button id="f-add-co-io-btn" type="button" class="px-2 py-1 rounded text-[11px] font-semibold bg-sky-500/10 hover:bg-sky-500/20 text-sky-600 dark:text-sky-400 transition-colors">+ Add</button>
+              <datalist id="officers-service-datalist"></datalist>
+            </div>
+          </div>
           <div>
             <label for="f-coords" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">Pin Coordinates (Click map)</label>
             <input id="f-coords" type="text" readonly class="w-full px-4 py-2.5 rounded-md bg-slate-100 dark:bg-slate-950/60 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-600 dark:text-slate-300" value="4.1753, 73.5089" />
@@ -561,24 +589,16 @@
 
       <div class="space-y-3 pt-2 border-t border-slate-200 dark:border-slate-800">
         <div class="flex items-center justify-between">
-          <h2 class="text-sm font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">2. Vehicles Involved</h2>
-          <button id="add-vehicle-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-500/10 hover:bg-sky-500/20 text-sky-600 dark:text-sky-400 transition-colors">
+          <div>
+            <h2 class="text-sm font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">2. Subjects Involved</h2>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">Add each Vehicle (with its Driver &amp; Passengers), Pedestrian, or Object involved.</p>
+          </div>
+          <button id="add-subject-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-500/10 hover:bg-sky-500/20 text-sky-600 dark:text-sky-400 transition-colors shrink-0">
             <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-            <span>Add Vehicle</span>
+            <span>Add Subject</span>
           </button>
         </div>
-        <div id="vehicles-container" class="space-y-3"></div>
-      </div>
-
-      <div class="space-y-3 pt-2 border-t border-slate-200 dark:border-slate-800">
-        <div class="flex items-center justify-between">
-          <h2 class="text-sm font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">3. Drivers / Passengers / Pedestrians</h2>
-          <button id="add-person-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-500/10 hover:bg-sky-500/20 text-sky-600 dark:text-sky-400 transition-colors">
-            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-            <span>Add Person</span>
-          </button>
-        </div>
-        <div id="people-container" class="space-y-3"></div>
+        <div id="subjects-container" class="space-y-4"></div>
       </div>
 
       <div class="pt-2 border-t border-slate-200 dark:border-slate-800">
@@ -794,6 +814,88 @@
   </main>
 
   <!-- Admin Edit Profile Modal -->
+  <!-- WhatsApp Report Share Modal -->
+  <div id="whatsapp-share-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl rounded-2xl bg-white dark:bg-[#12151C] border border-slate-200 dark:border-white/[0.1] shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-white/[0.08] flex items-center justify-between gap-3">
+        <div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">WhatsApp Group Report</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Review, copy, or share directly to your unit WhatsApp group.</p>
+        </div>
+        <button id="wa-modal-close" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-colors">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto flex-1">
+        <textarea id="wa-message-preview" rows="16" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs font-mono leading-relaxed text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea>
+      </div>
+      <div class="px-5 py-3.5 border-t border-slate-200 dark:border-white/[0.08] flex flex-wrap items-center justify-end gap-2 bg-slate-50/60 dark:bg-slate-900/40">
+        <button id="wa-modal-cancel" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">Close</button>
+        <button id="wa-copy-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 transition-colors">
+          <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+          <span>Copy Message</span>
+        </button>
+        <button id="wa-share-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition-colors">
+          <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+          <span>Share to WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- License Import Modal -->
+  <div id="license-import-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-5xl rounded-2xl bg-white dark:bg-[#12151C] border border-slate-200 dark:border-white/[0.1] shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-white/[0.08] flex items-center justify-between gap-3">
+        <div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">Import License Record</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Paste one or more tab-separated rows copied from the License DB. Columns are organized automatically.</p>
+        </div>
+        <button id="license-modal-close" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-colors">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4 overflow-y-auto flex-1">
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="license-paste-input" class="text-xs font-semibold text-slate-700 dark:text-slate-200">Paste Copied License Row(s)</label>
+            <button id="license-paste-clear" type="button" class="text-[11px] font-semibold text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200">Clear</button>
+          </div>
+          <textarea id="license-paste-input" rows="3" placeholder="Example: A331867&#9;IBRAHIM AIKE AHMED&#9;29-04-2024&#9;29-04-2034&#9;29-04-2034&#9;MALDIVES&#9;A0, A1, C1, C3, C4&#9;A146752&#9;Active" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea>
+        </div>
+        <div id="license-preview-wrap" class="hidden space-y-2">
+          <div class="flex items-center justify-between">
+            <span id="license-preview-count" class="text-xs font-semibold text-slate-700 dark:text-slate-200"></span>
+            <span class="text-[11px] text-slate-500 dark:text-slate-400">Categories are split into individual tags</span>
+          </div>
+          <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-white/[0.08]">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead class="bg-slate-100/80 dark:bg-slate-900/80 text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <tr>
+                  <th class="px-3 py-2 font-semibold">ID Number</th>
+                  <th class="px-3 py-2 font-semibold">Full Name</th>
+                  <th class="px-3 py-2 font-semibold">Issued Date</th>
+                  <th class="px-3 py-2 font-semibold">Expiry Date</th>
+                  <th class="px-3 py-2 font-semibold">Renewal Date</th>
+                  <th class="px-3 py-2 font-semibold">Nationality</th>
+                  <th class="px-3 py-2 font-semibold">Categories</th>
+                  <th class="px-3 py-2 font-semibold">License Number</th>
+                  <th class="px-3 py-2 font-semibold">Status</th>
+                </tr>
+              </thead>
+              <tbody id="license-preview-tbody" class="divide-y divide-slate-200/70 dark:divide-white/[0.06] bg-white dark:bg-slate-950/60"></tbody>
+            </table>
+          </div>
+        </div>
+        <div id="license-parse-error" class="hidden text-xs text-rose-500 font-medium px-3 py-2 rounded-lg bg-rose-500/10 border border-rose-500/20"></div>
+      </div>
+      <div class="px-5 py-3.5 border-t border-slate-200 dark:border-white/[0.08] flex items-center justify-end gap-2 bg-slate-50/60 dark:bg-slate-900/40">
+        <button id="license-modal-cancel" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">Cancel</button>
+        <button id="license-modal-apply" type="button" disabled class="px-4 py-2 rounded-lg text-xs font-semibold bg-sky-500 hover:bg-sky-600 disabled:opacity-40 disabled:cursor-not-allowed text-white transition-colors">Save to Database</button>
+      </div>
+    </div>
+  </div>
+
   <div id="admin-edit-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-lg rounded-xl bg-white dark:bg-[#12151C] border border-slate-200 dark:border-white/[0.1] p-5 sm:p-6 space-y-5">
       <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-white/[0.08]">
@@ -2466,21 +2568,273 @@
         return headers;
       }
 
-      async function lookupPersonInSupabase(idCard) {
+      const LICENSE_CACHE_KEY = 'tiu_license_cache_v1';
+
+      function getLicenseCache() {
+        try {
+          const raw = localStorage.getItem(LICENSE_CACHE_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveLicensesToCache(records) {
+        if (!Array.isArray(records) || !records.length) return;
+        try {
+          const cache = getLicenseCache();
+          records.forEach(function (rec) {
+            if (!rec || !rec.idNumber) return;
+            cache[rec.idNumber.toUpperCase()] = {
+              id_card: rec.idNumber.toUpperCase(),
+              name: rec.fullName || '',
+              license: rec.licenseNumber || '',
+              license_issued_date: rec.issuedDate || '',
+              license_expiry_date: rec.expiryDate || '',
+              license_renewal_date: rec.renewalDate || '',
+              nationality: rec.nationality || '',
+              license_categories: Array.isArray(rec.categories) ? rec.categories : [],
+              license_status: rec.status || ''
+            };
+          });
+          localStorage.setItem(LICENSE_CACHE_KEY, JSON.stringify(cache));
+        } catch (e) {}
+      }
+
+      function toTitleCaseName(str) {
+        return String(str || '')
+          .trim()
+          .replace(/\s+/g, ' ')
+          .toLowerCase()
+          .replace(/(^|\s|[-'])([a-z])/g, function (_, sep, ch) {
+            return sep + ch.toUpperCase();
+          });
+      }
+
+      function computeAgeGroupFromDob(dobStr) {
+        if (!dobStr) return '';
+        const d = new Date(dobStr + 'T00:00:00');
+        if (isNaN(d.getTime())) return '';
+        const now = new Date();
+        let age = now.getFullYear() - d.getFullYear();
+        const mDiff = now.getMonth() - d.getMonth();
+        if (mDiff < 0 || (mDiff === 0 && now.getDate() < d.getDate())) {
+          age -= 1;
+        }
+        if (age < 0) return '';
+        if (age < 18) return 'Under 18';
+        if (age <= 24) return '18\u201324';
+        if (age <= 34) return '25\u201334';
+        if (age <= 44) return '35\u201344';
+        if (age <= 54) return '45\u201354';
+        return '55+';
+      }
+
+      function parseLicenseRows(rawText) {
+        const lines = String(rawText || '').split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+        const valid = [];
+        const invalidLines = [];
+        lines.forEach(function (line, idx) {
+          let cols = line.split('\t').map(function (c) { return c.trim(); });
+          if (cols.length < 9) {
+            cols = line.split(/\s{2,}/).map(function (c) { return c.trim(); });
+          }
+          if (cols.length > 0 && /^(id\s*number|id_card|id)$/i.test(cols[0])) {
+            return;
+          }
+          if (cols.length < 9 || !cols[0] || !cols[1]) {
+            invalidLines.push(idx + 1);
+            return;
+          }
+          const categories = String(cols[6] || '')
+            .split(/[,;]+/)
+            .map(function (c) { return c.trim().toUpperCase(); })
+            .filter(Boolean);
+          valid.push({
+            idNumber: String(cols[0] || '').trim().toUpperCase(),
+            fullName: toTitleCaseName(cols[1]),
+            issuedDate: String(cols[2] || '').trim(),
+            expiryDate: String(cols[3] || '').trim(),
+            renewalDate: String(cols[4] || '').trim(),
+            nationality: String(cols[5] || '').trim().toUpperCase(),
+            categories: categories,
+            licenseNumber: String(cols[7] || '').trim().toUpperCase(),
+            status: String(cols[8] || '').trim()
+          });
+        });
+        return { valid: valid, invalidLines: invalidLines };
+      }
+
+      async function upsertLicensesToSupabase(records) {
+        if (!Array.isArray(records) || !records.length) return { saved: 0, error: null };
+        saveLicensesToCache(records);
+        if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return { saved: records.length, error: null };
+        const rpcUrl = SUPABASE_URL.replace(/\/$/, '') + '/rest/v1/rpc/upsert_license';
+        const fallbackUrl = SUPABASE_URL.replace(/\/$/, '') + '/rest/v1/rpc/upsert_person';
+        const headers = getSupabaseHeaders();
+        let savedCount = 0;
+        let lastError = null;
+        for (let i = 0; i < records.length; i++) {
+          const rec = records[i];
+          try {
+            const res = await fetch(rpcUrl, {
+              method: 'POST',
+              headers: headers,
+              body: JSON.stringify({
+                p_id_card: rec.idNumber,
+                p_name: rec.fullName,
+                p_license: rec.licenseNumber,
+                p_issued_date: rec.issuedDate,
+                p_expiry_date: rec.expiryDate,
+                p_renewal_date: rec.renewalDate,
+                p_nationality: rec.nationality,
+                p_categories: rec.categories,
+                p_status: rec.status,
+                p_unit_key: DEFAULT_SYNC_PIN
+              })
+            });
+            if (res.ok) {
+              savedCount++;
+            } else {
+              let errMsg = 'HTTP ' + res.status;
+              try {
+                const errJson = await res.json();
+                if (errJson && (errJson.message || errJson.error)) errMsg = errJson.message || errJson.error;
+              } catch (e2) {}
+              lastError = errMsg;
+              // Fallback to upsert_person if upsert_license is not deployed yet
+              const fbRes = await fetch(fallbackUrl, {
+                method: 'POST',
+                headers: headers,
+                body: JSON.stringify({
+                  p_id_card: rec.idNumber,
+                  p_name: rec.fullName,
+                  p_phone: '',
+                  p_license: rec.licenseNumber,
+                  p_gender: '',
+                  p_age_group: '',
+                  p_unit_key: DEFAULT_SYNC_PIN
+                })
+              });
+              if (fbRes.ok) savedCount++;
+            }
+          } catch (e) {
+            lastError = e.message;
+          }
+        }
+        return { saved: savedCount, error: lastError };
+      }
+
+      async function lookupPersonInSupabase(idCard, reportErrors) {
         const cleanId = String(idCard || '').trim().toUpperCase();
-        if (!cleanId || !SUPABASE_URL || !SUPABASE_ANON_KEY) return null;
+        if (!cleanId) return null;
+        const cached = getLicenseCache()[cleanId] || null;
+        if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return cached;
         try {
           const res = await fetch(SUPABASE_URL.replace(/\/$/, '') + '/rest/v1/rpc/lookup_person', {
             method: 'POST',
             headers: getSupabaseHeaders(),
             body: JSON.stringify({ p_id_card: cleanId, p_unit_key: DEFAULT_SYNC_PIN })
           });
-          if (!res.ok) return null;
+          if (!res.ok) {
+            let errMsg = 'HTTP ' + res.status;
+            try {
+              const errJson = await res.json();
+              if (errJson && (errJson.message || errJson.hint || errJson.error)) {
+                errMsg = errJson.message || errJson.error || errMsg;
+              }
+            } catch (e2) {}
+            if (reportErrors) showToast('Database lookup error: ' + errMsg, 'error');
+            return cached;
+          }
           const rows = await res.json();
-          return (Array.isArray(rows) && rows.length > 0) ? rows[0] : null;
+          const row = (Array.isArray(rows) && rows.length > 0) ? rows[0] : null;
+          if (!row) return cached;
+          if (cached) {
+            row.license = row.license || cached.license;
+            row.license_issued_date = row.license_issued_date || cached.license_issued_date;
+            row.license_expiry_date = row.license_expiry_date || cached.license_expiry_date;
+            row.license_renewal_date = row.license_renewal_date || cached.license_renewal_date;
+            row.nationality = row.nationality || cached.nationality;
+            row.license_categories = (Array.isArray(row.license_categories) && row.license_categories.length) ? row.license_categories : cached.license_categories;
+            row.license_status = row.license_status || cached.license_status;
+          }
+          return row;
         } catch (e) {
-          return null;
+          if (reportErrors) showToast('Database connection error: ' + e.message, 'error');
+          return cached;
         }
+      }
+
+      function renderLicenseMetaStrip(scope, meta) {
+        if (!scope) return;
+        const box = scope.querySelector('.p-license-meta');
+        if (!box) return;
+        const cats = Array.isArray(meta.categories)
+          ? meta.categories
+          : (typeof meta.license_categories === 'string'
+              ? meta.license_categories.split(/[,;]+/).map(function (c) { return c.trim(); }).filter(Boolean)
+              : (Array.isArray(meta.license_categories) ? meta.license_categories : []));
+        const issued = meta.issuedDate || meta.license_issued_date || '';
+        const expiry = meta.expiryDate || meta.license_expiry_date || '';
+        const renewal = meta.renewalDate || meta.license_renewal_date || '';
+        const nat = meta.nationality || '';
+        const status = meta.status || meta.license_status || '';
+        if (!issued && !expiry && !renewal && !nat && !cats.length && !status) {
+          box.classList.add('hidden');
+          box.innerHTML = '';
+          delete scope.dataset.licenseMeta;
+          return;
+        }
+        scope.dataset.licenseMeta = JSON.stringify({
+          issuedDate: issued,
+          expiryDate: expiry,
+          renewalDate: renewal,
+          nationality: nat,
+          categories: cats,
+          status: status
+        });
+        const isActive = status.toLowerCase() === 'active';
+        const statusCls = isActive
+          ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30'
+          : 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30';
+        const catBadges = cats.map(function (c) {
+          return '<span class="px-1.5 py-0.5 rounded bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/25 font-mono text-[10px] font-semibold">' + escapeHtml(c) + '</span>';
+        }).join('');
+        box.innerHTML =
+          '<div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] text-slate-600 dark:text-slate-300">' +
+            (status ? '<span class="px-2 py-0.5 rounded-full border font-semibold text-[10px] ' + statusCls + '">' + escapeHtml(status) + '</span>' : '') +
+            (issued ? '<span><span class="text-slate-400">Issued:</span> ' + escapeHtml(issued) + '</span>' : '') +
+            (expiry ? '<span><span class="text-slate-400">Expiry:</span> ' + escapeHtml(expiry) + '</span>' : '') +
+            (renewal ? '<span><span class="text-slate-400">Renewal:</span> ' + escapeHtml(renewal) + '</span>' : '') +
+            (nat ? '<span><span class="text-slate-400">Nationality:</span> ' + escapeHtml(nat) + '</span>' : '') +
+            (catBadges ? '<span class="inline-flex items-center gap-1 flex-wrap"><span class="text-slate-400">Categories:</span> ' + catBadges + '</span>' : '') +
+          '</div>';
+        box.classList.remove('hidden');
+      }
+
+      function applyPersonMatchToScope(scope, match, cleanId) {
+        if (!scope || !match) return;
+        const idEl = scope.querySelector('.p-id');
+        const nameEl = scope.querySelector('.p-name');
+        const phoneEl = scope.querySelector('.p-phone');
+        const licEl = scope.querySelector('.p-license');
+        const genderEl = scope.querySelector('.p-gender');
+        const dobEl = scope.querySelector('.p-dob');
+        if (idEl && cleanId && !idEl.value.trim()) idEl.value = cleanId;
+        if (nameEl && match.name) nameEl.value = toTitleCaseName(match.name);
+        if (phoneEl && match.phone) phoneEl.value = match.phone;
+        if (licEl && match.license) licEl.value = match.license;
+        if (genderEl && match.gender) {
+          const g = String(match.gender).trim().toLowerCase();
+          if (g === 'f' || g === 'female') genderEl.value = 'Female';
+          else if (g === 'm' || g === 'male') genderEl.value = 'Male';
+        }
+        if (dobEl && match.dob) {
+          dobEl.value = String(match.dob).trim().slice(0, 10);
+        }
+        renderLicenseMetaStrip(scope, match);
+        showToast('Auto-filled details for ' + cleanId + '.', 'success');
       }
 
       async function upsertPeopleToSupabase(peopleList) {
@@ -2501,7 +2855,7 @@
                 p_phone: p.phone || '',
                 p_license: p.license || '',
                 p_gender: p.gender || 'Male',
-                p_age_group: p.ageGroup || '26-35',
+                p_age_group: p.ageGroup || '',
                 p_unit_key: DEFAULT_SYNC_PIN
               })
             });
@@ -3328,9 +3682,12 @@
         monthly.forEach(function (a) {
           vehicleCount += (a.vehicles || []).length;
           (a.people || []).forEach(function (p) {
-            if (p.injuries && p.injuries !== 'None') {
+            const hasInj = Array.isArray(p.injuriesList)
+              ? p.injuriesList.length > 0
+              : (p.injuries && p.injuries !== 'None' && p.injuries !== 'Not Injured');
+            if (hasInj) {
               injuredCount += 1;
-              if (p.injuries === 'Serious' || p.injuries === 'Fatal') {
+              if (/serious|fatal/i.test(String(p.injuries || ''))) {
                 seriousFatalCount += 1;
               }
             }
@@ -3414,13 +3771,43 @@
 
         container.innerHTML = filtered.map(function (acc) {
           const isArchived = (acc.createdAt || '').slice(0, 7) !== currentYm;
-          const vehicleSummary = (acc.vehicles || []).map(function (v) {
-            return escapeHtml(v.model) + ' (' + escapeHtml(v.reg) + ' &bull; ' + escapeHtml(v.damage) + ')';
-          }).join(' | ');
-
-          const peopleSummary = (acc.people || []).map(function (p) {
-            return escapeHtml(p.role) + ' (' + escapeHtml(p.gender || 'Male') + '): ' + escapeHtml(p.name) + ' [' + escapeHtml(p.idCard) + ', ' + escapeHtml(p.ageGroup) + ', Injury: ' + escapeHtml(p.injuries) + ']';
-          }).join('<br>');
+          let bodySummaryHtml = '';
+          if (Array.isArray(acc.subjects) && acc.subjects.length > 0) {
+            bodySummaryHtml = '<div class="space-y-1 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">' + acc.subjects.map(function (s, idx) {
+              const label = 'Subject ' + (idx + 1);
+              if (s.type === 'Vehicle' && s.vehicle) {
+                const d = s.driver || {};
+                const pax = (s.passengers || []).map(function (px) {
+                  return escapeHtml(px.name) + ' [' + escapeHtml(px.idCard) + ', ' + escapeHtml(px.injuries) + ']';
+                }).join(', ');
+                const driverText = s.vehicle.parked
+                  ? ' &mdash; <strong>Driver:</strong> PARKED VEHICLE'
+                  : (d.name ? ' &mdash; <strong>Driver:</strong> ' + escapeHtml(d.name) + ' [' + escapeHtml(d.idCard) + ', Injury: ' + escapeHtml(d.injuries) + ']' : '');
+                return '<div><strong class="text-slate-800 dark:text-slate-100">' + label + ' (Vehicle):</strong> ' +
+                  escapeHtml(s.vehicle.model) + ' (' + escapeHtml(s.vehicle.reg) + ' &bull; ' + escapeHtml(s.vehicle.damage) + ')' +
+                  driverText +
+                  (pax ? '<br><span class="text-slate-500 dark:text-slate-400 pl-3">Passengers: ' + pax + '</span>' : '') +
+                '</div>';
+              } else if (s.type === 'Pedestrian' && s.person) {
+                const p = s.person;
+                return '<div><strong class="text-slate-800 dark:text-slate-100">' + label + ' (Pedestrian):</strong> ' +
+                  escapeHtml(p.name) + ' [' + escapeHtml(p.idCard) + (p.dob ? ', DOB: ' + escapeHtml(p.dob) : (p.ageGroup ? ', ' + escapeHtml(p.ageGroup) : '')) + ', Injury: ' + escapeHtml(p.injuries) + ']</div>';
+              } else if (s.type === 'Object' && s.object) {
+                return '<div><strong class="text-slate-800 dark:text-slate-100">' + label + ' (Object):</strong> ' +
+                  escapeHtml(s.object.name) + ' (' + escapeHtml(s.object.damage) + (s.object.owner ? ' &bull; Owner: ' + escapeHtml(s.object.owner) : '') + ')</div>';
+              }
+              return '';
+            }).join('') + '</div>';
+          } else {
+            const vehicleSummary = (acc.vehicles || []).map(function (v) {
+              return escapeHtml(v.model) + ' (' + escapeHtml(v.reg) + ' &bull; ' + escapeHtml(v.damage) + ')';
+            }).join(' | ');
+            const peopleSummary = (acc.people || []).map(function (p) {
+              return escapeHtml(p.role) + ' (' + escapeHtml(p.gender || 'Male') + '): ' + escapeHtml(p.name) + ' [' + escapeHtml(p.idCard) + (p.dob ? ', DOB: ' + escapeHtml(p.dob) : (p.ageGroup ? ', ' + escapeHtml(p.ageGroup) : '')) + ', Injury: ' + escapeHtml(p.injuries) + ']';
+            }).join('<br>');
+            bodySummaryHtml = '<div class="text-xs text-slate-600 dark:text-slate-300"><strong class="text-slate-800 dark:text-slate-100">Vehicles:</strong> ' + (vehicleSummary || 'None') + '</div>' +
+              '<div class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed"><strong class="text-slate-800 dark:text-slate-100">People:</strong><br>' + (peopleSummary || 'None') + '</div>';
+          }
 
           return '<div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-start justify-between gap-3 hover:bg-slate-50/70 dark:hover:bg-slate-800/30 transition-colors">' +
             '<div class="space-y-1.5 min-w-0">' +
@@ -3430,13 +3817,17 @@
                 (isArchived ? '<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400">Archived (' + escapeHtml((acc.createdAt || '').slice(0, 7)) + ')</span>' : '') +
                 '<span class="text-xs text-slate-400">' + formatTimeAgo(acc.createdAt) + '</span>' +
               '</div>' +
-              '<div class="text-xs text-slate-600 dark:text-slate-300"><strong class="text-slate-800 dark:text-slate-100">Vehicles:</strong> ' + (vehicleSummary || 'None') + '</div>' +
-              '<div class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed"><strong class="text-slate-800 dark:text-slate-100">People:</strong><br>' + (peopleSummary || 'None') + '</div>' +
+              bodySummaryHtml +
               (acc.notes ? '<p class="text-xs text-slate-500 dark:text-slate-400 italic">' + escapeHtml(acc.notes) + '</p>' : '') +
             '</div>' +
-            '<button type="button" data-delete-id="' + escapeHtml(acc.id) + '" class="delete-btn p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition-colors shrink-0 self-end sm:self-start" title="Delete case">' +
-              '<i data-lucide="trash-2" class="w-4 h-4"></i>' +
-            '</button>' +
+            '<div class="flex items-center gap-1 shrink-0 self-end sm:self-start">' +
+              '<button type="button" data-wa-id="' + escapeHtml(acc.id) + '" class="wa-archive-btn p-1.5 rounded-lg text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/10 transition-colors" title="Share WhatsApp Report">' +
+                '<i data-lucide="message-square-share" class="w-4 h-4"></i>' +
+              '</button>' +
+              '<button type="button" data-delete-id="' + escapeHtml(acc.id) + '" class="delete-btn p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition-colors" title="Delete case">' +
+                '<i data-lucide="trash-2" class="w-4 h-4"></i>' +
+              '</button>' +
+            '</div>' +
           '</div>';
         }).join('');
 
@@ -3846,109 +4237,276 @@
 
 
 
-      function addVehicleRow() {
-        const container = document.getElementById('vehicles-container');
-        const idx = container.children.length + 1;
-        const row = document.createElement('div');
-        row.className = 'vehicle-row p-4 rounded-xl bg-white/55 dark:bg-slate-950/45 backdrop-blur-md border border-white/30 dark:border-white/5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 relative';
-        row.innerHTML =
-          '<div>' +
-            '<label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Vehicle Reg Number *</label>' +
-            '<input type="text" required class="v-reg w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm" placeholder="e.g., AB1A P1234" />' +
-          '</div>' +
-          '<div>' +
-            '<label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Vehicle Model *</label>' +
-            '<input type="text" required class="v-model w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm" placeholder="e.g., Honda PCX 150" />' +
-          '</div>' +
-          '<div>' +
-            '<label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Vehicle Damage</label>' +
-            '<select class="v-damage w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm">' +
-              '<option value="Minor">Minor</option>' +
-              '<option value="Moderate">Moderate</option>' +
-              '<option value="Major">Major</option>' +
-              '<option value="Totaled">Totaled</option>' +
-            '</select>' +
-          '</div>' +
-          '<div class="flex items-end gap-2">' +
-            '<div class="flex-1">' +
-              '<label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Insurance Details</label>' +
-              '<input type="text" class="v-ins w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm" placeholder="e.g., Allied - Valid" />' +
+      function buildPersonFieldsHtml(options) {
+        const showLicense = !!(options && options.showLicense);
+        return '' +
+          '<div class="person-fields grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">' +
+            '<div>' +
+              '<label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">ID Card Number *</label>' +
+              '<input type="text" data-req="1" class="p-id w-full px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs" placeholder="e.g., A123456" />' +
             '</div>' +
-            (idx > 1 ? '<button type="button" class="remove-row-btn p-2 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10" title="Remove vehicle"><i data-lucide="x" class="w-4 h-4"></i></button>' : '') +
+            '<div>' +
+              '<label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">Full Name *</label>' +
+              '<input type="text" data-req="1" class="p-name w-full px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs" placeholder="Full name" />' +
+            '</div>' +
+            '<div>' +
+              '<label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">Phone Number</label>' +
+              '<input type="text" class="p-phone w-full px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs" placeholder="e.g., 777-1234" />' +
+            '</div>' +
+            (showLicense ? (
+              '<div>' +
+                '<div class="flex items-center justify-between mb-1">' +
+                  '<label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400">License Number</label>' +
+                  '<button type="button" class="import-driver-license-btn text-[10px] font-semibold text-sky-600 dark:text-sky-400 hover:underline">Paste License</button>' +
+                '</div>' +
+                '<input type="text" class="p-license w-full px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs" placeholder="e.g., A146752" />' +
+                '<label class="inline-flex items-center gap-1.5 mt-1.5 text-[11px] font-medium text-slate-600 dark:text-slate-300 cursor-pointer select-none">' +
+                  '<input type="checkbox" class="p-license-seized rounded border-slate-300 dark:border-slate-600 text-sky-500 focus:ring-sky-500" />' +
+                  '<span>Licence Seized</span>' +
+                '</label>' +
+              '</div>'
+            ) : '') +
+            '<div>' +
+              '<label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">Gender</label>' +
+              '<select class="p-gender w-full px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs">' +
+                '<option value="Male">Male</option>' +
+                '<option value="Female">Female</option>' +
+              '</select>' +
+            '</div>' +
+            '<div>' +
+              '<label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">Date of Birth</label>' +
+              '<input type="date" class="p-dob w-full px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs" />' +
+            '</div>' +
+            '<div class="col-span-full pt-1">' +
+              '<div class="flex items-center justify-between gap-2 mb-1.5">' +
+                '<div class="flex items-center gap-2">' +
+                  '<label class="text-[11px] font-semibold text-slate-600 dark:text-slate-400">Injuries</label>' +
+                  '<span class="p-injury-empty-hint text-[10px] text-slate-400 dark:text-slate-500">Not injured (leave empty if none)</span>' +
+                '</div>' +
+                '<button type="button" class="add-injury-btn inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold bg-sky-500/10 hover:bg-sky-500/20 text-sky-600 dark:text-sky-400 transition-colors">' +
+                  '<i data-lucide="plus" class="w-3 h-3"></i>' +
+                  '<span>Add Injury</span>' +
+                '</button>' +
+              '</div>' +
+              '<div class="p-injuries-list space-y-1.5"></div>' +
+            '</div>' +
+            (showLicense ? '<div class="p-license-meta hidden col-span-full px-3 py-2 rounded-lg bg-slate-100/80 dark:bg-slate-900/70 border border-slate-200 dark:border-white/[0.08]"></div>' : '') +
           '</div>';
-        container.appendChild(row);
+      }
+
+      function addPassengerRowToSubject(card) {
+        const list = card.querySelector('.s-passengers-list');
+        if (!list) return;
+        const pRow = document.createElement('div');
+        pRow.className = 'passenger-row p-3 rounded-lg bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/80 dark:border-white/[0.06] space-y-2';
+        pRow.innerHTML =
+          '<div class="flex items-center justify-between">' +
+            '<span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Passenger</span>' +
+            '<button type="button" class="remove-passenger-btn p-1 rounded text-slate-400 hover:text-rose-500 hover:bg-rose-500/10" title="Remove passenger"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>' +
+          '</div>' +
+          buildPersonFieldsHtml({ showLicense: false });
+        list.appendChild(pRow);
+        syncSubjectCardMode(card);
         if (window.lucide) lucide.createIcons();
       }
 
-      function addPersonRow() {
-        const container = document.getElementById('people-container');
-        const idx = container.children.length + 1;
-        const row = document.createElement('div');
-        row.className = 'person-row p-4 rounded-xl bg-white/55 dark:bg-slate-950/45 backdrop-blur-md border border-white/30 dark:border-white/5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3';
-        row.innerHTML =
-          '<div>' +
-            '<label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Role</label>' +
-            '<select class="p-role w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm">' +
-              '<option value="Driver">Driver</option>' +
-              '<option value="Passenger">Passenger</option>' +
-              '<option value="Pedestrian">Pedestrian</option>' +
-            '</select>' +
-          '</div>' +
-          '<div>' +
-            '<label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Gender</label>' +
-            '<select class="p-gender w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm">' +
-              '<option value="Male">Male</option>' +
-              '<option value="Female">Female</option>' +
-            '</select>' +
-          '</div>' +
-          '<div>' +
-            '<label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">ID Card Number *</label>' +
-            '<input type="text" required class="p-id w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm" placeholder="e.g., A123456" />' +
-          '</div>' +
-          '<div>' +
-            '<label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Full Name *</label>' +
-            '<input type="text" required class="p-name w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm" placeholder="Full name" />' +
-          '</div>' +
-          '<div>' +
-            '<label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Phone Number</label>' +
-            '<input type="text" class="p-phone w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm" placeholder="e.g., 777-1234" />' +
-          '</div>' +
-          '<div>' +
-            '<label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">License Number</label>' +
-            '<input type="text" class="p-license w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm" placeholder="e.g., DL-12345" />' +
-          '</div>' +
-          '<div>' +
-            '<label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Age Group</label>' +
-            '<select class="p-age w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm">' +
-              '<option value="Under 18">Under 18</option>' +
-              '<option value="18–24">18&ndash;24</option>' +
-              '<option value="25–34" selected>25&ndash;34</option>' +
-              '<option value="35–44">35&ndash;44</option>' +
-              '<option value="45–54">45&ndash;54</option>' +
-              '<option value="55+">55+</option>' +
-            '</select>' +
-          '</div>' +
-          '<div class="flex items-end gap-2">' +
-            '<div class="flex-1">' +
-              '<label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Injuries</label>' +
-              '<select class="p-injuries w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm">' +
-                '<option value="None">None</option>' +
-                '<option value="Minor">Minor</option>' +
-                '<option value="Serious">Serious</option>' +
-                '<option value="Fatal">Fatal</option>' +
+      function renumberSubjects() {
+        const cards = document.querySelectorAll('#subjects-container .subject-card');
+        cards.forEach(function (card, idx) {
+          const title = card.querySelector('.subject-title');
+          if (title) title.textContent = 'Subject ' + (idx + 1);
+          const rmBtn = card.querySelector('.remove-subject-btn');
+          if (rmBtn) {
+            if (cards.length > 1) rmBtn.classList.remove('hidden');
+            else rmBtn.classList.add('hidden');
+          }
+        });
+      }
+
+      function syncSubjectCardMode(card) {
+        const typeEl = card.querySelector('.s-type');
+        const mode = typeEl ? typeEl.value : 'Vehicle';
+        const vPanel = card.querySelector('.s-vehicle-panel');
+        const pPanel = card.querySelector('.s-pedestrian-panel');
+        const oPanel = card.querySelector('.s-object-panel');
+
+        [vPanel, pPanel, oPanel].forEach(function (panel) {
+          if (!panel) return;
+          panel.classList.add('hidden');
+          panel.querySelectorAll('[data-req="1"]').forEach(function (inp) { inp.required = false; });
+        });
+
+        const activePanel = mode === 'Pedestrian' ? pPanel : (mode === 'Object' ? oPanel : vPanel);
+        if (activePanel) {
+          activePanel.classList.remove('hidden');
+          activePanel.querySelectorAll('[data-req="1"]').forEach(function (inp) { inp.required = true; });
+          if (mode === 'Vehicle') {
+            syncVehicleCardToggles(card);
+          }
+        }
+      }
+
+      function syncVehicleCardToggles(card) {
+        if (!card) return;
+        const regEl = card.querySelector('.v-reg');
+        const modelEl = card.querySelector('.v-model');
+        const hasDetails = !!((regEl && regEl.value.trim()) || (modelEl && modelEl.value.trim()));
+        const liableWrap = card.querySelector('.s-liable-wrap');
+        const liableChk = card.querySelector('.s-liable');
+        const towWrap = card.querySelector('.s-towed-wrap');
+        const towChk = card.querySelector('.s-towed');
+
+        if (liableWrap) {
+          if (hasDetails) {
+            liableWrap.classList.remove('hidden');
+          } else {
+            liableWrap.classList.add('hidden');
+            if (liableChk) liableChk.checked = false;
+          }
+        }
+        if (towWrap) {
+          if (hasDetails && liableChk && liableChk.checked) {
+            towWrap.classList.remove('hidden');
+          } else {
+            towWrap.classList.add('hidden');
+            if (towChk) towChk.checked = false;
+          }
+        }
+
+        const parkedChk = card.querySelector('.s-parked');
+        const isParked = !!(parkedChk && parkedChk.checked);
+        const driverBox = card.querySelector('.s-driver-box');
+        const paxSection = card.querySelector('.s-passengers-section');
+        if (driverBox) {
+          if (isParked) {
+            driverBox.classList.add('hidden');
+            driverBox.querySelectorAll('[data-req="1"]').forEach(function (inp) { inp.required = false; });
+          } else {
+            driverBox.classList.remove('hidden');
+            driverBox.querySelectorAll('[data-req="1"]').forEach(function (inp) { inp.required = true; });
+          }
+        }
+        if (paxSection) {
+          if (isParked) paxSection.classList.add('hidden');
+          else paxSection.classList.remove('hidden');
+        }
+      }
+
+      function addSubjectCard(defaultType) {
+        const container = document.getElementById('subjects-container');
+        if (!container) return;
+        const card = document.createElement('div');
+        card.className = 'subject-card p-4 rounded-xl bg-white/55 dark:bg-slate-950/45 backdrop-blur-md border border-slate-200/80 dark:border-white/[0.08] space-y-3';
+        const initialType = defaultType || 'Vehicle';
+        card.innerHTML =
+          '<div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-200/70 dark:border-white/[0.07]">' +
+            '<div class="flex items-center gap-2.5">' +
+              '<span class="subject-title px-2.5 py-0.5 rounded-md text-xs font-bold bg-sky-500/15 text-sky-600 dark:text-sky-400">Subject</span>' +
+              '<select class="s-type px-3 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-100">' +
+                '<option value="Vehicle"' + (initialType === 'Vehicle' ? ' selected' : '') + '>Vehicle</option>' +
+                '<option value="Pedestrian"' + (initialType === 'Pedestrian' ? ' selected' : '') + '>Pedestrian</option>' +
+                '<option value="Object"' + (initialType === 'Object' ? ' selected' : '') + '>Object / Property</option>' +
               '</select>' +
             '</div>' +
-            (idx > 1 ? '<button type="button" class="remove-row-btn p-2 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10" title="Remove person"><i data-lucide="x" class="w-4 h-4"></i></button>' : '') +
+            '<button type="button" class="remove-subject-btn p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition-colors" title="Remove subject">' +
+              '<i data-lucide="trash-2" class="w-4 h-4"></i>' +
+            '</button>' +
+          '</div>' +
+
+          '<!-- Vehicle + Nested Driver & Passengers -->' +
+          '<div class="s-vehicle-panel space-y-3">' +
+            '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">' +
+              '<div>' +
+                '<label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">Vehicle Reg Number *</label>' +
+                '<input type="text" data-req="1" class="v-reg w-full px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs" placeholder="e.g., AB1A P1234" />' +
+              '</div>' +
+              '<div>' +
+                '<label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">Vehicle Model *</label>' +
+                '<input type="text" data-req="1" class="v-model w-full px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs" placeholder="e.g., Honda PCX 150" />' +
+              '</div>' +
+              '<div>' +
+                '<label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">Vehicle Damage</label>' +
+                '<select class="v-damage w-full px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs">' +
+                  '<option value="Minor">Minor</option>' +
+                  '<option value="Moderate">Moderate</option>' +
+                  '<option value="Severe">Severe</option>' +
+                  '<option value="Total Loss">Total Loss</option>' +
+                '</select>' +
+              '</div>' +
+              '<div>' +
+                '<label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">Insurance Details</label>' +
+                '<input type="text" class="v-ins w-full px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs" placeholder="e.g., Allied - Valid" />' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="flex flex-wrap items-center gap-4 px-1">' +
+              '<label class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 cursor-pointer select-none">' +
+                '<input type="checkbox" class="s-parked rounded border-slate-300 dark:border-slate-600 text-sky-500 focus:ring-sky-500" />' +
+                '<span>Parked Vehicle</span>' +
+              '</label>' +
+              '<label class="s-liable-wrap hidden inline-flex items-center gap-1.5 text-xs font-medium text-amber-600 dark:text-amber-400 cursor-pointer select-none">' +
+                '<input type="checkbox" class="s-liable rounded border-slate-300 dark:border-slate-600 text-amber-500 focus:ring-amber-500" />' +
+                '<span>Liable Vehicle</span>' +
+              '</label>' +
+              '<label class="s-towed-wrap hidden inline-flex items-center gap-1.5 text-xs font-medium text-rose-600 dark:text-rose-400 cursor-pointer select-none">' +
+                '<input type="checkbox" class="s-towed rounded border-slate-300 dark:border-slate-600 text-rose-500 focus:ring-rose-500" />' +
+                '<span>Tow Vehicle</span>' +
+              '</label>' +
+            '</div>' +
+
+            '<div class="s-driver-box p-3 rounded-lg bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.06] space-y-2">' +
+              '<div class="text-[11px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">Driver</div>' +
+              buildPersonFieldsHtml({ showLicense: true }) +
+            '</div>' +
+
+            '<div class="s-passengers-section space-y-2">' +
+              '<div class="flex items-center justify-between">' +
+                '<span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Passengers</span>' +
+                '<button type="button" class="add-passenger-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">' +
+                  '<i data-lucide="user-plus" class="w-3 h-3"></i>' +
+                  '<span>Add Passenger</span>' +
+                '</button>' +
+              '</div>' +
+              '<div class="s-passengers-list space-y-2"></div>' +
+            '</div>' +
+          '</div>' +
+
+          '<!-- Pedestrian Panel -->' +
+          '<div class="s-pedestrian-panel hidden">' +
+            buildPersonFieldsHtml({ showLicense: false }) +
+          '</div>' +
+
+          '<!-- Object / Property Panel -->' +
+          '<div class="s-object-panel hidden grid grid-cols-1 sm:grid-cols-3 gap-2.5">' +
+            '<div>' +
+              '<label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">Object / Structure *</label>' +
+              '<input type="text" data-req="1" class="o-name w-full px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs" placeholder="e.g., Street Lamp, Wall, Barrier" />' +
+            '</div>' +
+            '<div>' +
+              '<label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">Damage</label>' +
+              '<select class="o-damage w-full px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs">' +
+                '<option value="Minor">Minor</option>' +
+                '<option value="Moderate">Moderate</option>' +
+                '<option value="Severe">Severe</option>' +
+                '<option value="Destroyed">Destroyed</option>' +
+              '</select>' +
+            '</div>' +
+            '<div>' +
+              '<label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">Owner / Authority</label>' +
+              '<input type="text" class="o-owner w-full px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs" placeholder="e.g., Malé City Council" />' +
+            '</div>' +
           '</div>';
-        container.appendChild(row);
+
+        container.appendChild(card);
+        syncSubjectCardMode(card);
+        renumberSubjects();
         if (window.lucide) lucide.createIcons();
       }
 
       function resetFormRows() {
-        document.getElementById('vehicles-container').innerHTML = '';
-        document.getElementById('people-container').innerHTML = '';
-        addVehicleRow();
-        addPersonRow();
+        const container = document.getElementById('subjects-container');
+        if (container) container.innerHTML = '';
+        addSubjectCard('Vehicle');
       }
 
       function renderAll() {
@@ -4013,79 +4571,543 @@
       });
 
       document.getElementById('archive-month-filter').addEventListener('change', renderRecordList);
-      document.getElementById('add-vehicle-btn').addEventListener('click', addVehicleRow);
-      document.getElementById('add-person-btn').addEventListener('click', addPersonRow);
-
-      document.getElementById('vehicles-container').addEventListener('click', function (ev) {
-        const btn = ev.target.closest('.remove-row-btn');
-        if (btn) btn.closest('.vehicle-row').remove();
+      document.getElementById('add-subject-btn').addEventListener('click', function () {
+        addSubjectCard('Vehicle');
       });
 
-      document.getElementById('people-container').addEventListener('click', function (ev) {
-        const btn = ev.target.closest('.remove-row-btn');
-        if (btn) btn.closest('.person-row').remove();
+      const subjectsContainer = document.getElementById('subjects-container');
+      let activeLicenseTargetScope = null;
+      const licenseModal = document.getElementById('license-import-modal');
+      const licensePasteInput = document.getElementById('license-paste-input');
+      const licensePreviewWrap = document.getElementById('license-preview-wrap');
+      const licensePreviewCount = document.getElementById('license-preview-count');
+      const licensePreviewTbody = document.getElementById('license-preview-tbody');
+      const licenseParseError = document.getElementById('license-parse-error');
+      const licenseApplyBtn = document.getElementById('license-modal-apply');
+      let parsedLicenseRecords = [];
+
+      function refreshLicensePreview() {
+        const result = parseLicenseRows(licensePasteInput.value);
+        parsedLicenseRecords = result.valid;
+        licensePreviewTbody.innerHTML = '';
+        if (result.invalidLines.length > 0) {
+          licenseParseError.textContent = 'Line(s) ' + result.invalidLines.join(', ') + ' could not be parsed (expected 9 tab-separated columns).';
+          licenseParseError.classList.remove('hidden');
+        } else {
+          licenseParseError.classList.add('hidden');
+        }
+        if (parsedLicenseRecords.length === 0) {
+          licensePreviewWrap.classList.add('hidden');
+          licenseApplyBtn.disabled = true;
+          return;
+        }
+        licensePreviewCount.textContent = parsedLicenseRecords.length + (parsedLicenseRecords.length === 1 ? ' license record parsed' : ' license records parsed');
+        parsedLicenseRecords.forEach(function (rec) {
+          const tr = document.createElement('tr');
+          const catHtml = rec.categories.map(function (c) {
+            return '<span class="inline-block px-1.5 py-0.5 rounded bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/25 font-mono text-[10px] font-semibold mr-1 mb-0.5">' + escapeHtml(c) + '</span>';
+          }).join('');
+          const isActive = rec.status.toLowerCase() === 'active';
+          const statusCls = isActive
+            ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30'
+            : 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30';
+          tr.innerHTML =
+            '<td class="px-3 py-2 font-mono font-semibold text-slate-900 dark:text-white whitespace-nowrap">' + escapeHtml(rec.idNumber) + '</td>' +
+            '<td class="px-3 py-2 text-slate-800 dark:text-slate-100 whitespace-nowrap">' + escapeHtml(rec.fullName) + '</td>' +
+            '<td class="px-3 py-2 font-mono text-slate-600 dark:text-slate-300 whitespace-nowrap">' + escapeHtml(rec.issuedDate) + '</td>' +
+            '<td class="px-3 py-2 font-mono text-slate-600 dark:text-slate-300 whitespace-nowrap">' + escapeHtml(rec.expiryDate) + '</td>' +
+            '<td class="px-3 py-2 font-mono text-slate-600 dark:text-slate-300 whitespace-nowrap">' + escapeHtml(rec.renewalDate) + '</td>' +
+            '<td class="px-3 py-2 text-slate-600 dark:text-slate-300 whitespace-nowrap">' + escapeHtml(rec.nationality) + '</td>' +
+            '<td class="px-3 py-2 min-w-[160px]">' + (catHtml || '<span class="text-slate-400">—</span>') + '</td>' +
+            '<td class="px-3 py-2 font-mono font-semibold text-slate-900 dark:text-white whitespace-nowrap">' + escapeHtml(rec.licenseNumber) + '</td>' +
+            '<td class="px-3 py-2 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full border text-[10px] font-semibold ' + statusCls + '">' + escapeHtml(rec.status) + '</span></td>';
+          licensePreviewTbody.appendChild(tr);
+        });
+        licensePreviewWrap.classList.remove('hidden');
+        licenseApplyBtn.disabled = false;
+      }
+
+      function openLicenseImportModal(targetScope) {
+        activeLicenseTargetScope = targetScope || null;
+        licensePasteInput.value = '';
+        parsedLicenseRecords = [];
+        licensePreviewWrap.classList.add('hidden');
+        licenseParseError.classList.add('hidden');
+        licenseApplyBtn.disabled = true;
+        licenseApplyBtn.textContent = activeLicenseTargetScope ? 'Apply to Driver & Save' : 'Save to Database';
+        licenseModal.classList.remove('hidden');
+        setTimeout(function () { licensePasteInput.focus(); }, 40);
+      }
+
+      function closeLicenseImportModal() {
+        licenseModal.classList.add('hidden');
+        activeLicenseTargetScope = null;
+      }
+
+      document.getElementById('open-license-import-btn').addEventListener('click', function () {
+        openLicenseImportModal(null);
+      });
+      document.getElementById('license-modal-close').addEventListener('click', closeLicenseImportModal);
+      document.getElementById('license-modal-cancel').addEventListener('click', closeLicenseImportModal);
+      document.getElementById('license-paste-clear').addEventListener('click', function () {
+        licensePasteInput.value = '';
+        refreshLicensePreview();
+        licensePasteInput.focus();
+      });
+      licensePasteInput.addEventListener('input', refreshLicensePreview);
+
+      licenseApplyBtn.addEventListener('click', async function () {
+        if (!parsedLicenseRecords.length) return;
+        licenseApplyBtn.disabled = true;
+        const prevText = licenseApplyBtn.textContent;
+        licenseApplyBtn.textContent = 'Saving...';
+        const firstRec = parsedLicenseRecords[0];
+        if (activeLicenseTargetScope && firstRec) {
+          const idEl = activeLicenseTargetScope.querySelector('.p-id');
+          const nameEl = activeLicenseTargetScope.querySelector('.p-name');
+          const licEl = activeLicenseTargetScope.querySelector('.p-license');
+          if (idEl) idEl.value = firstRec.idNumber;
+          if (nameEl) nameEl.value = firstRec.fullName;
+          if (licEl) licEl.value = firstRec.licenseNumber;
+          renderLicenseMetaStrip(activeLicenseTargetScope, firstRec);
+        }
+        const res = await upsertLicensesToSupabase(parsedLicenseRecords);
+        licenseApplyBtn.textContent = prevText;
+        licenseApplyBtn.disabled = false;
+        if (res.error) {
+          showToast('Saved locally; Supabase note: ' + res.error, 'info');
+        } else {
+          showToast('Saved ' + parsedLicenseRecords.length + (parsedLicenseRecords.length === 1 ? ' license record.' : ' license records.'), 'success');
+        }
+        closeLicenseImportModal();
       });
 
-      document.getElementById('people-container').addEventListener('change', async function (ev) {
-        const idInput = ev.target.closest('.p-id');
-        if (!idInput) return;
-        const row = idInput.closest('.person-row');
-        if (!row) return;
-        const cleanId = idInput.value.trim().toUpperCase();
-        idInput.value = cleanId;
-        if (!cleanId) return;
-        const match = await lookupPersonInSupabase(cleanId);
-        if (match) {
-          const nameEl = row.querySelector('.p-name');
-          const phoneEl = row.querySelector('.p-phone');
-          const licEl = row.querySelector('.p-license');
-          const genderEl = row.querySelector('.p-gender');
-          const ageEl = row.querySelector('.p-age');
-          if (nameEl && match.name) nameEl.value = match.name;
-          if (phoneEl && match.phone) phoneEl.value = match.phone;
-          if (licEl && match.license) licEl.value = match.license;
-          if (genderEl && match.gender) genderEl.value = match.gender;
-          if (ageEl && match.age_group) ageEl.value = match.age_group;
-          showToast('Auto-filled details for ' + cleanId + '.', 'success');
+      subjectsContainer.addEventListener('click', function (ev) {
+        const importLicBtn = ev.target.closest('.import-driver-license-btn');
+        if (importLicBtn) {
+          const scope = importLicBtn.closest('.person-fields');
+          if (scope) openLicenseImportModal(scope);
+          return;
+        }
+        const addInjBtn = ev.target.closest('.add-injury-btn');
+        if (addInjBtn) {
+          const scope = addInjBtn.closest('.person-fields');
+          const list = scope ? scope.querySelector('.p-injuries-list') : null;
+          const hint = scope ? scope.querySelector('.p-injury-empty-hint') : null;
+          if (list) {
+            const row = document.createElement('div');
+            row.className = 'injury-row flex items-center gap-2';
+            row.innerHTML =
+              '<input type="text" class="p-injury-input flex-1 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs" placeholder="e.g., Sprained wrist, Bruised ribs, Head injury" />' +
+              '<button type="button" class="remove-injury-btn p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10" title="Remove injury"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>';
+            list.appendChild(row);
+            if (hint) hint.classList.add('hidden');
+            if (window.lucide) lucide.createIcons();
+            const inp = row.querySelector('.p-injury-input');
+            if (inp) inp.focus();
+          }
+          return;
+        }
+        const rmInjBtn = ev.target.closest('.remove-injury-btn');
+        if (rmInjBtn) {
+          const row = rmInjBtn.closest('.injury-row');
+          const scope = rmInjBtn.closest('.person-fields');
+          const list = scope ? scope.querySelector('.p-injuries-list') : null;
+          const hint = scope ? scope.querySelector('.p-injury-empty-hint') : null;
+          if (row) row.remove();
+          if (list && hint && list.children.length === 0) hint.classList.remove('hidden');
+          return;
+        }
+        const rmSubj = ev.target.closest('.remove-subject-btn');
+        if (rmSubj) {
+          const card = rmSubj.closest('.subject-card');
+          if (card && subjectsContainer.children.length > 1) {
+            card.remove();
+            renumberSubjects();
+          }
+          return;
+        }
+        const addPax = ev.target.closest('.add-passenger-btn');
+        if (addPax) {
+          const card = addPax.closest('.subject-card');
+          if (card) addPassengerRowToSubject(card);
+          return;
+        }
+        const rmPax = ev.target.closest('.remove-passenger-btn');
+        if (rmPax) {
+          const paxRow = rmPax.closest('.passenger-row');
+          if (paxRow) paxRow.remove();
         }
       });
 
-      document.getElementById('accident-form').addEventListener('submit', function (ev) {
-        ev.preventDefault();
-        const vehicles = Array.from(document.querySelectorAll('#vehicles-container .vehicle-row')).map(function (row) {
-          return {
-            reg: row.querySelector('.v-reg').value.trim(),
-            model: row.querySelector('.v-model').value.trim(),
-            damage: row.querySelector('.v-damage').value,
-            insurance: row.querySelector('.v-ins').value.trim() || 'Not Provided'
-          };
+      let idLookupTimer = null;
+      subjectsContainer.addEventListener('input', function (ev) {
+        const idInput = ev.target.closest('.p-id');
+        if (!idInput) return;
+        const scope = idInput.closest('.person-fields');
+        const cleanId = idInput.value.trim().toUpperCase();
+        if (idLookupTimer) clearTimeout(idLookupTimer);
+        if (cleanId.length < 5) return;
+        idLookupTimer = setTimeout(async function () {
+          const match = await lookupPersonInSupabase(cleanId, false);
+          if (match) applyPersonMatchToScope(scope, match, cleanId);
+        }, 420);
+      });
+
+      subjectsContainer.addEventListener('change', async function (ev) {
+        const typeSel = ev.target.closest('.s-type');
+        if (typeSel) {
+          const card = typeSel.closest('.subject-card');
+          if (card) syncSubjectCardMode(card);
+          return;
+        }
+        const idInput = ev.target.closest('.p-id');
+        if (!idInput) return;
+        const scope = idInput.closest('.person-fields');
+        if (!scope) return;
+        const cleanId = idInput.value.trim().toUpperCase();
+        idInput.value = cleanId;
+        if (!cleanId) return;
+        const match = await lookupPersonInSupabase(cleanId, true);
+        if (match) applyPersonMatchToScope(scope, match, cleanId);
+      });
+
+      function extractPersonFromScope(scope, roleLabel) {
+        const licEl = scope.querySelector('.p-license');
+        let licMeta = null;
+        try {
+          if (scope.dataset.licenseMeta) licMeta = JSON.parse(scope.dataset.licenseMeta);
+        } catch (e) {}
+        const dobEl = scope.querySelector('.p-dob');
+        const dobVal = dobEl ? dobEl.value : '';
+        return {
+          role: roleLabel,
+          gender: scope.querySelector('.p-gender').value,
+          idCard: scope.querySelector('.p-id').value.trim().toUpperCase(),
+          name: scope.querySelector('.p-name').value.trim(),
+          phone: scope.querySelector('.p-phone').value.trim(),
+          license: licEl ? licEl.value.trim().toUpperCase() : '',
+          licenseDetails: licMeta,
+          dob: dobVal,
+          ageGroup: computeAgeGroupFromDob(dobVal),
+          injuriesList: Array.from(scope.querySelectorAll('.p-injury-input'))
+            .map(function (el) { return el.value.trim(); })
+            .filter(Boolean),
+          licenseSeized: !!(scope.querySelector('.p-license-seized') && scope.querySelector('.p-license-seized').checked),
+          injuries: (function () {
+            const items = Array.from(scope.querySelectorAll('.p-injury-input'))
+              .map(function (el) { return el.value.trim(); })
+              .filter(Boolean);
+            return items.length > 0 ? items.join(', ') : 'Not Injured';
+          })()
+        };
+      }
+
+      function getCurrentMaldivesDateTimeInput() {
+        const parts = new Intl.DateTimeFormat('en-CA', {
+          timeZone: 'Indian/Maldives',
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false
+        }).formatToParts(new Date());
+        const map = {};
+        parts.forEach(function (p) { map[p.type] = p.value; });
+        const hr = map.hour === '24' ? '00' : map.hour;
+        return map.year + '-' + map.month + '-' + map.day + 'T' + hr + ':' + map.minute;
+      }
+
+      function formatWhatsappDateTime(isoStr, rawLocal) {
+        if (rawLocal && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(rawLocal)) {
+          const y = rawLocal.slice(0, 4);
+          const m = rawLocal.slice(5, 7);
+          const d = rawLocal.slice(8, 10);
+          const hm = rawLocal.slice(11, 16);
+          return d + '/' + m + '/' + y + ' ' + hm;
+        }
+        const dt = isoStr ? new Date(isoStr) : new Date();
+        const parts = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Indian/Maldives',
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false
+        }).formatToParts(dt);
+        const map = {};
+        parts.forEach(function (p) { map[p.type] = p.value; });
+        const hr = map.hour === '24' ? '00' : map.hour;
+        return map.day + '/' + map.month + '/' + map.year + ' ' + hr + ':' + map.minute;
+      }
+
+      function buildWhatsappReportMessage(acc) {
+        const dtStr = formatWhatsappDateTime(acc.createdAt, acc.localDateTime);
+        const locStr = acc.street
+          ? (acc.location === 'Malé' ? acc.street : acc.location + ' - ' + acc.street)
+          : (acc.location || '');
+        const subjects = Array.isArray(acc.subjects) ? acc.subjects : [];
+        const liableList = [];
+        const towedList = [];
+        const seizedList = [];
+
+        subjects.forEach(function (s) {
+          if (s.type === 'Vehicle' && s.vehicle) {
+            const vLabel = s.vehicle.reg || s.vehicle.model || 'Unknown';
+            if (s.vehicle.liable) liableList.push(vLabel);
+            if (s.vehicle.towed) towedList.push(vLabel);
+            if (!s.vehicle.parked && s.driver && s.driver.licenseSeized) seizedList.push(vLabel);
+          }
         });
 
-        const people = Array.from(document.querySelectorAll('#people-container .person-row')).map(function (row) {
-          return {
-            role: row.querySelector('.p-role').value,
-            gender: row.querySelector('.p-gender').value,
-            idCard: row.querySelector('.p-id').value.trim().toUpperCase(),
-            name: row.querySelector('.p-name').value.trim(),
-            phone: row.querySelector('.p-phone').value.trim(),
-            license: row.querySelector('.p-license').value.trim(),
-            ageGroup: row.querySelector('.p-age').value,
-            injuries: row.querySelector('.p-injuries').value
-          };
+        const lines = [
+          'Date & Time: ' + dtStr,
+          'Location: ' + locStr,
+          '',
+          '- Road surface condition: ' + (acc.roadSurface || 'Dry'),
+          '- Liable vehicle: ' + (liableList.length ? liableList.join(', ') : 'Nil'),
+          '- Tow vehicle type: ' + (towedList.length ? towedList.join(', ') : 'Nil'),
+          '- Licence Seized: ' + (seizedList.length ? seizedList.join(', ') : 'Nil')
+        ];
+
+        subjects.forEach(function (s) {
+          if (s.type === 'Vehicle' && s.vehicle) {
+            lines.push('');
+            lines.push('- Vehicles: ' + (s.vehicle.reg || s.vehicle.model || 'Nil'));
+            if (s.vehicle.parked) {
+              lines.push('- Driver: PARKED VEHICLE');
+              lines.push('- Injuries: Nil');
+            } else {
+              const d = s.driver || {};
+              lines.push('- Driver: ' + (d.name || 'Nil'));
+              const dInj = (d.injuries && d.injuries !== 'Not Injured' && d.injuries !== 'None') ? d.injuries : 'Nil';
+              lines.push('- Injuries: ' + dInj);
+              (s.passengers || []).forEach(function (px) {
+                lines.push('- Passenger: ' + (px.name || 'Nil'));
+                const pxInj = (px.injuries && px.injuries !== 'Not Injured' && px.injuries !== 'None') ? px.injuries : 'Nil';
+                lines.push('- Injuries: ' + pxInj);
+              });
+            }
+          } else if (s.type === 'Pedestrian' && s.person) {
+            const p = s.person;
+            lines.push('');
+            lines.push('- Pedestrian: ' + (p.name || 'Nil'));
+            const pInj = (p.injuries && p.injuries !== 'Not Injured' && p.injuries !== 'None') ? p.injuries : 'Nil';
+            lines.push('- Injuries: ' + pInj);
+          } else if (s.type === 'Object' && s.object) {
+            lines.push('');
+            lines.push('- Object / Property: ' + (s.object.name || 'Nil') + (s.object.damage ? ' (' + s.object.damage + ')' : ''));
+          }
         });
+
+        lines.push('');
+        lines.push('Details: ' + (acc.notes || 'Nil'));
+        lines.push('');
+        const ioList = Array.isArray(acc.sceneIOs) && acc.sceneIOs.length ? acc.sceneIOs : [];
+        lines.push('Scene IO: ' + (ioList.length ? ioList.join(' / ') : '--'));
+        return lines.join('\n');
+      }
+
+      // Scene IO management
+      let coIoList = [];
+      function refreshSceneIoUI() {
+        const badge = document.getElementById('f-primary-io-badge');
+        const chipsEl = document.getElementById('f-co-ios-chips');
+        const dl = document.getElementById('officers-service-datalist');
+        const curUser = getCurrentSessionUser();
+        const primarySvc = curUser ? String(curUser.serviceNumber || '').trim() : '';
+        if (badge) badge.textContent = primarySvc || '--';
+        if (chipsEl) {
+          chipsEl.innerHTML = coIoList.map(function (svc, idx) {
+            return '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-mono font-semibold bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-100">' +
+              escapeHtml(svc) +
+              '<button type="button" data-remove-co-io="' + idx + '" class="text-slate-400 hover:text-rose-500 ml-0.5">&times;</button>' +
+            '</span>';
+          }).join('');
+        }
+        if (dl && typeof loadUsers === 'function') {
+          const officers = loadUsers().filter(function (u) {
+            return String(u.status || '').toLowerCase() !== 'disabled' && u.serviceNumber && u.serviceNumber !== primarySvc;
+          });
+          dl.innerHTML = officers.map(function (u) {
+            const displayName = u.fullName || (u.rank ? (u.rank + ' ' + (u.name || '')) : (u.name || u.shortName || ''));
+            return '<option value="' + escapeHtml(u.serviceNumber) + '">' + escapeHtml(displayName.trim()) + '</option>';
+          }).join('');
+        }
+      }
+
+      function addCoIoFromInput() {
+        const inp = document.getElementById('f-co-io-input');
+        if (!inp) return;
+        const val = inp.value.trim();
+        if (!val) return;
+        const curUser = getCurrentSessionUser();
+        const primarySvc = curUser ? String(curUser.serviceNumber || '').trim() : '';
+        if (val !== primarySvc && coIoList.indexOf(val) === -1) {
+          coIoList.push(val);
+        }
+        inp.value = '';
+        refreshSceneIoUI();
+      }
+
+      document.getElementById('f-add-co-io-btn').addEventListener('click', addCoIoFromInput);
+      document.getElementById('f-co-io-input').addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter') {
+          ev.preventDefault();
+          addCoIoFromInput();
+        }
+      });
+      document.getElementById('f-co-ios-chips').addEventListener('click', function (ev) {
+        const btn = ev.target.closest('[data-remove-co-io]');
+        if (!btn) return;
+        const idx = parseInt(btn.getAttribute('data-remove-co-io'), 10);
+        if (!isNaN(idx)) {
+          coIoList.splice(idx, 1);
+          refreshSceneIoUI();
+        }
+      });
+
+      // WhatsApp Share Modal logic
+      const waModal = document.getElementById('whatsapp-share-modal');
+      const waPreview = document.getElementById('wa-message-preview');
+      function openWhatsappModal(msg) {
+        if (!waModal || !waPreview) return;
+        waPreview.value = msg || '';
+        waModal.classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+      }
+      function closeWhatsappModal() {
+        if (waModal) waModal.classList.add('hidden');
+      }
+      document.getElementById('wa-modal-close').addEventListener('click', closeWhatsappModal);
+      document.getElementById('wa-modal-cancel').addEventListener('click', closeWhatsappModal);
+      document.getElementById('wa-copy-btn').addEventListener('click', async function () {
+        try {
+          await navigator.clipboard.writeText(waPreview.value);
+          showToast('WhatsApp message copied to clipboard.', 'success');
+        } catch (e) {
+          waPreview.select();
+          document.execCommand('copy');
+          showToast('WhatsApp message copied.', 'success');
+        }
+      });
+      document.getElementById('wa-share-btn').addEventListener('click', async function () {
+        const text = waPreview.value || '';
+        try { await navigator.clipboard.writeText(text); } catch (e) {}
+        const url = 'https://wa.me/?text=' + encodeURIComponent(text);
+        window.open(url, '_blank', 'noopener,noreferrer');
+      });
+
+      // Archive WhatsApp share button
+      document.getElementById('record-list').addEventListener('click', function (ev) {
+        const waBtn = ev.target.closest('.wa-archive-btn');
+        if (!waBtn) return;
+        const id = waBtn.getAttribute('data-wa-id');
+        const found = accidents.find(function (a) { return a.id === id; });
+        if (found) {
+          openWhatsappModal(found.whatsappMessage || buildWhatsappReportMessage(found));
+        }
+      });
+
+      // Vehicle card dynamic toggles (Liable, Towed, Parked)
+      subjectsContainer.addEventListener('input', function (ev) {
+        if (ev.target.classList.contains('v-reg') || ev.target.classList.contains('v-model')) {
+          const card = ev.target.closest('.subject-card');
+          if (card) syncVehicleCardToggles(card);
+        }
+      });
+      subjectsContainer.addEventListener('change', function (ev) {
+        if (ev.target.classList.contains('s-liable') || ev.target.classList.contains('s-parked')) {
+          const card = ev.target.closest('.subject-card');
+          if (card) syncVehicleCardToggles(card);
+        }
+      });
+
+      document.getElementById('f-datetime').value = getCurrentMaldivesDateTimeInput();
+      refreshSceneIoUI();
+
+      document.getElementById('accident-form').addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        const subjects = [];
+        const vehicles = [];
+        const people = [];
+
+        Array.from(document.querySelectorAll('#subjects-container .subject-card')).forEach(function (card) {
+          const type = card.querySelector('.s-type').value;
+          if (type === 'Vehicle') {
+            const isParked = !!(card.querySelector('.s-parked') && card.querySelector('.s-parked').checked);
+            const isLiable = !!(card.querySelector('.s-liable') && card.querySelector('.s-liable').checked);
+            const isTowed = !!(isLiable && card.querySelector('.s-towed') && card.querySelector('.s-towed').checked);
+            const vObj = {
+              reg: card.querySelector('.v-reg').value.trim().toUpperCase(),
+              model: card.querySelector('.v-model').value.trim(),
+              damage: card.querySelector('.v-damage').value,
+              insurance: card.querySelector('.v-ins').value.trim() || 'Not Provided',
+              parked: isParked,
+              liable: isLiable,
+              towed: isTowed
+            };
+            let driverObj = null;
+            let passengers = [];
+            if (!isParked) {
+              const driverScope = card.querySelector('.s-driver-box .person-fields');
+              driverObj = extractPersonFromScope(driverScope, 'Driver');
+              passengers = Array.from(card.querySelectorAll('.s-passengers-list .passenger-row .person-fields')).map(function (pxScope) {
+                return extractPersonFromScope(pxScope, 'Passenger');
+              });
+              people.push(driverObj);
+              passengers.forEach(function (px) { people.push(px); });
+            }
+            subjects.push({ type: 'Vehicle', vehicle: vObj, driver: driverObj, passengers: passengers });
+            vehicles.push(vObj);
+          } else if (type === 'Pedestrian') {
+            const pedScope = card.querySelector('.s-pedestrian-panel .person-fields');
+            const pedObj = extractPersonFromScope(pedScope, 'Pedestrian');
+            subjects.push({ type: 'Pedestrian', person: pedObj });
+            people.push(pedObj);
+          } else if (type === 'Object') {
+            const obj = {
+              name: card.querySelector('.o-name').value.trim(),
+              damage: card.querySelector('.o-damage').value,
+              owner: card.querySelector('.o-owner').value.trim()
+            };
+            subjects.push({ type: 'Object', object: obj });
+          }
+        });
+
+        addCoIoFromInput();
+        const curUser = getCurrentSessionUser();
+        const primarySvc = curUser ? String(curUser.serviceNumber || '').trim() : '';
+        const sceneIOs = [];
+        if (primarySvc) sceneIOs.push(primarySvc);
+        coIoList.forEach(function (svc) { if (sceneIOs.indexOf(svc) === -1) sceneIOs.push(svc); });
+
+        const rawDt = document.getElementById('f-datetime').value;
+        let createdIso = new Date().toISOString();
+        if (rawDt && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(rawDt)) {
+          const parsedDt = new Date(rawDt + ':00+05:00');
+          if (!isNaN(parsedDt.getTime())) createdIso = parsedDt.toISOString();
+        }
 
         const nextNum = String(90 + accidents.length).padStart(3, '0');
         const newCase = {
           id: 'ACC-2026-' + nextNum,
           location: document.getElementById('f-location').value,
           street: document.getElementById('f-street').value.trim(),
+          roadSurface: document.getElementById('f-road-surface').value,
+          localDateTime: rawDt,
+          sceneIOs: sceneIOs,
           lat: pickedLatLng.lat,
           lng: pickedLatLng.lng,
           notes: document.getElementById('f-notes').value.trim(),
-          createdAt: new Date().toISOString(),
+          createdAt: createdIso,
+          subjects: subjects,
           vehicles: vehicles,
           people: people
         };
+        newCase.whatsappMessage = buildWhatsappReportMessage(newCase);
 
         accidents.unshift(newCase);
         saveAccidents(accidents);
@@ -4093,7 +5115,11 @@
         upsertPeopleToSupabase(people);
         renderAll();
         ev.target.reset();
+        document.getElementById('f-datetime').value = getCurrentMaldivesDateTimeInput();
+        coIoList = [];
+        refreshSceneIoUI();
         resetFormRows();
+        openWhatsappModal(newCase.whatsappMessage);
         showToast('Case ' + newCase.id + ' recorded and synced to /ops.', 'success');
       });
 
@@ -4316,6 +5342,7 @@
       }
 
       function updateAuthUI() {
+        setTimeout(function () { if (typeof refreshSceneIoUI === "function") refreshSceneIoUI(); }, 0);
         const user = getCurrentSessionUser();
         const badge = document.getElementById('nav-user-badge');
         const navAdmin = document.getElementById('nav-admin');
