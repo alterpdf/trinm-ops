@@ -267,7 +267,7 @@
         <div class="min-w-0">
           <h1 id="tv-greeting" class="text-lg sm:text-xl xl:text-2xl font-bold tracking-tight text-slate-900 dark:text-white truncate leading-tight">Welcome back.</h1>
           <p id="tv-greeting-user" class="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 truncate mt-0.5">Welcome back, Officer.</p>
-          <p class="font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400 truncate mt-1">TRAFFIC INVESTIGATIONS</p>
+          <p class="font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400 truncate mt-1">TRAFFIC INVESTIGATIONS | COMMAND DASHBOARD</p>
         </div>
       </div>
       <div class="sm:text-right shrink-0 sm:border-l sm:border-slate-200/80 sm:dark:border-white/[0.08] sm:pl-5">
@@ -440,6 +440,22 @@
           <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
           <span>Reset Demo</span>
         </button>
+      </div>
+    </div>
+
+    <!-- TV Display Branding (Logo & Greeting Name) -->
+    <div class="bg-white/85 dark:bg-[#12151C]/85 backdrop-blur-md border border-slate-200/80 dark:border-white/[0.08] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <label for="logo-upload" class="cursor-pointer inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors">
+          <i data-lucide="image" class="w-4 h-4"></i>
+          <span>Change Unit Logo</span>
+        </label>
+        <input id="logo-upload" type="file" accept="image/*" class="hidden" />
+        <button id="logo-clear-btn" type="button" class="hidden text-xs font-semibold text-rose-500 hover:underline">Restore Default Crest</button>
+      </div>
+      <div class="flex items-center gap-2">
+        <label for="greeting-name-input" class="text-xs font-semibold text-slate-500 dark:text-slate-400 whitespace-nowrap">TV Greeting Name:</label>
+        <input id="greeting-name-input" type="text" placeholder="Officer" class="w-40 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
       </div>
     </div>
 
@@ -719,7 +735,7 @@ function doPost(e) {
           <i data-lucide="user-plus" class="w-4 h-4 text-sky-500"></i>
           <span>Add New Officer</span>
         </h2>
-        <span class="text-xs text-slate-500 dark:text-slate-400">Officers set their own password on first login.</span>
+        <span class="text-xs text-slate-500 dark:text-slate-400">Set a one-time password for first sign-in.</span>
       </div>
 
       <form id="add-user-form" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end" novalidate>
@@ -739,14 +755,18 @@ function doPost(e) {
           <label for="new-user-shortname" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Greeting Name</label>
           <input id="new-user-shortname" type="text" placeholder="e.g. Mohamed" class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
         </div>
-        <div class="sm:col-span-1">
+        <div class="sm:col-span-3">
+          <label for="new-user-otp" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">One-Time Password</label>
+          <input id="new-user-otp" type="text" required placeholder="Temporary password for first login" class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+        </div>
+        <div class="sm:col-span-2">
           <label for="new-user-role" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Role</label>
           <select id="new-user-role" class="w-full px-2 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500">
             <option value="officer">Officer</option>
             <option value="admin">Admin</option>
           </select>
         </div>
-        <div class="sm:col-span-2">
+        <div class="sm:col-span-3">
           <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Profile Picture</label>
           <div class="flex items-center gap-2">
             <img id="new-user-photo-preview" src="" alt="" class="hidden w-8 h-8 rounded-full object-cover border border-slate-300 dark:border-slate-700 shrink-0" />
@@ -756,7 +776,7 @@ function doPost(e) {
             <input id="new-user-photo" type="file" accept="image/*" class="hidden" />
           </div>
         </div>
-        <div class="sm:col-span-12 flex justify-end">
+        <div class="sm:col-span-7 flex justify-end">
           <button type="submit" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white transition-colors">
             <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
             <span>Add Officer</span>
@@ -869,6 +889,29 @@ function doPost(e) {
         <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-200 dark:border-white/[0.08]">
           <button id="edit-modal-cancel" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">Cancel</button>
           <button type="submit" class="px-4 py-2 rounded-lg text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white transition-colors">Save Profile</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Set One-Time Password Modal -->
+  <div id="admin-otp-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-xl bg-white dark:bg-[#12151C] border border-slate-200 dark:border-white/[0.1] p-5 space-y-4">
+      <div class="flex items-center justify-between pb-2.5 border-b border-slate-200 dark:border-white/[0.08]">
+        <h3 class="text-sm font-bold text-slate-900 dark:text-white">Set One-Time Password</h3>
+        <button id="otp-modal-close" type="button" class="p-1 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-colors">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="otp-reset-form" class="space-y-3" novalidate>
+        <p id="otp-modal-target" class="text-xs text-slate-600 dark:text-slate-300"></p>
+        <div>
+          <label for="otp-reset-input" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">New One-Time Password</label>
+          <input id="otp-reset-input" type="text" required placeholder="Enter temporary password" class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-200 dark:border-white/[0.08]">
+          <button id="otp-modal-cancel" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">Cancel</button>
+          <button type="submit" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white transition-colors">Save OTP</button>
         </div>
       </form>
     </div>
@@ -2296,7 +2339,8 @@ function doPost(e) {
           name: name,
           fullName: fullName,
           shortName: String(u.shortName || name || fullName).trim(),
-          profilePicture: u.profilePicture || ''
+          profilePicture: u.profilePicture || '',
+          mustChangePassword: !!u.mustChangePassword
         });
       }
 
@@ -4202,8 +4246,8 @@ function doPost(e) {
         const statAdmins = document.getElementById('admin-stat-admins');
 
         if (statTotal) statTotal.textContent = String(users.length);
-        if (statActive) statActive.textContent = String(users.filter(function (u) { return u.status !== 'disabled' && !!u.passwordHash; }).length);
-        if (statPending) statPending.textContent = String(users.filter(function (u) { return u.status !== 'disabled' && !u.passwordHash; }).length);
+        if (statActive) statActive.textContent = String(users.filter(function (u) { return u.status !== 'disabled' && !!u.passwordHash && !u.mustChangePassword; }).length);
+        if (statPending) statPending.textContent = String(users.filter(function (u) { return u.status !== 'disabled' && (!u.passwordHash || u.mustChangePassword); }).length);
         if (statAdmins) statAdmins.textContent = String(users.filter(function (u) { return u.role === 'admin'; }).length);
 
         tbody.innerHTML = '';
@@ -4217,8 +4261,8 @@ function doPost(e) {
 
           const statusLabel = u.status === 'disabled'
             ? '<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-rose-500/10 text-rose-600 dark:text-rose-400">Disabled</span>'
-            : (!u.passwordHash
-              ? '<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400">Pending Password</span>'
+            : ((!u.passwordHash || u.mustChangePassword)
+              ? '<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400">OTP Pending</span>'
               : '<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">Active</span>');
 
           const roleBadge = u.role === 'admin'
@@ -4283,14 +4327,14 @@ function doPost(e) {
         if (mode === 'setup' && userObj) {
           pendingSetupServiceNumber = String(userObj.serviceNumber);
           if (setupBanner) {
-            setupBanner.textContent = 'First-time setup for ' + userObj.fullName + ' (' + userObj.serviceNumber + '). Create your password to continue.';
+            setupBanner.textContent = 'Create a new password for ' + userObj.fullName + ' (' + userObj.serviceNumber + '). This password will be used for future logins.';
             setupBanner.classList.remove('hidden');
           }
           if (serviceWrap) serviceWrap.classList.add('hidden');
           if (passWrap) passWrap.classList.add('hidden');
           if (setupFields) setupFields.classList.remove('hidden');
           if (backBtn) backBtn.classList.remove('hidden');
-          if (submitLabel) submitLabel.textContent = 'Set Password & Log In';
+          if (submitLabel) submitLabel.textContent = 'Save New Password & Log In';
           if (newPassInput) { newPassInput.value = ''; newPassInput.focus(); }
           if (confirmPassInput) confirmPassInput.value = '';
         } else {
@@ -4321,48 +4365,34 @@ function doPost(e) {
           errEl.textContent = '';
           errEl.classList.add('hidden');
         }
-        if (serviceInput) {
-          let savedSid = '';
-          try { savedSid = localStorage.getItem('trinm_service_id_v1') || ''; } catch (e) {}
-          serviceInput.value = savedSid;
-        }
         setLoginMode('login');
-        if (loginOverlay) {
-          loginOverlay.classList.remove('hidden', 'login-fade-out');
-        }
+        if (loginOverlay) loginOverlay.classList.remove('hidden');
+        setTimeout(function () {
+          if (serviceInput && !serviceInput.value) serviceInput.focus();
+        }, 60);
       }
 
       function completeSignIn(userObj) {
-        const displayGreetingName = userObj.shortName || userObj.fullName || 'Officer';
+        const loginOverlay = document.getElementById('login-overlay');
         try {
-          localStorage.setItem('trinm_service_id_v1', String(userObj.serviceNumber));
-          localStorage.setItem('trinm_greeting_name_v1', displayGreetingName);
           sessionStorage.setItem(SESSION_AUTH_KEY, '1');
           sessionStorage.setItem(SESSION_USER_KEY, JSON.stringify({
-            serviceNumber: String(userObj.serviceNumber),
-            rank: userObj.rank || '',
-            name: userObj.name || userObj.fullName,
+            serviceNumber: userObj.serviceNumber,
+            rank: userObj.rank,
+            name: userObj.name,
             fullName: userObj.fullName,
-            shortName: displayGreetingName,
+            shortName: userObj.shortName || userObj.name || userObj.fullName,
             profilePicture: userObj.profilePicture || '',
-            role: userObj.role
+            role: userObj.role || 'officer'
           }));
+          localStorage.setItem('trinm_greeting_name_v1', userObj.shortName || userObj.name || userObj.fullName);
           sessionStorage.removeItem(SESSION_GREETING_KEY);
         } catch (e) {}
         activeSessionGreeting = null;
-        const greetInputEl = document.getElementById('greeting-name-input');
-        if (greetInputEl) greetInputEl.value = displayGreetingName;
+        if (loginOverlay) loginOverlay.classList.add('hidden');
+        document.body.classList.remove('auth-locked');
         updateAuthUI();
         updateClock();
-
-        const loginOverlay = document.getElementById('login-overlay');
-        document.body.classList.remove('auth-locked');
-        if (loginOverlay) {
-          loginOverlay.classList.add('login-fade-out');
-          setTimeout(function () {
-            loginOverlay.classList.add('hidden');
-          }, 460);
-        }
         triggerOpsEntrance();
       }
 
@@ -4396,19 +4426,6 @@ function doPost(e) {
           });
         }
 
-        if (serviceInput) {
-          serviceInput.addEventListener('blur', function () {
-            if (loginMode !== 'login') return;
-            const sn = serviceInput.value.trim();
-            if (!sn) return;
-            const found = users.find(function (u) { return String(u.serviceNumber) === sn; });
-            if (found && found.status !== 'disabled' && !found.passwordHash) {
-              setLoginErr('');
-              setLoginMode('setup', found);
-            }
-          });
-        }
-
         if (form) {
           form.addEventListener('submit', async function (ev) {
             ev.preventDefault();
@@ -4435,6 +4452,7 @@ function doPost(e) {
               }
               const hash = await hashUserPassword(pendingSetupServiceNumber, p1);
               users[idx].passwordHash = hash;
+              users[idx].mustChangePassword = false;
               users[idx].updatedAt = new Date().toISOString();
               users = saveUsers(users);
               pushToCloud({ action: 'upsertUser', user: users[idx] });
@@ -4464,10 +4482,13 @@ function doPost(e) {
               setLoginErr('This account is disabled. Contact Main Admin.');
               return;
             }
+
+            // Main Admin first-time initialization when no password exists yet
             if (!userObj.passwordHash) {
               setLoginMode('setup', userObj);
               return;
             }
+
             if (!passwordVal) {
               setLoginErr('Please enter your password.');
               if (passInput) passInput.focus();
@@ -4479,6 +4500,12 @@ function doPost(e) {
               if (passInput) { passInput.value = ''; passInput.focus(); }
               return;
             }
+
+            if (userObj.mustChangePassword) {
+              setLoginMode('setup', userObj);
+              return;
+            }
+
             completeSignIn(userObj);
           });
         }
@@ -4528,7 +4555,7 @@ function doPost(e) {
         }
 
         if (addUserForm) {
-          addUserForm.addEventListener('submit', function (ev) {
+          addUserForm.addEventListener('submit', async function (ev) {
             ev.preventDefault();
             const currentUser = getCurrentSessionUser();
             if (!currentUser || currentUser.role !== 'admin') return;
@@ -4536,15 +4563,17 @@ function doPost(e) {
             const name = document.getElementById('new-user-name').value.trim();
             const sn = document.getElementById('new-user-service').value.trim();
             const sh = document.getElementById('new-user-shortname').value.trim();
+            const otp = document.getElementById('new-user-otp').value;
             const role = document.getElementById('new-user-role').value === 'admin' ? 'admin' : 'officer';
-            if (!rank || !name || !sn) {
-              showToast('Rank, Name, and Service Number are required.', 'error');
+            if (!rank || !name || !sn || !otp) {
+              showToast('Rank, Name, Service Number, and One-Time Password are required.', 'error');
               return;
             }
             if (users.some(function (u) { return String(u.serviceNumber) === sn; })) {
               showToast('Service number ' + sn + ' already exists.', 'error');
               return;
             }
+            const otpHash = await hashUserPassword(sn, otp);
             const nowIso = new Date().toISOString();
             const newUser = normalizeUserRecord({
               serviceNumber: sn,
@@ -4556,7 +4585,8 @@ function doPost(e) {
               role: role,
               status: 'active',
               isMainAdmin: false,
-              passwordHash: '',
+              passwordHash: otpHash,
+              mustChangePassword: true,
               createdAt: nowIso,
               updatedAt: nowIso
             });
@@ -4570,7 +4600,7 @@ function doPost(e) {
               newPhotoPreview.src = '';
               newPhotoPreview.classList.add('hidden');
             }
-            showToast('Added ' + newUser.fullName + ' (' + sn + '). They will set their password on first login.', 'success');
+            showToast('Added ' + newUser.fullName + ' (' + sn + ') with one-time password.', 'success');
           });
         }
 
@@ -4727,6 +4757,60 @@ function doPost(e) {
           });
         }
 
+        const otpModal = document.getElementById('admin-otp-modal');
+        const otpForm = document.getElementById('otp-reset-form');
+        const otpCloseBtn = document.getElementById('otp-modal-close');
+        const otpCancelBtn = document.getElementById('otp-modal-cancel');
+        const otpInput = document.getElementById('otp-reset-input');
+        const otpTargetEl = document.getElementById('otp-modal-target');
+        let otpTargetServiceNumber = '';
+
+        function openOtpModal(userObj) {
+          otpTargetServiceNumber = String(userObj.serviceNumber);
+          if (otpTargetEl) {
+            otpTargetEl.textContent = 'Set a temporary one-time password for ' + userObj.fullName + ' (' + userObj.serviceNumber + '). They will be prompted to create a new password after signing in with it.';
+          }
+          if (otpInput) otpInput.value = '';
+          if (otpModal) otpModal.classList.remove('hidden');
+          if (otpInput) setTimeout(function () { otpInput.focus(); }, 60);
+        }
+
+        function closeOtpModal() {
+          if (otpModal) otpModal.classList.add('hidden');
+          otpTargetServiceNumber = '';
+        }
+
+        if (otpCloseBtn) otpCloseBtn.addEventListener('click', closeOtpModal);
+        if (otpCancelBtn) otpCancelBtn.addEventListener('click', closeOtpModal);
+        if (otpModal) {
+          otpModal.addEventListener('click', function (ev) {
+            if (ev.target === otpModal) closeOtpModal();
+          });
+        }
+        if (otpForm) {
+          otpForm.addEventListener('submit', async function (ev) {
+            ev.preventDefault();
+            const currentUser = getCurrentSessionUser();
+            if (!currentUser || currentUser.role !== 'admin') return;
+            const newOtp = otpInput ? otpInput.value : '';
+            if (!newOtp) {
+              showToast('Please enter a one-time password.', 'error');
+              return;
+            }
+            const idx = users.findIndex(function (u) { return String(u.serviceNumber) === otpTargetServiceNumber; });
+            if (idx === -1) return;
+            users[idx].passwordHash = await hashUserPassword(otpTargetServiceNumber, newOtp);
+            users[idx].mustChangePassword = true;
+            users[idx].updatedAt = new Date().toISOString();
+            users = saveUsers(users);
+            renderUsersTable();
+            pushToCloud({ action: 'upsertUser', user: users[idx] });
+            const targetName = users[idx].fullName;
+            closeOtpModal();
+            showToast('One-time password updated for ' + targetName + '.', 'success');
+          });
+        }
+
         if (usersTbody) {
           usersTbody.addEventListener('click', function (ev) {
             const btn = ev.target.closest('button[data-user-action]');
@@ -4742,12 +4826,7 @@ function doPost(e) {
             if (action === 'edit') {
               openEditUserModal(target);
             } else if (action === 'reset') {
-              target.passwordHash = '';
-              target.updatedAt = new Date().toISOString();
-              users = saveUsers(users);
-              renderUsersTable();
-              pushToCloud({ action: 'upsertUser', user: target });
-              showToast('Password reset for ' + target.fullName + '. They can set a new one on next login.', 'success');
+              openOtpModal(target);
             } else if (action === 'delete' && !target.isMainAdmin) {
               users.splice(idx, 1);
               users = saveUsers(users);
