@@ -186,6 +186,32 @@
           Use a different service number
         </button>
       </form>
+
+      <div class="mt-5 pt-4 border-t border-white/[0.07]">
+        <div class="flex items-center justify-between gap-2 text-xs">
+          <span id="login-sync-pill" class="inline-flex items-center gap-1.5 text-slate-400">
+            <span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
+            <span>Local Only</span>
+          </span>
+          <button id="login-sync-toggle-btn" type="button" class="text-sky-400 hover:text-sky-300 font-medium transition-colors">
+            Cloud Sync Setup
+          </button>
+        </div>
+        <div id="login-sync-panel" class="hidden mt-3 p-3.5 rounded-lg bg-[#0B0D11] border border-white/[0.08] space-y-2.5">
+          <div>
+            <label for="login-sync-url" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Apps Script Web App URL</label>
+            <input id="login-sync-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 rounded-lg bg-[#12151C] border border-white/[0.1] focus:border-sky-500 focus:outline-none text-xs text-slate-100 placeholder-slate-500" />
+          </div>
+          <div>
+            <label for="login-sync-pin" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Sync PIN</label>
+            <input id="login-sync-pin" type="password" placeholder="Optional unit sync PIN" class="w-full px-3 py-2 rounded-lg bg-[#12151C] border border-white/[0.1] focus:border-sky-500 focus:outline-none text-xs text-slate-100 placeholder-slate-500" />
+          </div>
+          <div class="flex items-center justify-end gap-2 pt-1">
+            <button id="login-sync-cancel-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200">Cancel</button>
+            <button id="login-sync-save-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white transition-colors">Save &amp; Connect</button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -527,49 +553,168 @@ function readJsonCol_(sh) {
   return list;
 }
 
+function jsonOut_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function sanitizeUser_(u) {
+  if (!u) return null;
+  return {
+    serviceNumber: String(u.serviceNumber || '').trim(),
+    rank: String(u.rank || ''),
+    name: String(u.name || ''),
+    fullName: String(u.fullName || ''),
+    shortName: String(u.shortName || ''),
+    profilePicture: u.profilePicture || '',
+    role: u.role === 'admin' ? 'admin' : 'officer',
+    status: u.status === 'disabled' ? 'disabled' : 'active',
+    isMainAdmin: !!u.isMainAdmin,
+    hasPassword: !!u.passwordHash,
+    mustChangePassword: !!u.mustChangePassword,
+    createdAt: u.createdAt || '',
+    updatedAt: u.updatedAt || ''
+  };
+}
+
+function ensureMainAdminInSheet_(sh) {
+  const list = readJsonCol_(sh);
+  if (!list.some(u =&gt; String(u.serviceNumber) === '7289')) {
+    const admin = {
+      serviceNumber: '7289',
+      rank: 'Constable',
+      name: 'Ibrahim Aike Ahmed',
+      fullName: 'Constable Ibrahim Aike Ahmed',
+      shortName: 'Aike',
+      profilePicture: '',
+      role: 'admin',
+      status: 'active',
+      isMainAdmin: true,
+      passwordHash: '',
+      mustChangePassword: false,
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    };
+    sh.appendRow(['7289', admin.updatedAt, JSON.stringify(admin)]);
+    list.unshift(admin);
+  }
+  return list;
+}
+
+function verifyAdmin_(sh, sn, hash) {
+  const list = ensureMainAdminInSheet_(sh);
+  const admin = list.find(u =&gt; String(u.serviceNumber) === String(sn || '').trim());
+  if (!admin || admin.role !== 'admin' || admin.status === 'disabled') return null;
+  if (!admin.passwordHash || String(hash || '') !== String(admin.passwordHash)) return null;
+  return admin;
+}
+
 function doGet(e) {
   const pin = e &amp;&amp; e.parameter ? e.parameter.pin : '';
-  if (!checkPin_(pin)) {
-    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: 'Invalid PIN' }))
-      .setMimeType(ContentService.MimeType.JSON);
-  }
+  if (!checkPin_(pin)) return jsonOut_({ ok: false, error: 'Invalid PIN' });
   const casesSh = getSheet_(CASES_SHEET, ['id', 'createdAt', 'json']);
-  const usersSh = getSheet_(USERS_SHEET, ['serviceNumber', 'updatedAt', 'json']);
   const records = readJsonCol_(casesSh);
-  const users = readJsonCol_(usersSh);
   records.sort((a, b) =&gt; String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
-  return ContentService.createTextOutput(JSON.stringify({ ok: true, records, users }))
-    .setMimeType(ContentService.MimeType.JSON);
+  return jsonOut_({ ok: true, records });
 }
 
 function doPost(e) {
   const payload = JSON.parse(e.postData.contents || '{}');
-  if (!checkPin_(payload.pin)) {
-    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: 'Invalid PIN' }))
-      .setMimeType(ContentService.MimeType.JSON);
+  if (!checkPin_(payload.pin)) return jsonOut_({ ok: false, error: 'Invalid PIN' });
+
+  if (payload.action === 'login') {
+    const sh = getSheet_(USERS_SHEET, ['serviceNumber', 'updatedAt', 'json']);
+    const list = ensureMainAdminInSheet_(sh);
+    const sn = String(payload.serviceNumber || '').trim();
+    const u = list.find(item =&gt; String(item.serviceNumber) === sn);
+    if (!u) return jsonOut_({ ok: false, error: 'Service number not recognized. Contact Main Admin.' });
+    if (u.status === 'disabled') return jsonOut_({ ok: false, error: 'This account is disabled. Contact Main Admin.' });
+    if (!u.passwordHash) {
+      return jsonOut_({ ok: true, requiresSetup: true, user: sanitizeUser_(u) });
+    }
+    if (!payload.passwordHash || String(payload.passwordHash) !== String(u.passwordHash)) {
+      return jsonOut_({ ok: false, error: 'Incorrect password. Please try again.' });
+    }
+    if (u.mustChangePassword) {
+      return jsonOut_({ ok: true, requiresSetup: true, user: sanitizeUser_(u) });
+    }
+    const resp = { ok: true, user: sanitizeUser_(u) };
+    if (u.role === 'admin') resp.users = list.map(sanitizeUser_);
+    return jsonOut_(resp);
   }
+
+  if (payload.action === 'setPassword') {
+    const sh = getSheet_(USERS_SHEET, ['serviceNumber', 'updatedAt', 'json']);
+    const list = ensureMainAdminInSheet_(sh);
+    const sn = String(payload.serviceNumber || '').trim();
+    const u = list.find(item =&gt; String(item.serviceNumber) === sn);
+    if (!u) return jsonOut_({ ok: false, error: 'User record not found.' });
+    if (u.passwordHash &amp;&amp; String(payload.currentPasswordHash || '') !== String(u.passwordHash)) {
+      return jsonOut_({ ok: false, error: 'Verification failed.' });
+    }
+    u.passwordHash = String(payload.newPasswordHash || '');
+    u.mustChangePassword = false;
+    u.updatedAt = new Date().toISOString();
+    const rows = sh.getDataRange().getValues();
+    for (let i = 1; i &lt; rows.length; i++) {
+      if (String(rows[i][0]) === sn) {
+        sh.getRange(i + 1, 1, 1, 3).setValues([[sn, u.updatedAt, JSON.stringify(u)]]);
+        break;
+      }
+    }
+    const resp = { ok: true, user: sanitizeUser_(u) };
+    if (u.role === 'admin') resp.users = list.map(sanitizeUser_);
+    return jsonOut_(resp);
+  }
+
+  if (payload.action === 'listUsers') {
+    const sh = getSheet_(USERS_SHEET, ['serviceNumber', 'updatedAt', 'json']);
+    if (!verifyAdmin_(sh, payload.adminServiceNumber, payload.adminPasswordHash)) {
+      return jsonOut_({ ok: false, error: 'Admin authorization required.' });
+    }
+    return jsonOut_({ ok: true, users: ensureMainAdminInSheet_(sh).map(sanitizeUser_) });
+  }
+
   if (payload.action === 'upsertUser' &amp;&amp; payload.user) {
     const sh = getSheet_(USERS_SHEET, ['serviceNumber', 'updatedAt', 'json']);
+    if (!verifyAdmin_(sh, payload.adminServiceNumber, payload.adminPasswordHash)) {
+      return jsonOut_({ ok: false, error: 'Admin authorization required.' });
+    }
     const rows = sh.getDataRange().getValues();
-    const u = payload.user;
+    const incoming = payload.user;
+    const origSn = String(payload.origServiceNumber || incoming.serviceNumber || '').trim();
+    const newSn = String(incoming.serviceNumber || '').trim();
+    let existing = null;
     let rowIdx = -1;
     for (let i = 1; i &lt; rows.length; i++) {
-      if (String(rows[i][0]) === String(u.serviceNumber)) { rowIdx = i + 1; break; }
+      if (String(rows[i][0]) === origSn || String(rows[i][0]) === newSn) {
+        rowIdx = i + 1;
+        try { existing = JSON.parse(rows[i][2]); } catch (err) {}
+        break;
+      }
     }
-    const vals = [String(u.serviceNumber), u.updatedAt || '', JSON.stringify(u)];
+    const stored = Object.assign({}, existing || {}, incoming, {
+      serviceNumber: newSn,
+      passwordHash: payload.newPasswordHash !== undefined ? String(payload.newPasswordHash) : (existing ? (existing.passwordHash || '') : (incoming.passwordHash || '')),
+      mustChangePassword: payload.mustChangePassword !== undefined ? !!payload.mustChangePassword : (existing ? !!existing.mustChangePassword : !!incoming.mustChangePassword),
+      updatedAt: new Date().toISOString()
+    });
+    const vals = [newSn, stored.updatedAt, JSON.stringify(stored)];
     if (rowIdx &gt; 0) sh.getRange(rowIdx, 1, 1, 3).setValues([vals]);
     else sh.appendRow(vals);
+    return jsonOut_({ ok: true, user: sanitizeUser_(stored) });
   } else if (payload.action === 'deleteUser' &amp;&amp; payload.serviceNumber) {
     const sh = getSheet_(USERS_SHEET, ['serviceNumber', 'updatedAt', 'json']);
+    if (!verifyAdmin_(sh, payload.adminServiceNumber, payload.adminPasswordHash)) {
+      return jsonOut_({ ok: false, error: 'Admin authorization required.' });
+    }
+    if (String(payload.serviceNumber) === '7289') {
+      return jsonOut_({ ok: false, error: 'Main Admin cannot be deleted.' });
+    }
     const rows = sh.getDataRange().getValues();
     for (let i = rows.length - 1; i &gt;= 1; i--) {
       if (String(rows[i][0]) === String(payload.serviceNumber)) sh.deleteRow(i + 1);
     }
-  } else if (payload.action === 'replaceAllUsers' &amp;&amp; Array.isArray(payload.users)) {
-    const sh = getSheet_(USERS_SHEET, ['serviceNumber', 'updatedAt', 'json']);
-    sh.clearContents();
-    sh.appendRow(['serviceNumber', 'updatedAt', 'json']);
-    payload.users.forEach(u =&gt; sh.appendRow([String(u.serviceNumber), u.updatedAt || '', JSON.stringify(u)]));
   } else {
     const sh = getSheet_(CASES_SHEET, ['id', 'createdAt', 'json']);
     const rows = sh.getDataRange().getValues();
@@ -2467,15 +2612,21 @@ function doPost(e) {
       let syncInFlight = false;
       let syncPullTimer = null;
 
+      // Optional: paste your Unit Apps Script Web App URL & PIN below for zero-setup across PCs
+      const DEFAULT_SYNC_URL = '';
+      const DEFAULT_SYNC_PIN = '';
+
       function getSyncConfig() {
         try {
           const raw = localStorage.getItem(SYNC_CONFIG_KEY);
           if (raw) {
             const parsed = JSON.parse(raw);
-            return { url: (parsed.url || '').trim(), pin: (parsed.pin || '').trim() };
+            const url = (parsed.url || '').trim() || DEFAULT_SYNC_URL;
+            const pin = (parsed.pin || '').trim() || DEFAULT_SYNC_PIN;
+            return { url: url, pin: pin };
           }
         } catch (e) {}
-        return { url: '', pin: '' };
+        return { url: DEFAULT_SYNC_URL, pin: DEFAULT_SYNC_PIN };
       }
 
       function saveSyncConfig(url, pin) {
@@ -2530,11 +2681,16 @@ function doPost(e) {
               }
             }
           }
-          if (Array.isArray(data.users)) {
-            if (data.users.length === 0 && users.length > 0) {
-              await pushToCloud({ action: 'replaceAllUsers', users: users });
-            } else if (data.users.length > 0) {
-              const mergedUsers = ensureMainAdminUser(data.users);
+          const curUser = typeof getCurrentSessionUser === 'function' ? getCurrentSessionUser() : null;
+          const adminHash = typeof getSessionAdminHash === 'function' ? getSessionAdminHash() : '';
+          if (curUser && curUser.role === 'admin' && adminHash) {
+            const uData = await postToCloud({
+              action: 'listUsers',
+              adminServiceNumber: curUser.serviceNumber,
+              adminPasswordHash: adminHash
+            }, true);
+            if (uData && uData.ok && Array.isArray(uData.users)) {
+              const mergedUsers = ensureMainAdminUser(uData.users);
               if (JSON.stringify(users) !== JSON.stringify(mergedUsers)) {
                 users = saveUsers(mergedUsers);
                 if (typeof renderUsersTable === 'function') renderUsersTable();
@@ -2552,9 +2708,9 @@ function doPost(e) {
         }
       }
 
-      async function pushToCloud(bodyObj) {
+      async function postToCloud(bodyObj, silent) {
         const cfg = getSyncConfig();
-        if (!cfg.url) return false;
+        if (!cfg.url) return { ok: false, localOnly: true };
         setSyncStatusUI('syncing', 'Syncing...');
         try {
           const payload = Object.assign({}, bodyObj, { pin: cfg.pin || '' });
@@ -2565,14 +2721,26 @@ function doPost(e) {
             body: JSON.stringify(payload)
           });
           const data = await res.json();
-          if (!data || !data.ok) throw new Error((data && data.error) || 'Push failed');
+          if (!data || !data.ok) {
+            setSyncStatusUI('synced', 'Cloud Synced');
+            return data || { ok: false, error: 'Request failed' };
+          }
           setSyncStatusUI('synced', 'Cloud Synced');
-          return true;
+          return data;
         } catch (err) {
           setSyncStatusUI('error', 'Sync Error');
-          showToast('Cloud push failed: ' + err.message, 'error');
+          if (!silent) showToast('Cloud request failed: ' + err.message, 'error');
+          return { ok: false, error: err.message };
+        }
+      }
+
+      async function pushToCloud(bodyObj) {
+        const data = await postToCloud(bodyObj, false);
+        if (!data || !data.ok) {
+          if (data && data.error && !data.localOnly) showToast('Cloud push failed: ' + data.error, 'error');
           return false;
         }
+        return true;
       }
 
       function startCloudSyncPolling() {
@@ -4152,8 +4320,14 @@ function doPost(e) {
       const SESSION_AUTH_KEY = 'trinm_auth_session_v1';
       const SESSION_INTRO_KEY = 'trinm_intro_seen_session_v1';
       const SESSION_USER_KEY = 'trinm_auth_user_v1';
+      const SESSION_ADMIN_HASH_KEY = 'trinm_admin_hash_v1';
       let loginMode = 'login'; // 'login' | 'setup'
       let pendingSetupServiceNumber = '';
+      let pendingSetupCurrentHash = '';
+
+      function getSessionAdminHash() {
+        try { return sessionStorage.getItem(SESSION_ADMIN_HASH_KEY) || ''; } catch (e) { return ''; }
+      }
 
       function getCurrentSessionUser() {
         try {
@@ -4247,7 +4421,7 @@ function doPost(e) {
 
         if (statTotal) statTotal.textContent = String(users.length);
         if (statActive) statActive.textContent = String(users.filter(function (u) { return u.status !== 'disabled' && !!u.passwordHash && !u.mustChangePassword; }).length);
-        if (statPending) statPending.textContent = String(users.filter(function (u) { return u.status !== 'disabled' && (!u.passwordHash || u.mustChangePassword); }).length);
+        if (statPending) statPending.textContent = String(users.filter(function (u) { const hasPw = (u.hasPassword !== undefined) ? !!u.hasPassword : !!u.passwordHash; return u.status !== 'disabled' && (!hasPw || u.mustChangePassword); }).length);
         if (statAdmins) statAdmins.textContent = String(users.filter(function (u) { return u.role === 'admin'; }).length);
 
         tbody.innerHTML = '';
@@ -4259,9 +4433,10 @@ function doPost(e) {
             ? '<img src="' + escapeHtml(u.profilePicture) + '" alt="" class="w-9 h-9 rounded-full object-cover border border-slate-200 dark:border-white/[0.1] shrink-0" />'
             : '<div class="w-9 h-9 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-xs flex items-center justify-center border border-slate-300 dark:border-white/[0.08] shrink-0">' + escapeHtml(getInitials(u.name || u.fullName)) + '</div>';
 
+          const hasPw = (u.hasPassword !== undefined) ? !!u.hasPassword : !!u.passwordHash;
           const statusLabel = u.status === 'disabled'
             ? '<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-rose-500/10 text-rose-600 dark:text-rose-400">Disabled</span>'
-            : ((!u.passwordHash || u.mustChangePassword)
+            : ((!hasPw || u.mustChangePassword)
               ? '<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400">OTP Pending</span>'
               : '<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">Active</span>');
 
@@ -4372,7 +4547,7 @@ function doPost(e) {
         }, 60);
       }
 
-      function completeSignIn(userObj) {
+      function completeSignIn(userObj, verifiedHash) {
         const loginOverlay = document.getElementById('login-overlay');
         try {
           sessionStorage.setItem(SESSION_AUTH_KEY, '1');
@@ -4385,6 +4560,11 @@ function doPost(e) {
             profilePicture: userObj.profilePicture || '',
             role: userObj.role || 'officer'
           }));
+          if (userObj.role === 'admin' && verifiedHash) {
+            sessionStorage.setItem(SESSION_ADMIN_HASH_KEY, verifiedHash);
+          } else {
+            sessionStorage.removeItem(SESSION_ADMIN_HASH_KEY);
+          }
           localStorage.setItem('trinm_greeting_name_v1', userObj.shortName || userObj.name || userObj.fullName);
           sessionStorage.removeItem(SESSION_GREETING_KEY);
         } catch (e) {}
@@ -4421,8 +4601,59 @@ function doPost(e) {
 
         if (backBtn) {
           backBtn.addEventListener('click', function () {
+            pendingSetupCurrentHash = '';
             setLoginErr('');
             setLoginMode('login');
+          });
+        }
+
+        const loginSyncPill = document.getElementById('login-sync-pill');
+        const loginSyncToggle = document.getElementById('login-sync-toggle-btn');
+        const loginSyncPanel = document.getElementById('login-sync-panel');
+        const loginSyncUrl = document.getElementById('login-sync-url');
+        const loginSyncPin = document.getElementById('login-sync-pin');
+        const loginSyncSave = document.getElementById('login-sync-save-btn');
+        const loginSyncCancel = document.getElementById('login-sync-cancel-btn');
+
+        function refreshLoginSyncPill() {
+          if (!loginSyncPill) return;
+          const cfg = getSyncConfig();
+          if (cfg.url) {
+            loginSyncPill.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span class="text-emerald-300">Cloud Synced</span>';
+          } else {
+            loginSyncPill.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span><span>Local Only</span>';
+          }
+        }
+        refreshLoginSyncPill();
+
+        if (loginSyncToggle && loginSyncPanel) {
+          loginSyncToggle.addEventListener('click', function () {
+            const cfg = getSyncConfig();
+            if (loginSyncUrl) loginSyncUrl.value = cfg.url || '';
+            if (loginSyncPin) loginSyncPin.value = cfg.pin || '';
+            loginSyncPanel.classList.toggle('hidden');
+          });
+        }
+        if (loginSyncCancel && loginSyncPanel) {
+          loginSyncCancel.addEventListener('click', function () {
+            loginSyncPanel.classList.add('hidden');
+          });
+        }
+        if (loginSyncSave && loginSyncPanel) {
+          loginSyncSave.addEventListener('click', async function () {
+            const urlVal = loginSyncUrl ? loginSyncUrl.value.trim() : '';
+            const pinVal = loginSyncPin ? loginSyncPin.value.trim() : '';
+            saveSyncConfig(urlVal, pinVal);
+            refreshLoginSyncPill();
+            if (urlVal) {
+              const ok = await pullFromCloud(false);
+              if (ok) {
+                loginSyncPanel.classList.add('hidden');
+                showToast('Connected to Cloud Sync.', 'success');
+              }
+            } else {
+              loginSyncPanel.classList.add('hidden');
+            }
           });
         }
 
@@ -4430,6 +4661,8 @@ function doPost(e) {
           form.addEventListener('submit', async function (ev) {
             ev.preventDefault();
             setLoginErr('');
+
+            const syncCfg = getSyncConfig();
 
             if (loginMode === 'setup') {
               const p1 = newPassInput ? newPassInput.value : '';
@@ -4444,19 +4677,40 @@ function doPost(e) {
                 if (confirmPassInput) confirmPassInput.focus();
                 return;
               }
+              const newHash = await hashUserPassword(pendingSetupServiceNumber, p1);
+
+              if (syncCfg.url) {
+                const res = await postToCloud({
+                  action: 'setPassword',
+                  serviceNumber: pendingSetupServiceNumber,
+                  currentPasswordHash: pendingSetupCurrentHash,
+                  newPasswordHash: newHash
+                });
+                if (!res || !res.ok) {
+                  setLoginErr((res && res.error) || 'Could not save new password.');
+                  return;
+                }
+                if (Array.isArray(res.users)) {
+                  users = saveUsers(res.users);
+                }
+                pendingSetupCurrentHash = '';
+                completeSignIn(res.user, newHash);
+                return;
+              }
+
               const idx = users.findIndex(function (u) { return String(u.serviceNumber) === pendingSetupServiceNumber; });
               if (idx === -1) {
                 setLoginErr('User record not found.');
                 setLoginMode('login');
                 return;
               }
-              const hash = await hashUserPassword(pendingSetupServiceNumber, p1);
-              users[idx].passwordHash = hash;
+              users[idx].passwordHash = newHash;
+              users[idx].hasPassword = true;
               users[idx].mustChangePassword = false;
               users[idx].updatedAt = new Date().toISOString();
               users = saveUsers(users);
-              pushToCloud({ action: 'upsertUser', user: users[idx] });
-              completeSignIn(users[idx]);
+              pendingSetupCurrentHash = '';
+              completeSignIn(users[idx], newHash);
               return;
             }
 
@@ -4468,8 +4722,29 @@ function doPost(e) {
               return;
             }
 
-            if (getSyncConfig().url) {
-              await pullFromCloud(true);
+            const enteredHash = passwordVal ? await hashUserPassword(serviceNumber, passwordVal) : '';
+
+            if (syncCfg.url) {
+              const res = await postToCloud({
+                action: 'login',
+                serviceNumber: serviceNumber,
+                passwordHash: enteredHash
+              });
+              if (!res || !res.ok) {
+                setLoginErr((res && res.error) || 'Sign in failed.');
+                if (passInput && passwordVal) { passInput.value = ''; passInput.focus(); }
+                return;
+              }
+              if (res.requiresSetup && res.user) {
+                pendingSetupCurrentHash = enteredHash;
+                setLoginMode('setup', res.user);
+                return;
+              }
+              if (Array.isArray(res.users)) {
+                users = saveUsers(res.users);
+              }
+              completeSignIn(res.user, enteredHash);
+              return;
             }
 
             const userObj = users.find(function (u) { return String(u.serviceNumber) === serviceNumber; });
@@ -4482,31 +4757,27 @@ function doPost(e) {
               setLoginErr('This account is disabled. Contact Main Admin.');
               return;
             }
-
-            // Main Admin first-time initialization when no password exists yet
             if (!userObj.passwordHash) {
+              pendingSetupCurrentHash = '';
               setLoginMode('setup', userObj);
               return;
             }
-
             if (!passwordVal) {
               setLoginErr('Please enter your password.');
               if (passInput) passInput.focus();
               return;
             }
-            const enteredHash = await hashUserPassword(serviceNumber, passwordVal);
             if (enteredHash !== userObj.passwordHash) {
               setLoginErr('Incorrect password. Please try again.');
               if (passInput) { passInput.value = ''; passInput.focus(); }
               return;
             }
-
             if (userObj.mustChangePassword) {
+              pendingSetupCurrentHash = enteredHash;
               setLoginMode('setup', userObj);
               return;
             }
-
-            completeSignIn(userObj);
+            completeSignIn(userObj, enteredHash);
           });
         }
 
@@ -4515,6 +4786,7 @@ function doPost(e) {
             try {
               sessionStorage.removeItem(SESSION_AUTH_KEY);
               sessionStorage.removeItem(SESSION_USER_KEY);
+              sessionStorage.removeItem(SESSION_ADMIN_HASH_KEY);
               sessionStorage.removeItem(SESSION_GREETING_KEY);
             } catch (e) {}
             activeSessionGreeting = null;
@@ -4590,10 +4862,18 @@ function doPost(e) {
               createdAt: nowIso,
               updatedAt: nowIso
             });
+            newUser.hasPassword = true;
             users.push(newUser);
             users = saveUsers(users);
             renderUsersTable();
-            pushToCloud({ action: 'upsertUser', user: newUser });
+            pushToCloud({
+              action: 'upsertUser',
+              adminServiceNumber: currentUser.serviceNumber,
+              adminPasswordHash: getSessionAdminHash(),
+              user: Object.assign({}, newUser, { passwordHash: undefined }),
+              newPasswordHash: otpHash,
+              mustChangePassword: true
+            });
             addUserForm.reset();
             newUserPhotoData = '';
             if (newPhotoPreview) {
@@ -4730,10 +5010,13 @@ function doPost(e) {
             users = saveUsers(users);
             renderUsersTable();
 
-            if (newSn !== editingOrigServiceNumber) {
-              pushToCloud({ action: 'deleteUser', serviceNumber: editingOrigServiceNumber });
-            }
-            pushToCloud({ action: 'upsertUser', user: updated });
+            pushToCloud({
+              action: 'upsertUser',
+              adminServiceNumber: currentUser.serviceNumber,
+              adminPasswordHash: getSessionAdminHash(),
+              origServiceNumber: editingOrigServiceNumber,
+              user: Object.assign({}, updated, { passwordHash: undefined })
+            });
 
             if (String(currentUser.serviceNumber) === editingOrigServiceNumber) {
               try {
@@ -4799,12 +5082,21 @@ function doPost(e) {
             }
             const idx = users.findIndex(function (u) { return String(u.serviceNumber) === otpTargetServiceNumber; });
             if (idx === -1) return;
-            users[idx].passwordHash = await hashUserPassword(otpTargetServiceNumber, newOtp);
+            const otpHash = await hashUserPassword(otpTargetServiceNumber, newOtp);
+            users[idx].passwordHash = otpHash;
+            users[idx].hasPassword = true;
             users[idx].mustChangePassword = true;
             users[idx].updatedAt = new Date().toISOString();
             users = saveUsers(users);
             renderUsersTable();
-            pushToCloud({ action: 'upsertUser', user: users[idx] });
+            pushToCloud({
+              action: 'upsertUser',
+              adminServiceNumber: currentUser.serviceNumber,
+              adminPasswordHash: getSessionAdminHash(),
+              user: Object.assign({}, users[idx], { passwordHash: undefined }),
+              newPasswordHash: otpHash,
+              mustChangePassword: true
+            });
             const targetName = users[idx].fullName;
             closeOtpModal();
             showToast('One-time password updated for ' + targetName + '.', 'success');
@@ -4831,7 +5123,12 @@ function doPost(e) {
               users.splice(idx, 1);
               users = saveUsers(users);
               renderUsersTable();
-              pushToCloud({ action: 'deleteUser', serviceNumber: sn });
+              pushToCloud({
+                action: 'deleteUser',
+                adminServiceNumber: currentUser.serviceNumber,
+                adminPasswordHash: getSessionAdminHash(),
+                serviceNumber: sn
+              });
               showToast('Removed user ' + sn + '.', 'success');
             }
           });
