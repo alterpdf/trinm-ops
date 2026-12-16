@@ -22,6 +22,7 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -190,6 +191,8 @@
     body:not(.sidebar-expanded) .sb-icon-collapse { display: none; }
     body:not(.kiosk-mode) #view-ops,
     body:not(.kiosk-mode) #view-record,
+    body:not(.kiosk-mode) #view-people,
+    body:not(.kiosk-mode) #view-vehicles,
     body:not(.kiosk-mode) #view-admin,
     body:not(.kiosk-mode) #view-user {
       padding-left: 84px;
@@ -197,9 +200,44 @@
     }
     body.sidebar-expanded:not(.kiosk-mode) #view-ops,
     body.sidebar-expanded:not(.kiosk-mode) #view-record,
+    body.sidebar-expanded:not(.kiosk-mode) #view-people,
+    body.sidebar-expanded:not(.kiosk-mode) #view-vehicles,
     body.sidebar-expanded:not(.kiosk-mode) #view-admin,
     body.sidebar-expanded:not(.kiosk-mode) #view-user {
       padding-left: 258px;
+    }
+    #side-search-submenu {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transform: translateY(-4px);
+      pointer-events: none;
+      margin-top: 0 !important;
+      transition:
+        grid-template-rows 250ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 200ms ease,
+        transform 250ms cubic-bezier(0.22, 1, 0.36, 1),
+        margin-top 250ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #side-search-submenu.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+      margin-top: 0.25rem !important;
+    }
+    #side-search-submenu .sb-submenu-inner {
+      overflow: hidden;
+      min-height: 0;
+    }
+    body:not(.sidebar-expanded) #side-search-submenu {
+      grid-template-rows: 0fr !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+      margin-top: 0 !important;
+    }
+    #side-nav-search[aria-expanded="true"] .sb-search-chevron {
+      transform: rotate(180deg);
     }
     body.auth-locked #view-ops .ops-reveal {
       animation: none !important;
@@ -358,6 +396,25 @@
           <i data-lucide="plus-circle" class="w-4 h-4 shrink-0"></i>
           <span class="sb-label">Record</span>
         </button>
+        <div class="space-y-1">
+          <button id="side-nav-search" type="button" title="Search People & Vehicles" aria-expanded="false" class="sb-btn w-full h-10 flex items-center rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100/80 dark:hover:bg-white/[0.06] hover:text-slate-900 dark:hover:text-white transition-colors">
+            <i data-lucide="search" class="w-4 h-4 shrink-0"></i>
+            <span class="sb-label">Search</span>
+            <i data-lucide="chevron-down" class="sb-label sb-search-chevron w-3.5 h-3.5 ml-auto shrink-0 transition-transform duration-200"></i>
+          </button>
+          <div id="side-search-submenu" class="pl-3 ml-3 border-l border-slate-200/80 dark:border-white/[0.1]">
+            <div class="sb-submenu-inner space-y-1">
+              <button id="side-nav-people" type="button" title="People Profiles" class="sb-btn w-full h-9 flex items-center rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100/80 dark:hover:bg-white/[0.06] hover:text-slate-900 dark:hover:text-white transition-colors">
+                <i data-lucide="users" class="w-4 h-4 shrink-0"></i>
+                <span class="sb-label">People</span>
+              </button>
+              <button id="side-nav-vehicles" type="button" title="Vehicles Registry" class="sb-btn w-full h-9 flex items-center rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100/80 dark:hover:bg-white/[0.06] hover:text-slate-900 dark:hover:text-white transition-colors">
+                <i data-lucide="car" class="w-4 h-4 shrink-0"></i>
+                <span class="sb-label">Vehicles</span>
+              </button>
+            </div>
+          </div>
+        </div>
         <button id="side-nav-admin" type="button" title="Admin" class="sb-btn hidden w-full h-10 items-center rounded-xl text-xs font-semibold transition-colors">
           <i data-lucide="shield" class="w-4 h-4 shrink-0"></i>
           <span class="sb-label">Admin</span>
@@ -733,6 +790,127 @@
   </main>
 
   <!-- ========================================================= -->
+  <!-- VIEW 2B: /people (People Directory & Profiles)            -->
+  <!-- ========================================================= -->
+  <main id="view-people" class="hidden max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
+    <div style="--delay: 0ms;" class="ops-reveal flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div>
+        <h1 class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">People Directory &amp; Profiles</h1>
+        <p class="text-sm text-slate-500 dark:text-slate-400">Search, inspect, and update profiles of drivers, passengers, and pedestrians across recorded incidents.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="relative min-w-[230px] flex-1 sm:flex-initial">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input id="people-search-input" type="text" placeholder="Search name, ID card, license, phone..." class="w-full sm:w-72 pl-9 pr-3 py-2 rounded-xl bg-white/90 dark:bg-[#12151C]/90 border border-slate-200/80 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+        </div>
+        <select id="people-filter-select" class="px-3 py-2 rounded-xl text-xs font-semibold bg-white/90 dark:bg-[#12151C]/90 border border-slate-200/80 dark:border-white/[0.08] text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-500">
+          <option value="all">All Roles</option>
+          <option value="Driver">Drivers</option>
+          <option value="Passenger">Passengers</option>
+          <option value="Pedestrian">Pedestrians</option>
+          <option value="injured">Injured</option>
+          <option value="seized">License Seized</option>
+        </select>
+        <button id="people-remote-lookup-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-sky-500/10 hover:bg-sky-500/20 text-sky-600 dark:text-sky-400 border border-sky-500/30 transition-colors" title="Query Supabase by ID Card">
+          <i data-lucide="cloud-download" class="w-4 h-4"></i>
+          <span>Lookup ID</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div style="--delay: 45ms;" class="ops-reveal bg-white/85 dark:bg-[#12151C]/85 border border-slate-200/80 dark:border-white/[0.08] rounded-xl p-4">
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Profiles</div>
+        <div id="people-stat-total" class="text-2xl font-bold font-mono text-slate-900 dark:text-white mt-1">0</div>
+      </div>
+      <div style="--delay: 90ms;" class="ops-reveal bg-white/85 dark:bg-[#12151C]/85 border border-slate-200/80 dark:border-white/[0.08] rounded-xl p-4">
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Drivers</div>
+        <div id="people-stat-drivers" class="text-2xl font-bold font-mono text-sky-600 dark:text-sky-400 mt-1">0</div>
+      </div>
+      <div style="--delay: 135ms;" class="ops-reveal bg-white/85 dark:bg-[#12151C]/85 border border-slate-200/80 dark:border-white/[0.08] rounded-xl p-4">
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Injured</div>
+        <div id="people-stat-injured" class="text-2xl font-bold font-mono text-amber-600 dark:text-amber-400 mt-1">0</div>
+      </div>
+      <div style="--delay: 180ms;" class="ops-reveal bg-white/85 dark:bg-[#12151C]/85 border border-slate-200/80 dark:border-white/[0.08] rounded-xl p-4">
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Licenses Seized</div>
+        <div id="people-stat-seized" class="text-2xl font-bold font-mono text-rose-600 dark:text-rose-400 mt-1">0</div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+      <section style="--delay: 220ms;" class="ops-reveal xl:col-span-7 bg-white/85 dark:bg-[#12151C]/85 backdrop-blur-md border border-slate-200/80 dark:border-white/[0.08] rounded-xl overflow-hidden">
+        <div class="px-5 py-3.5 border-b border-slate-200/80 dark:border-white/[0.08] flex items-center justify-between">
+          <h2 class="text-sm font-bold text-slate-900 dark:text-white">Profiles</h2>
+          <span id="people-result-count" class="text-xs font-mono text-slate-500 dark:text-slate-400">0 shown</span>
+        </div>
+        <div id="people-list" class="divide-y divide-slate-200/70 dark:divide-white/[0.06] max-h-[70vh] overflow-y-auto"></div>
+      </section>
+
+      <section id="person-detail-panel" style="--delay: 265ms;" class="ops-reveal xl:col-span-5 xl:sticky xl:top-5 bg-white/85 dark:bg-[#12151C]/85 backdrop-blur-md border border-slate-200/80 dark:border-white/[0.08] rounded-xl p-5 space-y-4">
+        <div class="text-center py-10 text-sm text-slate-500 dark:text-slate-400">Select a person profile to view details, edit contact/license info, and inspect incident history.</div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 2C: /vehicles (Vehicles Registry & Search)           -->
+  <!-- ========================================================= -->
+  <main id="view-vehicles" class="hidden max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
+    <div style="--delay: 0ms;" class="ops-reveal flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div>
+        <h1 class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">Vehicles Registry &amp; Search</h1>
+        <p class="text-sm text-slate-500 dark:text-slate-400">Search vehicles by registration plate, make/model, insurance, or driver across all recorded accidents.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="relative min-w-[230px] flex-1 sm:flex-initial">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input id="vehicles-search-input" type="text" placeholder="Search plate, model, insurance, driver..." class="w-full sm:w-72 pl-9 pr-3 py-2 rounded-xl bg-white/90 dark:bg-[#12151C]/90 border border-slate-200/80 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+        </div>
+        <select id="vehicles-filter-select" class="px-3 py-2 rounded-xl text-xs font-semibold bg-white/90 dark:bg-[#12151C]/90 border border-slate-200/80 dark:border-white/[0.08] text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-500">
+          <option value="all">All Vehicles</option>
+          <option value="liable">Liable</option>
+          <option value="towed">Towed</option>
+          <option value="parked">Parked</option>
+          <option value="damaged">Damaged (Moderate/Severe)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div style="--delay: 45ms;" class="ops-reveal bg-white/85 dark:bg-[#12151C]/85 border border-slate-200/80 dark:border-white/[0.08] rounded-xl p-4">
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Unique Vehicles</div>
+        <div id="vehicles-stat-total" class="text-2xl font-bold font-mono text-slate-900 dark:text-white mt-1">0</div>
+      </div>
+      <div style="--delay: 90ms;" class="ops-reveal bg-white/85 dark:bg-[#12151C]/85 border border-slate-200/80 dark:border-white/[0.08] rounded-xl p-4">
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Liable Flags</div>
+        <div id="vehicles-stat-liable" class="text-2xl font-bold font-mono text-amber-600 dark:text-amber-400 mt-1">0</div>
+      </div>
+      <div style="--delay: 135ms;" class="ops-reveal bg-white/85 dark:bg-[#12151C]/85 border border-slate-200/80 dark:border-white/[0.08] rounded-xl p-4">
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Towed</div>
+        <div id="vehicles-stat-towed" class="text-2xl font-bold font-mono text-rose-600 dark:text-rose-400 mt-1">0</div>
+      </div>
+      <div style="--delay: 180ms;" class="ops-reveal bg-white/85 dark:bg-[#12151C]/85 border border-slate-200/80 dark:border-white/[0.08] rounded-xl p-4">
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Parked</div>
+        <div id="vehicles-stat-parked" class="text-2xl font-bold font-mono text-sky-600 dark:text-sky-400 mt-1">0</div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+      <section style="--delay: 220ms;" class="ops-reveal xl:col-span-7 bg-white/85 dark:bg-[#12151C]/85 backdrop-blur-md border border-slate-200/80 dark:border-white/[0.08] rounded-xl overflow-hidden">
+        <div class="px-5 py-3.5 border-b border-slate-200/80 dark:border-white/[0.08] flex items-center justify-between">
+          <h2 class="text-sm font-bold text-slate-900 dark:text-white">Vehicles</h2>
+          <span id="vehicles-result-count" class="text-xs font-mono text-slate-500 dark:text-slate-400">0 shown</span>
+        </div>
+        <div id="vehicles-list" class="divide-y divide-slate-200/70 dark:divide-white/[0.06] max-h-[70vh] overflow-y-auto"></div>
+      </section>
+
+      <section id="vehicle-detail-panel" style="--delay: 265ms;" class="ops-reveal xl:col-span-5 xl:sticky xl:top-5 bg-white/85 dark:bg-[#12151C]/85 backdrop-blur-md border border-slate-200/80 dark:border-white/[0.08] rounded-xl p-5 space-y-4">
+        <div class="text-center py-10 text-sm text-slate-500 dark:text-slate-400">Select a vehicle to view insurance, associated drivers, and incident history.</div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ========================================================= -->
   <!-- VIEW 3: /admin (Admin-Only Officer Directory & Profiles)  -->
   <!-- ========================================================= -->
   <main id="view-admin" class="hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
@@ -888,6 +1066,10 @@
       </div>
       <div class="px-5 py-3.5 border-t border-slate-200 dark:border-white/[0.08] flex flex-wrap items-center justify-end gap-2 bg-slate-50/60 dark:bg-slate-900/40">
         <button id="wa-modal-cancel" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">Close</button>
+        <button id="wa-download-pdf-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white transition-colors">
+          <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
+          <span>Download PDF</span>
+        </button>
         <button id="wa-copy-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 transition-colors">
           <i data-lucide="copy" class="w-3.5 h-3.5"></i>
           <span>Copy Message</span>
@@ -2807,8 +2989,13 @@
           const rows = await res.json();
           const row = (Array.isArray(rows) && rows.length > 0) ? rows[0] : null;
           if (!row) return cached;
+          if (!row.id_card && !row.idCard) row.id_card = cleanId;
           if (cached) {
             row.license = row.license || cached.license;
+            row.phone = row.phone || cached.phone;
+            row.address = row.address || cached.address;
+            row.dob = row.dob || cached.dob;
+            row.age_group = row.age_group || cached.age_group;
             row.license_issued_date = row.license_issued_date || cached.license_issued_date;
             row.license_expiry_date = row.license_expiry_date || cached.license_expiry_date;
             row.license_renewal_date = row.license_renewal_date || cached.license_renewal_date;
@@ -2816,6 +3003,7 @@
             row.license_categories = (Array.isArray(row.license_categories) && row.license_categories.length) ? row.license_categories : cached.license_categories;
             row.license_status = row.license_status || cached.license_status;
           }
+          if (typeof cachePersonRecord === 'function') cachePersonRecord(row);
           return row;
         } catch (e) {
           if (reportErrors) showToast('Database connection error: ' + e.message, 'error');
@@ -2918,6 +3106,73 @@
             });
           } catch (e) {}
         }
+      }
+
+      function cachePersonRecord(record) {
+        if (!record) return null;
+        const cleanId = String(record.id_card || record.idCard || '').trim().toUpperCase();
+        if (!cleanId) return null;
+        try {
+          const cache = getLicenseCache();
+          const prev = cache[cleanId] || {};
+          const rawCats = record.license_categories !== undefined ? record.license_categories : record.categories;
+          const cats = Array.isArray(rawCats)
+            ? rawCats
+            : (typeof rawCats === 'string' && rawCats.trim()
+                ? rawCats.split(/[,;]+/).map(function (c) { return c.trim().toUpperCase(); }).filter(Boolean)
+                : (Array.isArray(prev.license_categories) ? prev.license_categories : []));
+          const dobVal = String(record.dob || prev.dob || '').trim().slice(0, 10);
+          const ageGrp = record.age_group || record.ageGroup || (dobVal ? computeAgeGroupFromDob(dobVal) : '') || prev.age_group || '';
+          const entry = {
+            id_card: cleanId,
+            name: toTitleCaseName(record.name || prev.name || ''),
+            phone: String(record.phone !== undefined ? record.phone : (prev.phone || '')).trim(),
+            license: String(record.license || record.licenseNo || prev.license || '').trim().toUpperCase(),
+            gender: String(record.gender !== undefined ? record.gender : (prev.gender || '')).trim(),
+            dob: dobVal,
+            age_group: ageGrp,
+            address: String(record.address !== undefined ? record.address : (prev.address || '')).trim(),
+            nationality: String(record.nationality || prev.nationality || '').trim().toUpperCase(),
+            license_issued_date: String(record.license_issued_date || record.licenseIssueDate || record.issuedDate || prev.license_issued_date || '').trim(),
+            license_expiry_date: String(record.license_expiry_date || record.licenseExpiryDate || record.expiryDate || prev.license_expiry_date || '').trim(),
+            license_renewal_date: String(record.license_renewal_date || record.licenseRenewalDate || record.renewalDate || prev.license_renewal_date || '').trim(),
+            license_categories: cats,
+            license_status: String(record.license_status || record.status || prev.license_status || '').trim()
+          };
+          cache[cleanId] = entry;
+          localStorage.setItem(LICENSE_CACHE_KEY, JSON.stringify(cache));
+          return entry;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      async function lookupPersonRemote(queryId) {
+        const cleanId = String(queryId || '').trim().toUpperCase();
+        if (!cleanId) return null;
+        const row = await lookupPersonInSupabase(cleanId, true);
+        if (!row) return null;
+        if (!row.id_card && !row.idCard) row.id_card = cleanId;
+        cachePersonRecord(row);
+        return row;
+      }
+
+      async function upsertPersonToSupabase(person) {
+        if (!person) return false;
+        const cleanId = String(person.idCard || person.id_card || '').trim().toUpperCase();
+        const cleanName = String(person.name || '').trim();
+        if (!cleanId || !cleanName) return false;
+        const dobVal = String(person.dob || '').trim().slice(0, 10);
+        const ageGrp = person.ageGroup || person.age_group || (dobVal ? computeAgeGroupFromDob(dobVal) : '');
+        await upsertPeopleToSupabase([{
+          idCard: cleanId,
+          name: cleanName,
+          phone: person.phone || '',
+          license: person.licenseNo || person.license || '',
+          gender: person.gender || 'Male',
+          ageGroup: ageGrp
+        }]);
+        return true;
       }
 
       function getSyncConfig() {
@@ -3061,7 +3316,7 @@
       }
 
       let accidents = loadAccidents();
-      let currentRoute = (window.location.hash === '#/record') ? 'record' : (window.location.hash === '#/admin' ? 'admin' : (window.location.hash === '#/user' ? 'user' : 'ops'));
+      let currentRoute = (window.location.hash === '#/record') ? 'record' : (window.location.hash === '#/people' ? 'people' : (window.location.hash === '#/vehicles' ? 'vehicles' : (window.location.hash === '#/admin' ? 'admin' : (window.location.hash === '#/user' ? 'user' : 'ops'))));
       let isKiosk = false;
       let ageChartInstance = null;
       let modelChartInstance = null;
@@ -3353,32 +3608,44 @@
         if (route === 'admin' && (!sessUser || sessUser.role !== 'admin')) {
           route = 'ops';
         }
-        currentRoute = (route === 'record' || route === 'admin' || route === 'user') ? route : 'ops';
+        currentRoute = (route === 'record' || route === 'people' || route === 'vehicles' || route === 'admin' || route === 'user') ? route : 'ops';
         try {
           window.location.hash = '#/' + currentRoute;
         } catch (e) {}
 
         const opsView = document.getElementById('view-ops');
         const recordView = document.getElementById('view-record');
+        const peopleView = document.getElementById('view-people');
+        const vehiclesView = document.getElementById('view-vehicles');
         const adminView = document.getElementById('view-admin');
         const userView = document.getElementById('view-user');
         const sideOps = document.getElementById('side-nav-ops');
         const sideRecord = document.getElementById('side-nav-record');
+        const sideSearch = document.getElementById('side-nav-search');
+        const sidePeople = document.getElementById('side-nav-people');
+        const sideVehicles = document.getElementById('side-nav-vehicles');
         const sideAdmin = document.getElementById('side-nav-admin');
         const sideUserBtn = document.getElementById('sidebar-user-btn');
         const sideTvBtn = document.getElementById('side-tv-btn');
 
         const activeSideCls = 'sb-btn w-full h-10 flex items-center rounded-xl text-xs font-semibold bg-sky-600 text-white transition-colors';
         const idleSideCls = 'sb-btn w-full h-10 flex items-center rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100/80 dark:hover:bg-white/[0.06] hover:text-slate-900 dark:hover:text-white transition-colors';
+        const activeSubCls = 'sb-btn w-full h-9 flex items-center rounded-xl text-xs font-semibold bg-sky-600 text-white transition-colors';
+        const idleSubCls = 'sb-btn w-full h-9 flex items-center rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100/80 dark:hover:bg-white/[0.06] hover:text-slate-900 dark:hover:text-white transition-colors';
         const isAdminUser = !!(sessUser && sessUser.role === 'admin');
 
         opsView.classList.add('hidden');
         recordView.classList.add('hidden');
+        if (peopleView) peopleView.classList.add('hidden');
+        if (vehiclesView) vehiclesView.classList.add('hidden');
         if (adminView) adminView.classList.add('hidden');
         if (userView) userView.classList.add('hidden');
 
         if (sideOps) sideOps.className = idleSideCls;
         if (sideRecord) sideRecord.className = idleSideCls;
+        if (sideSearch) sideSearch.className = idleSideCls;
+        if (sidePeople) sidePeople.className = idleSubCls;
+        if (sideVehicles) sideVehicles.className = idleSubCls;
         if (sideAdmin) {
           sideAdmin.className = idleSideCls;
           if (!isAdminUser) {
@@ -3404,6 +3671,22 @@
           replayViewReveal(opsView);
           if (sideOps) sideOps.className = activeSideCls;
           if (sideTvBtn) sideTvBtn.classList.remove('hidden');
+        } else if (currentRoute === 'people') {
+          if (peopleView) peopleView.classList.remove('hidden');
+          replayViewReveal(peopleView);
+          if (isKiosk) toggleKiosk(false);
+          if (sideSearch) sideSearch.className = 'sb-btn w-full h-10 flex items-center rounded-xl text-xs font-semibold bg-sky-500/15 text-sky-600 dark:text-sky-400 transition-colors';
+          if (sidePeople) sidePeople.className = activeSubCls;
+          if (sideTvBtn) sideTvBtn.classList.add('hidden');
+          if (typeof renderPeopleView === 'function') renderPeopleView();
+        } else if (currentRoute === 'vehicles') {
+          if (vehiclesView) vehiclesView.classList.remove('hidden');
+          replayViewReveal(vehiclesView);
+          if (isKiosk) toggleKiosk(false);
+          if (sideSearch) sideSearch.className = 'sb-btn w-full h-10 flex items-center rounded-xl text-xs font-semibold bg-sky-500/15 text-sky-600 dark:text-sky-400 transition-colors';
+          if (sideVehicles) sideVehicles.className = activeSubCls;
+          if (sideTvBtn) sideTvBtn.classList.add('hidden');
+          if (typeof renderVehiclesView === 'function') renderVehiclesView();
         } else if (currentRoute === 'admin') {
           if (adminView) adminView.classList.remove('hidden');
           replayViewReveal(adminView);
@@ -3886,6 +4169,9 @@
               (acc.notes ? '<p class="text-xs text-slate-500 dark:text-slate-400 italic">' + escapeHtml(acc.notes) + '</p>' : '') +
             '</div>' +
             '<div class="flex items-center gap-1 shrink-0 self-end sm:self-start">' +
+              '<button type="button" data-pdf-id="' + escapeHtml(acc.id) + '" class="pdf-archive-btn p-1.5 rounded-lg text-sky-600 dark:text-sky-400 hover:bg-sky-500/10 transition-colors" title="Download Filled PDF Form">' +
+                '<i data-lucide="file-down" class="w-4 h-4"></i>' +
+              '</button>' +
               '<button type="button" data-wa-id="' + escapeHtml(acc.id) + '" class="wa-archive-btn p-1.5 rounded-lg text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/10 transition-colors" title="Share WhatsApp Report">' +
                 '<i data-lucide="message-square-share" class="w-4 h-4"></i>' +
               '</button>' +
@@ -4574,11 +4860,619 @@
         addSubjectCard('Vehicle');
       }
 
+      // =========================================================
+      // PEOPLE DIRECTORY & VEHICLES REGISTRY
+      // =========================================================
+      let selectedPersonKey = '';
+      let selectedVehicleKey = '';
+
+      function getPersonProfileKey(p) {
+        if (!p) return 'NM:UNKNOWN|';
+        const id = String(p.idCard || p.id_card || '').trim().toUpperCase();
+        if (id) return 'ID:' + id;
+        const lic = String(p.licenseNo || p.license || '').trim().toUpperCase();
+        if (lic) return 'LIC:' + lic;
+        return 'NM:' + String(p.name || 'UNKNOWN').trim().toUpperCase() + '|' + String(p.phone || '').trim();
+      }
+
+      function normalizePersonFields(raw) {
+        const r = raw || {};
+        const meta = r.licenseDetails || {};
+        const rawCats = r.license_categories !== undefined ? r.license_categories : (r.categories !== undefined ? r.categories : meta.categories);
+        const categoriesStr = Array.isArray(rawCats) ? rawCats.join(', ') : String(rawCats || '').trim();
+        const dobVal = String(r.dob || '').trim().slice(0, 10);
+        const ageGrp = r.ageGroup || r.age_group || (dobVal ? computeAgeGroupFromDob(dobVal) : '');
+        return {
+          name: r.name ? toTitleCaseName(r.name) : '',
+          idCard: String(r.idCard || r.id_card || '').trim().toUpperCase(),
+          licenseNo: String(r.licenseNo || r.license || '').trim().toUpperCase(),
+          phone: String(r.phone || '').trim(),
+          address: String(r.address || '').trim(),
+          dob: dobVal,
+          age: String(r.age || '').trim(),
+          ageGroup: String(ageGrp || '').trim(),
+          gender: String(r.gender || '').trim(),
+          nationality: String(r.nationality || meta.nationality || '').trim().toUpperCase(),
+          categories: categoriesStr,
+          licenseIssueDate: String(r.license_issued_date || r.licenseIssueDate || r.issuedDate || meta.issuedDate || '').trim(),
+          licenseExpiryDate: String(r.license_expiry_date || r.licenseExpiryDate || r.expiryDate || meta.expiryDate || '').trim(),
+          licenseRenewalDate: String(r.license_renewal_date || r.licenseRenewalDate || r.renewalDate || meta.renewalDate || '').trim(),
+          licenseStatus: String(r.license_status || r.status || meta.status || '').trim()
+        };
+      }
+
+      function buildPeopleDirectory() {
+        const map = new Map();
+        const licCache = (typeof getLicenseCache === 'function') ? getLicenseCache() : {};
+
+        function ensureProfile(key, seedNorm) {
+          if (!map.has(key)) {
+            map.set(key, {
+              key: key,
+              name: seedNorm.name || 'Unknown',
+              idCard: seedNorm.idCard || '',
+              licenseNo: seedNorm.licenseNo || '',
+              phone: seedNorm.phone || '',
+              address: seedNorm.address || '',
+              dob: seedNorm.dob || '',
+              age: seedNorm.age || '',
+              ageGroup: seedNorm.ageGroup || '',
+              gender: seedNorm.gender || '',
+              nationality: seedNorm.nationality || '',
+              categories: seedNorm.categories || '',
+              licenseIssueDate: seedNorm.licenseIssueDate || '',
+              licenseExpiryDate: seedNorm.licenseExpiryDate || '',
+              licenseRenewalDate: seedNorm.licenseRenewalDate || '',
+              licenseStatus: seedNorm.licenseStatus || '',
+              inDatabase: false,
+              roles: new Set(),
+              injuredCount: 0,
+              seizedCount: 0,
+              incidents: []
+            });
+          }
+          return map.get(key);
+        }
+
+        function mergeProfileFields(prof, norm) {
+          if ((!prof.name || prof.name === 'Unknown') && norm.name) prof.name = norm.name;
+          if (!prof.idCard && norm.idCard) prof.idCard = norm.idCard;
+          if (!prof.licenseNo && norm.licenseNo) prof.licenseNo = norm.licenseNo;
+          if (!prof.phone && norm.phone) prof.phone = norm.phone;
+          if (!prof.address && norm.address) prof.address = norm.address;
+          if (!prof.dob && norm.dob) prof.dob = norm.dob;
+          if (!prof.age && norm.age) prof.age = norm.age;
+          if (!prof.ageGroup && norm.ageGroup) prof.ageGroup = norm.ageGroup;
+          if (!prof.gender && norm.gender) prof.gender = norm.gender;
+          if (!prof.nationality && norm.nationality) prof.nationality = norm.nationality;
+          if (!prof.categories && norm.categories) prof.categories = norm.categories;
+          if (!prof.licenseIssueDate && norm.licenseIssueDate) prof.licenseIssueDate = norm.licenseIssueDate;
+          if (!prof.licenseExpiryDate && norm.licenseExpiryDate) prof.licenseExpiryDate = norm.licenseExpiryDate;
+          if (!prof.licenseRenewalDate && norm.licenseRenewalDate) prof.licenseRenewalDate = norm.licenseRenewalDate;
+          if (!prof.licenseStatus && norm.licenseStatus) prof.licenseStatus = norm.licenseStatus;
+        }
+
+        const sortedAcc = accidents.slice().sort(function (a, b) {
+          return new Date(b.createdAt || 0) - new Date(a.createdAt || 0);
+        });
+
+        sortedAcc.forEach(function (acc) {
+          const subjects = Array.isArray(acc.subjects) ? acc.subjects : [];
+          subjects.forEach(function (s) {
+            const entries = [];
+            if (s.type === 'Vehicle') {
+              const vReg = s.vehicle ? s.vehicle.reg : '';
+              if (s.driver) entries.push({ person: s.driver, role: 'Driver', vehicleReg: vReg });
+              (Array.isArray(s.passengers) ? s.passengers : []).forEach(function (px) {
+                entries.push({ person: px, role: 'Passenger', vehicleReg: vReg });
+              });
+            } else if (s.type === 'Pedestrian' && s.person) {
+              entries.push({ person: s.person, role: 'Pedestrian', vehicleReg: '' });
+            }
+            entries.forEach(function (ent) {
+              const p = ent.person || {};
+              const norm = normalizePersonFields(p);
+              const key = getPersonProfileKey(norm);
+              const prof = ensureProfile(key, norm);
+              mergeProfileFields(prof, norm);
+              prof.roles.add(ent.role || p.role || 'Person');
+              if (p.injury && p.injury !== 'Not Injured') prof.injuredCount++;
+              if (p.licenseSeized) prof.seizedCount++;
+              prof.incidents.push({
+                acc: acc,
+                role: ent.role || p.role || 'Person',
+                vehicleReg: ent.vehicleReg,
+                injury: p.injury || 'Not Injured',
+                licenseSeized: !!p.licenseSeized
+              });
+            });
+          });
+        });
+
+        Object.keys(licCache || {}).forEach(function (k) {
+          const c = licCache[k];
+          if (!c) return;
+          const norm = normalizePersonFields(Object.assign({ id_card: k }, c));
+          if (!norm.name && !norm.idCard && !norm.licenseNo) return;
+          const key = getPersonProfileKey(norm);
+          const prof = ensureProfile(key, norm);
+          prof.inDatabase = true;
+          mergeProfileFields(prof, norm);
+        });
+
+        return Array.from(map.values()).map(function (p) {
+          p.rolesList = Array.from(p.roles);
+          return p;
+        }).sort(function (a, b) {
+          return b.incidents.length - a.incidents.length || String(a.name).localeCompare(String(b.name));
+        });
+      }
+
+      function renderPersonDetail(prof) {
+        const panel = document.getElementById('person-detail-panel');
+        if (!panel) return;
+        if (!prof) {
+          panel.innerHTML = '<div class="text-center py-10 text-sm text-slate-500 dark:text-slate-400">Select a person profile to view details, edit contact/license info, and inspect incident history.</div>';
+          return;
+        }
+        const roleBadges = prof.rolesList.map(function (r) {
+          return '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">' + escapeHtml(r) + '</span>';
+        }).join('');
+        const incHtml = prof.incidents.length
+          ? prof.incidents.map(function (item) {
+              const dtStr = formatWhatsappDateTime(item.acc.createdAt, item.acc.localDateTime);
+              return '<div class="p-3 rounded-xl bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.07] flex items-start justify-between gap-2">' +
+                '<div class="min-w-0 space-y-1">' +
+                  '<div class="flex flex-wrap items-center gap-1.5">' +
+                    '<span class="font-mono text-xs font-bold text-sky-600 dark:text-sky-400">' + escapeHtml(item.acc.id) + '</span>' +
+                    '<span class="text-[11px] font-mono text-slate-400">' + escapeHtml(dtStr) + '</span>' +
+                    (item.licenseSeized ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-500/15 text-rose-500">SEIZED</span>' : '') +
+                  '</div>' +
+                  '<div class="text-xs text-slate-700 dark:text-slate-200">' + escapeHtml(item.role) + (item.vehicleReg ? ' · <span class="font-mono font-semibold">' + escapeHtml(item.vehicleReg) + '</span>' : '') + ' · ' + escapeHtml(item.injury) + '</div>' +
+                  '<div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">' + escapeHtml(item.acc.location + (item.acc.street ? ' — ' + item.acc.street : '')) + '</div>' +
+                '</div>' +
+                '<button type="button" data-pd-pdf="' + escapeHtml(item.acc.id) + '" class="shrink-0 p-1.5 rounded-lg text-sky-600 dark:text-sky-400 hover:bg-sky-500/10 transition-colors" title="Download Filled PDF"><i data-lucide="file-down" class="w-4 h-4"></i></button>' +
+              '</div>';
+            }).join('')
+          : '<div class="text-xs text-slate-500 dark:text-slate-400 py-2">Cached profile (no recorded incidents yet).</div>';
+
+        const hasLicMeta = prof.licenseStatus || prof.categories || prof.licenseIssueDate || prof.licenseExpiryDate || prof.licenseRenewalDate || prof.nationality;
+        const licMetaHtml = hasLicMeta
+          ? '<div class="p-3 rounded-xl bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.07] space-y-1.5 text-[11px] text-slate-600 dark:text-slate-300">' +
+              '<div class="flex flex-wrap items-center gap-2">' +
+                (prof.licenseStatus ? '<span class="px-2 py-0.5 rounded-full font-semibold border ' + (prof.licenseStatus.toLowerCase() === 'active' ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30' : 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30') + '">' + escapeHtml(prof.licenseStatus) + '</span>' : '') +
+                (prof.nationality ? '<span>Nationality: <strong class="font-mono text-slate-800 dark:text-slate-100">' + escapeHtml(prof.nationality) + '</strong></span>' : '') +
+                (prof.categories ? '<span>Categories: <strong class="font-mono text-sky-600 dark:text-sky-400">' + escapeHtml(prof.categories) + '</strong></span>' : '') +
+              '</div>' +
+              ((prof.licenseIssueDate || prof.licenseExpiryDate || prof.licenseRenewalDate)
+                ? '<div class="flex flex-wrap gap-x-4 gap-y-1 text-slate-500 dark:text-slate-400">' +
+                    (prof.licenseIssueDate ? '<span>Issued: <strong class="font-mono text-slate-700 dark:text-slate-200">' + escapeHtml(prof.licenseIssueDate) + '</strong></span>' : '') +
+                    (prof.licenseExpiryDate ? '<span>Expiry: <strong class="font-mono text-slate-700 dark:text-slate-200">' + escapeHtml(prof.licenseExpiryDate) + '</strong></span>' : '') +
+                    (prof.licenseRenewalDate ? '<span>Renewal: <strong class="font-mono text-slate-700 dark:text-slate-200">' + escapeHtml(prof.licenseRenewalDate) + '</strong></span>' : '') +
+                  '</div>'
+                : '') +
+            '</div>'
+          : '';
+
+        panel.innerHTML =
+          '<div class="flex items-start justify-between gap-3 pb-4 border-b border-slate-200/80 dark:border-white/[0.08]">' +
+            '<div class="flex items-center gap-3 min-w-0">' +
+              '<div class="w-12 h-12 rounded-full bg-sky-600 text-white text-sm font-bold flex items-center justify-center shrink-0">' + escapeHtml(getInitials(prof.name)) + '</div>' +
+              '<div class="min-w-0">' +
+                '<h3 class="text-base font-bold text-slate-900 dark:text-white truncate">' + escapeHtml(prof.name) + '</h3>' +
+                '<div class="flex flex-wrap items-center gap-1.5 mt-1">' +
+                  (prof.idCard ? '<span class="font-mono text-xs text-slate-500 dark:text-slate-300">' + escapeHtml(prof.idCard) + '</span>' : '') +
+                  (prof.inDatabase ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">DB</span>' : '') +
+                  roleBadges +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            (prof.idCard ? '<button id="pd-sync-db-btn" type="button" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-sky-500/10 hover:bg-sky-500/20 text-sky-600 dark:text-sky-400 border border-sky-500/25 transition-colors" title="Refresh from Supabase"><i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i><span>Sync DB</span></button>' : '') +
+          '</div>' +
+          '<form id="person-detail-form" class="space-y-3">' +
+            '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">' +
+              '<div><label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Full Name</label><input id="pd-name" type="text" value="' + escapeHtml(prof.name) + '" class="w-full px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs text-slate-900 dark:text-white" /></div>' +
+              '<div><label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">ID Card / Passport</label><input id="pd-id" type="text" value="' + escapeHtml(prof.idCard) + '" class="w-full px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-900 dark:text-white" /></div>' +
+              '<div><label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Phone</label><input id="pd-phone" type="text" value="' + escapeHtml(prof.phone) + '" class="w-full px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-900 dark:text-white" /></div>' +
+              '<div><label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">License No</label><input id="pd-license" type="text" value="' + escapeHtml(prof.licenseNo) + '" class="w-full px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-900 dark:text-white" /></div>' +
+              '<div><label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Date of Birth' + (prof.ageGroup ? ' <span class="text-sky-500">(' + escapeHtml(prof.ageGroup) + ')</span>' : '') + '</label><input id="pd-dob" type="date" value="' + escapeHtml(prof.dob) + '" class="w-full px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-900 dark:text-white" /></div>' +
+              '<div><label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Gender</label><select id="pd-gender" class="w-full px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs text-slate-900 dark:text-white"><option value="">--</option><option value="Male"' + (prof.gender === 'Male' ? ' selected' : '') + '>Male</option><option value="Female"' + (prof.gender === 'Female' ? ' selected' : '') + '>Female</option></select></div>' +
+            '</div>' +
+            '<div><label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Address</label><input id="pd-address" type="text" value="' + escapeHtml(prof.address) + '" class="w-full px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs text-slate-900 dark:text-white" /></div>' +
+            licMetaHtml +
+            '<div class="flex justify-end"><button type="submit" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white transition-colors"><i data-lucide="save" class="w-3.5 h-3.5"></i><span>Save Profile</span></button></div>' +
+          '</form>' +
+          '<div class="pt-3 border-t border-slate-200/80 dark:border-white/[0.08] space-y-2">' +
+            '<h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Incident History (' + prof.incidents.length + ')</h4>' +
+            '<div class="space-y-2 max-h-60 overflow-y-auto pr-1">' + incHtml + '</div>' +
+          '</div>';
+
+        const syncBtn = document.getElementById('pd-sync-db-btn');
+        if (syncBtn && prof.idCard) {
+          syncBtn.addEventListener('click', async function () {
+            syncBtn.disabled = true;
+            const found = await lookupPersonRemote(prof.idCard);
+            syncBtn.disabled = false;
+            if (found) {
+              selectedPersonKey = getPersonProfileKey(found);
+              renderPeopleView();
+              showToast('Synced latest database record for ' + prof.idCard + '.', 'success');
+            } else {
+              showToast('No database record found for ' + prof.idCard + '.', 'info');
+            }
+          });
+        }
+
+        const form = document.getElementById('person-detail-form');
+        if (form) {
+          form.addEventListener('submit', async function (ev) {
+            ev.preventDefault();
+            const dobVal = document.getElementById('pd-dob').value;
+            const updated = {
+              name: document.getElementById('pd-name').value.trim(),
+              idCard: document.getElementById('pd-id').value.trim().toUpperCase(),
+              phone: document.getElementById('pd-phone').value.trim(),
+              licenseNo: document.getElementById('pd-license').value.trim().toUpperCase(),
+              license: document.getElementById('pd-license').value.trim().toUpperCase(),
+              dob: dobVal,
+              ageGroup: dobVal ? computeAgeGroupFromDob(dobVal) : prof.ageGroup,
+              gender: document.getElementById('pd-gender').value,
+              address: document.getElementById('pd-address').value.trim()
+            };
+            let changed = false;
+            accidents.forEach(function (acc) {
+              (acc.subjects || []).forEach(function (s) {
+                const list = [];
+                if (s.type === 'Vehicle') {
+                  if (s.driver) list.push(s.driver);
+                  if (Array.isArray(s.passengers)) s.passengers.forEach(function (px) { list.push(px); });
+                } else if (s.type === 'Pedestrian' && s.person) {
+                  list.push(s.person);
+                }
+                list.forEach(function (p) {
+                  if (getPersonProfileKey(p) === prof.key) {
+                    if (updated.name) p.name = updated.name;
+                    if (updated.idCard) p.idCard = updated.idCard;
+                    p.phone = updated.phone;
+                    p.license = updated.licenseNo;
+                    p.licenseNo = updated.licenseNo;
+                    p.dob = updated.dob;
+                    p.ageGroup = updated.ageGroup;
+                    p.gender = updated.gender;
+                    p.address = updated.address;
+                    changed = true;
+                  }
+                });
+              });
+              if (Array.isArray(acc.people)) {
+                acc.people.forEach(function (p) {
+                  if (getPersonProfileKey(p) === prof.key) {
+                    if (updated.name) p.name = updated.name;
+                    if (updated.idCard) p.idCard = updated.idCard;
+                    p.phone = updated.phone;
+                    p.license = updated.licenseNo;
+                    p.licenseNo = updated.licenseNo;
+                    p.dob = updated.dob;
+                    p.ageGroup = updated.ageGroup;
+                    p.gender = updated.gender;
+                    p.address = updated.address;
+                    changed = true;
+                  }
+                });
+              }
+            });
+            if (changed) saveAccidents();
+            if (typeof cachePersonRecord === 'function') cachePersonRecord(updated);
+            if (typeof upsertPersonToSupabase === 'function') await upsertPersonToSupabase(updated);
+            selectedPersonKey = getPersonProfileKey(updated);
+            showToast('Updated & synced profile for ' + (updated.name || updated.idCard) + '.', 'success');
+            renderPeopleView();
+          });
+        }
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function renderPeopleView() {
+        const listEl = document.getElementById('people-list');
+        if (!listEl) return;
+        const all = buildPeopleDirectory();
+        const q = (document.getElementById('people-search-input') ? document.getElementById('people-search-input').value : '').trim().toLowerCase();
+        const filter = document.getElementById('people-filter-select') ? document.getElementById('people-filter-select').value : 'all';
+
+        const statTotal = document.getElementById('people-stat-total');
+        const statDrivers = document.getElementById('people-stat-drivers');
+        const statInjured = document.getElementById('people-stat-injured');
+        const statSeized = document.getElementById('people-stat-seized');
+        if (statTotal) statTotal.textContent = all.length;
+        if (statDrivers) statDrivers.textContent = all.filter(function (p) { return p.roles.has('Driver'); }).length;
+        if (statInjured) statInjured.textContent = all.filter(function (p) { return p.injuredCount > 0; }).length;
+        if (statSeized) statSeized.textContent = all.filter(function (p) { return p.seizedCount > 0; }).length;
+
+        const filtered = all.filter(function (p) {
+          if (filter === 'Driver' && !p.roles.has('Driver')) return false;
+          if (filter === 'Passenger' && !p.roles.has('Passenger')) return false;
+          if (filter === 'Pedestrian' && !p.roles.has('Pedestrian')) return false;
+          if (filter === 'injured' && p.injuredCount === 0) return false;
+          if (filter === 'seized' && p.seizedCount === 0) return false;
+          if (!q) return true;
+          const hay = [p.name, p.idCard, p.licenseNo, p.phone, p.address].concat(p.incidents.map(function (i) { return i.acc.id + ' ' + i.vehicleReg; })).join(' ').toLowerCase();
+          return hay.indexOf(q) !== -1;
+        });
+
+        const countEl = document.getElementById('people-result-count');
+        if (countEl) countEl.textContent = filtered.length + ' shown';
+
+        if (!filtered.length) {
+          listEl.innerHTML = '<div class="p-8 text-center text-sm text-slate-500 dark:text-slate-400">No matching people found.</div>';
+          renderPersonDetail(null);
+          return;
+        }
+
+        let activeProf = filtered.find(function (p) { return p.key === selectedPersonKey; }) || filtered[0];
+        selectedPersonKey = activeProf.key;
+
+        listEl.innerHTML = filtered.map(function (p) {
+          const isSel = p.key === selectedPersonKey;
+          const lastInc = p.incidents[0];
+          const lastDt = lastInc ? formatWhatsappDateTime(lastInc.acc.createdAt, lastInc.acc.localDateTime) : '';
+          return '<button type="button" data-person-key="' + escapeHtml(p.key) + '" class="w-full text-left px-5 py-3.5 flex items-center justify-between gap-3 transition-colors ' + (isSel ? 'bg-sky-500/10' : 'hover:bg-slate-50/80 dark:hover:bg-white/[0.03]') + '">' +
+            '<div class="flex items-center gap-3 min-w-0">' +
+              '<div class="w-9 h-9 rounded-full bg-sky-600/15 text-sky-600 dark:text-sky-400 text-xs font-bold flex items-center justify-center shrink-0">' + escapeHtml(getInitials(p.name)) + '</div>' +
+              '<div class="min-w-0">' +
+                '<div class="flex flex-wrap items-center gap-1.5">' +
+                  '<span class="text-sm font-semibold text-slate-900 dark:text-white truncate">' + escapeHtml(p.name) + '</span>' +
+                  (p.seizedCount > 0 ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-500/15 text-rose-500">SEIZED</span>' : '') +
+                  (p.injuredCount > 0 ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-500/15 text-amber-500">INJURED</span>' : '') +
+                '</div>' +
+                '<div class="text-xs text-slate-500 dark:text-slate-400 font-mono truncate">' +
+                  [p.idCard || 'No ID', p.licenseNo ? ('Lic ' + p.licenseNo) : '', p.phone || ''].filter(Boolean).join(' · ') +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="text-right shrink-0">' +
+              '<div class="text-xs font-semibold text-slate-700 dark:text-slate-200">' + p.incidents.length + (p.incidents.length === 1 ? ' case' : ' cases') + '</div>' +
+              (lastDt ? '<div class="text-[11px] font-mono text-slate-400">' + escapeHtml(lastDt) + '</div>' : '') +
+            '</div>' +
+          '</button>';
+        }).join('');
+
+        renderPersonDetail(activeProf);
+      }
+
+      function buildVehiclesRegistry() {
+        const map = new Map();
+        const sortedAcc = accidents.slice().sort(function (a, b) {
+          return new Date(b.createdAt || 0) - new Date(a.createdAt || 0);
+        });
+        sortedAcc.forEach(function (acc) {
+          (acc.subjects || []).forEach(function (s) {
+            if (s.type !== 'Vehicle' || !s.vehicle) return;
+            const v = s.vehicle;
+            const reg = String(v.reg || '').trim().toUpperCase() || 'UNREGISTERED';
+            if (!map.has(reg)) {
+              map.set(reg, {
+                reg: reg,
+                model: v.model || 'Unknown Model',
+                insurance: v.insurance || 'Not Provided',
+                liableCount: 0,
+                towedCount: 0,
+                parkedCount: 0,
+                damagedCount: 0,
+                incidents: []
+              });
+            }
+            const rec = map.get(reg);
+            if (rec.model === 'Unknown Model' && v.model) rec.model = v.model;
+            if (rec.insurance === 'Not Provided' && v.insurance) rec.insurance = v.insurance;
+            if (v.liable) rec.liableCount++;
+            if (v.towed) rec.towedCount++;
+            if (v.parked) rec.parkedCount++;
+            if (v.damage === 'Moderate' || v.damage === 'Severe') rec.damagedCount++;
+            rec.incidents.push({
+              acc: acc,
+              vehicle: v,
+              driverName: s.driver ? s.driver.name : (v.parked ? 'Parked Vehicle' : 'Unknown Driver')
+            });
+          });
+        });
+        return Array.from(map.values()).sort(function (a, b) {
+          return b.incidents.length - a.incidents.length || a.reg.localeCompare(b.reg);
+        });
+      }
+
+      function renderVehicleDetail(vRec) {
+        const panel = document.getElementById('vehicle-detail-panel');
+        if (!panel) return;
+        if (!vRec) {
+          panel.innerHTML = '<div class="text-center py-10 text-sm text-slate-500 dark:text-slate-400">Select a vehicle to view insurance, associated drivers, and incident history.</div>';
+          return;
+        }
+        const incHtml = vRec.incidents.map(function (item) {
+          const dtStr = formatWhatsappDateTime(item.acc.createdAt, item.acc.localDateTime);
+          return '<div class="p-3 rounded-xl bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.07] flex items-start justify-between gap-2">' +
+            '<div class="min-w-0 space-y-1">' +
+              '<div class="flex flex-wrap items-center gap-1.5">' +
+                '<span class="font-mono text-xs font-bold text-sky-600 dark:text-sky-400">' + escapeHtml(item.acc.id) + '</span>' +
+                '<span class="text-[11px] font-mono text-slate-400">' + escapeHtml(dtStr) + '</span>' +
+                (item.vehicle.liable ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-500/15 text-amber-500">LIABLE</span>' : '') +
+                (item.vehicle.towed ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-500/15 text-rose-500">TOWED</span>' : '') +
+              '</div>' +
+              '<div class="text-xs text-slate-700 dark:text-slate-200">Driver: ' + escapeHtml(item.driverName) + ' · Damage: ' + escapeHtml(item.vehicle.damage || 'None') + '</div>' +
+              '<div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">' + escapeHtml(item.acc.location + (item.acc.street ? ' — ' + item.acc.street : '')) + '</div>' +
+            '</div>' +
+            '<button type="button" data-vd-pdf="' + escapeHtml(item.acc.id) + '" class="shrink-0 p-1.5 rounded-lg text-sky-600 dark:text-sky-400 hover:bg-sky-500/10 transition-colors" title="Download Filled PDF"><i data-lucide="file-down" class="w-4 h-4"></i></button>' +
+          '</div>';
+        }).join('');
+
+        panel.innerHTML =
+          '<div class="pb-4 border-b border-slate-200/80 dark:border-white/[0.08]">' +
+            '<div class="inline-flex items-center px-2.5 py-1 rounded-lg font-mono text-sm font-bold bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">' + escapeHtml(vRec.reg) + '</div>' +
+            '<h3 class="text-base font-bold text-slate-900 dark:text-white mt-2">' + escapeHtml(vRec.model) + '</h3>' +
+            '<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Insurance: <strong class="text-slate-700 dark:text-slate-200">' + escapeHtml(vRec.insurance) + '</strong></p>' +
+          '</div>' +
+          '<div class="space-y-2">' +
+            '<h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Incident History (' + vRec.incidents.length + ')</h4>' +
+            '<div class="space-y-2 max-h-80 overflow-y-auto pr-1">' + incHtml + '</div>' +
+          '</div>';
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function renderVehiclesView() {
+        const listEl = document.getElementById('vehicles-list');
+        if (!listEl) return;
+        const all = buildVehiclesRegistry();
+        const q = (document.getElementById('vehicles-search-input') ? document.getElementById('vehicles-search-input').value : '').trim().toLowerCase();
+        const filter = document.getElementById('vehicles-filter-select') ? document.getElementById('vehicles-filter-select').value : 'all';
+
+        const statTotal = document.getElementById('vehicles-stat-total');
+        const statLiable = document.getElementById('vehicles-stat-liable');
+        const statTowed = document.getElementById('vehicles-stat-towed');
+        const statParked = document.getElementById('vehicles-stat-parked');
+        if (statTotal) statTotal.textContent = all.length;
+        if (statLiable) statLiable.textContent = all.filter(function (v) { return v.liableCount > 0; }).length;
+        if (statTowed) statTowed.textContent = all.filter(function (v) { return v.towedCount > 0; }).length;
+        if (statParked) statParked.textContent = all.filter(function (v) { return v.parkedCount > 0; }).length;
+
+        const filtered = all.filter(function (v) {
+          if (filter === 'liable' && v.liableCount === 0) return false;
+          if (filter === 'towed' && v.towedCount === 0) return false;
+          if (filter === 'parked' && v.parkedCount === 0) return false;
+          if (filter === 'damaged' && v.damagedCount === 0) return false;
+          if (!q) return true;
+          const hay = [v.reg, v.model, v.insurance].concat(v.incidents.map(function (i) { return i.acc.id + ' ' + i.driverName; })).join(' ').toLowerCase();
+          return hay.indexOf(q) !== -1;
+        });
+
+        const countEl = document.getElementById('vehicles-result-count');
+        if (countEl) countEl.textContent = filtered.length + ' shown';
+
+        if (!filtered.length) {
+          listEl.innerHTML = '<div class="p-8 text-center text-sm text-slate-500 dark:text-slate-400">No matching vehicles found.</div>';
+          renderVehicleDetail(null);
+          return;
+        }
+
+        let activeVeh = filtered.find(function (v) { return v.reg === selectedVehicleKey; }) || filtered[0];
+        selectedVehicleKey = activeVeh.reg;
+
+        listEl.innerHTML = filtered.map(function (v) {
+          const isSel = v.reg === selectedVehicleKey;
+          const lastInc = v.incidents[0];
+          const lastDt = lastInc ? formatWhatsappDateTime(lastInc.acc.createdAt, lastInc.acc.localDateTime) : '';
+          return '<button type="button" data-vehicle-reg="' + escapeHtml(v.reg) + '" class="w-full text-left px-5 py-3.5 flex items-center justify-between gap-3 transition-colors ' + (isSel ? 'bg-sky-500/10' : 'hover:bg-slate-50/80 dark:hover:bg-white/[0.03]') + '">' +
+            '<div class="min-w-0">' +
+              '<div class="flex flex-wrap items-center gap-1.5">' +
+                '<span class="font-mono text-sm font-bold text-slate-900 dark:text-white">' + escapeHtml(v.reg) + '</span>' +
+                '<span class="text-xs text-slate-600 dark:text-slate-300 truncate">' + escapeHtml(v.model) + '</span>' +
+                (v.liableCount > 0 ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-500/15 text-amber-500">LIABLE</span>' : '') +
+                (v.towedCount > 0 ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-500/15 text-rose-500">TOWED</span>' : '') +
+              '</div>' +
+              '<div class="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">Insurance: ' + escapeHtml(v.insurance) + '</div>' +
+            '</div>' +
+            '<div class="text-right shrink-0">' +
+              '<div class="text-xs font-semibold text-slate-700 dark:text-slate-200">' + v.incidents.length + (v.incidents.length === 1 ? ' case' : ' cases') + '</div>' +
+              (lastDt ? '<div class="text-[11px] font-mono text-slate-400">' + escapeHtml(lastDt) + '</div>' : '') +
+            '</div>' +
+          '</button>';
+        }).join('');
+
+        renderVehicleDetail(activeVeh);
+      }
+
+      const peopleSearchInp = document.getElementById('people-search-input');
+      const peopleFilterSel = document.getElementById('people-filter-select');
+      const peopleListEl = document.getElementById('people-list');
+      const personDetailEl = document.getElementById('person-detail-panel');
+      const peopleRemoteBtn = document.getElementById('people-remote-lookup-btn');
+
+      if (peopleSearchInp) peopleSearchInp.addEventListener('input', renderPeopleView);
+      if (peopleFilterSel) peopleFilterSel.addEventListener('change', renderPeopleView);
+      if (peopleListEl) {
+        peopleListEl.addEventListener('click', function (ev) {
+          const btn = ev.target.closest('[data-person-key]');
+          if (!btn) return;
+          selectedPersonKey = btn.getAttribute('data-person-key');
+          renderPeopleView();
+        });
+      }
+      if (personDetailEl) {
+        personDetailEl.addEventListener('click', function (ev) {
+          const pdfBtn = ev.target.closest('[data-pd-pdf]');
+          if (!pdfBtn) return;
+          const acc = accidents.find(function (a) { return a.id === pdfBtn.getAttribute('data-pd-pdf'); });
+          if (acc) downloadFilledAccidentPdf(acc);
+        });
+      }
+      async function runPeopleRemoteLookup() {
+        const q = (peopleSearchInp ? peopleSearchInp.value : '').trim().toUpperCase();
+        if (!q) {
+          showToast('Enter an ID card number in the search box first.', 'info');
+          if (peopleSearchInp) peopleSearchInp.focus();
+          return;
+        }
+        if (typeof lookupPersonRemote !== 'function') return;
+        const labelSpan = peopleRemoteBtn ? peopleRemoteBtn.querySelector('span') : null;
+        if (peopleRemoteBtn) peopleRemoteBtn.disabled = true;
+        if (labelSpan) labelSpan.textContent = 'Searching...';
+        try {
+          const found = await lookupPersonRemote(q);
+          if (found) {
+            if (typeof cachePersonRecord === 'function') cachePersonRecord(found);
+            selectedPersonKey = getPersonProfileKey(found);
+            renderPeopleView();
+            showToast('Loaded profile for ' + (found.name || q) + ' from database.', 'success');
+          } else {
+            showToast('No database record found for "' + q + '".', 'info');
+          }
+        } finally {
+          if (peopleRemoteBtn) peopleRemoteBtn.disabled = false;
+          if (labelSpan) labelSpan.textContent = 'Lookup ID';
+        }
+      }
+
+      if (peopleRemoteBtn) {
+        peopleRemoteBtn.addEventListener('click', runPeopleRemoteLookup);
+      }
+      if (peopleSearchInp) {
+        peopleSearchInp.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter') {
+            ev.preventDefault();
+            runPeopleRemoteLookup();
+          }
+        });
+      }
+
+      const vehiclesSearchInp = document.getElementById('vehicles-search-input');
+      const vehiclesFilterSel = document.getElementById('vehicles-filter-select');
+      const vehiclesListEl = document.getElementById('vehicles-list');
+      const vehicleDetailEl = document.getElementById('vehicle-detail-panel');
+
+      if (vehiclesSearchInp) vehiclesSearchInp.addEventListener('input', renderVehiclesView);
+      if (vehiclesFilterSel) vehiclesFilterSel.addEventListener('change', renderVehiclesView);
+      if (vehiclesListEl) {
+        vehiclesListEl.addEventListener('click', function (ev) {
+          const btn = ev.target.closest('[data-vehicle-reg]');
+          if (!btn) return;
+          selectedVehicleKey = btn.getAttribute('data-vehicle-reg');
+          renderVehiclesView();
+        });
+      }
+      if (vehicleDetailEl) {
+        vehicleDetailEl.addEventListener('click', function (ev) {
+          const pdfBtn = ev.target.closest('[data-vd-pdf]');
+          if (!pdfBtn) return;
+          const acc = accidents.find(function (a) { return a.id === pdfBtn.getAttribute('data-vd-pdf'); });
+          if (acc) downloadFilledAccidentPdf(acc);
+        });
+      }
+
       function renderAll() {
         renderKPIs();
         renderRecordList();
         renderCharts();
         setTimeout(renderMaps, 30);
+        if (currentRoute === 'people') renderPeopleView();
+        if (currentRoute === 'vehicles') renderVehiclesView();
       }
 
       const sideNavOps = document.getElementById('side-nav-ops');
@@ -4587,6 +5481,43 @@
       if (sideNavOps) sideNavOps.addEventListener('click', function () { setRoute('ops'); });
       if (sideNavRecord) sideNavRecord.addEventListener('click', function () { setRoute('record'); });
       if (sideNavAdmin) sideNavAdmin.addEventListener('click', function () { setRoute('admin'); });
+
+      const sideNavSearch = document.getElementById('side-nav-search');
+      const sideSearchSubmenu = document.getElementById('side-search-submenu');
+      const sideNavPeople = document.getElementById('side-nav-people');
+      const sideNavVehicles = document.getElementById('side-nav-vehicles');
+
+      function setSearchSubmenuOpen(open) {
+        if (!sideSearchSubmenu || !sideNavSearch) return;
+        sideSearchSubmenu.classList.toggle('is-open', !!open);
+        sideNavSearch.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+
+      if (sideNavSearch) {
+        sideNavSearch.addEventListener('click', function () {
+          const wasExpanded = document.body.classList.contains('sidebar-expanded');
+          if (!wasExpanded) {
+            document.body.classList.add('sidebar-expanded');
+            requestAnimationFrame(function () { setSearchSubmenuOpen(true); });
+            setTimeout(function () { if (typeof renderMaps === 'function') renderMaps(); }, 280);
+          } else {
+            const isOpen = sideSearchSubmenu && sideSearchSubmenu.classList.contains('is-open');
+            setSearchSubmenuOpen(!isOpen);
+          }
+        });
+      }
+      if (sideNavPeople) {
+        sideNavPeople.addEventListener('click', function () {
+          setSearchSubmenuOpen(true);
+          setRoute('people');
+        });
+      }
+      if (sideNavVehicles) {
+        sideNavVehicles.addEventListener('click', function () {
+          setSearchSubmenuOpen(true);
+          setRoute('vehicles');
+        });
+      }
 
       const sidebarLogoBtn = document.getElementById('sidebar-logo-btn');
       const sidebarUserBtn = document.getElementById('sidebar-user-btn');
@@ -4624,7 +5555,7 @@
 
       window.addEventListener('hashchange', function () {
         const h = window.location.hash;
-        const target = h === '#/record' ? 'record' : (h === '#/admin' ? 'admin' : (h === '#/user' ? 'user' : 'ops'));
+        const target = h === '#/record' ? 'record' : (h === '#/people' ? 'people' : (h === '#/vehicles' ? 'vehicles' : (h === '#/admin' ? 'admin' : (h === '#/user' ? 'user' : 'ops'))));
         if (target !== currentRoute) setRoute(target);
       });
 
@@ -5059,11 +5990,250 @@
         }
       });
 
+      // =========================================================
+      // BLANK PDF FORM FILLER (pdf-lib)
+      // =========================================================
+      let cachedBlankFormPdfBytes = null;
+      let currentModalCase = null;
+
+      async function getBlankFormPdfBytes() {
+        if (cachedBlankFormPdfBytes) return cachedBlankFormPdfBytes;
+        try {
+          const res = await fetch('./Traffic%20Incident%20Form.pdf', { cache: 'no-cache' });
+          if (res.ok) {
+            cachedBlankFormPdfBytes = await res.arrayBuffer();
+            return cachedBlankFormPdfBytes;
+          }
+        } catch (e) {}
+        return await new Promise(function (resolve, reject) {
+          const inp = document.createElement('input');
+          inp.type = 'file';
+          inp.accept = 'application/pdf';
+          inp.style.display = 'none';
+          inp.addEventListener('change', function () {
+            const file = inp.files && inp.files[0];
+            inp.remove();
+            if (!file) {
+              reject(new Error('No blank PDF selected.'));
+              return;
+            }
+            file.arrayBuffer().then(function (buf) {
+              cachedBlankFormPdfBytes = buf;
+              resolve(buf);
+            }).catch(reject);
+          });
+          document.body.appendChild(inp);
+          showToast('Select your blank "Traffic Incident Form.pdf" template to fill.', 'info');
+          inp.click();
+        });
+      }
+
+      function safePdfText(str, maxLen) {
+        const clean = String(str || '').replace(/[^\x20-\x7E]/g, ' ').replace(/\s+/g, ' ').trim();
+        if (!maxLen || clean.length <= maxLen) return clean;
+        return clean.slice(0, Math.max(0, maxLen - 1)) + '.';
+      }
+
+      function extractMaldivesDateParts(acc) {
+        if (acc.localDateTime && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(acc.localDateTime)) {
+          const y = acc.localDateTime.slice(0, 4);
+          const m = acc.localDateTime.slice(5, 7);
+          const d = acc.localDateTime.slice(8, 10);
+          const hh = acc.localDateTime.slice(11, 13);
+          const mm = acc.localDateTime.slice(14, 16);
+          const dt = new Date(acc.localDateTime + ':00+05:00');
+          const weekday = !isNaN(dt.getTime())
+            ? dt.toLocaleDateString('en-US', { weekday: 'long', timeZone: 'Indian/Maldives' })
+            : '';
+          return { d: d, m: m, y: y, yy: y.slice(2, 4), hh: hh, mm: mm, weekday: weekday };
+        }
+        const dt = acc.createdAt ? new Date(acc.createdAt) : new Date();
+        const parts = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Indian/Maldives',
+          weekday: 'long',
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false
+        }).formatToParts(dt);
+        const map = {};
+        parts.forEach(function (p) { map[p.type] = p.value; });
+        const hr = map.hour === '24' ? '00' : map.hour;
+        return {
+          d: map.day || '01',
+          m: map.month || '01',
+          y: map.year || '2026',
+          yy: (map.year || '2026').slice(2, 4),
+          hh: hr || '00',
+          mm: map.minute || '00',
+          weekday: map.weekday || ''
+        };
+      }
+
+      async function downloadFilledAccidentPdf(acc) {
+        if (!acc) return;
+        if (typeof window.PDFLib === 'undefined') {
+          showToast('PDF library still loading. Please try again in a moment.', 'error');
+          return;
+        }
+        try {
+          const pdfBytes = await getBlankFormPdfBytes();
+          const { PDFDocument, StandardFonts, rgb } = window.PDFLib;
+          const pdfDoc = await PDFDocument.load(pdfBytes);
+          const fontReg = await pdfDoc.embedFont(StandardFonts.Helvetica);
+          const fontBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
+          const ink = rgb(0.06, 0.09, 0.16);
+          const pages = pdfDoc.getPages();
+
+          const drawText = function (page, text, x, y, size, bold) {
+            const val = safePdfText(text);
+            if (!page || !val) return;
+            page.drawText(val, { x: x, y: y, size: size || 9, font: bold ? fontBold : fontReg, color: ink });
+          };
+          const drawCentered = function (page, text, cx, y, size, bold) {
+            const val = safePdfText(text);
+            if (!page || !val) return;
+            const f = bold ? fontBold : fontReg;
+            const w = f.widthOfTextAtSize(val, size || 9);
+            page.drawText(val, { x: cx - w / 2, y: y, size: size || 9, font: f, color: ink });
+          };
+
+          // --- PAGE 1 ---
+          const p1 = pages[0];
+          if (p1) {
+            const dp = extractMaldivesDateParts(acc);
+            drawText(p1, 'REF: ' + (acc.id || ''), 56, 725, 9.5, true);
+
+            const hhmm = (dp.hh + dp.mm).slice(0, 4);
+            for (let i = 0; i < hhmm.length; i++) {
+              drawCentered(p1, hhmm[i], 278 + i * 15.5, 654, 10, true);
+            }
+            drawCentered(p1, dp.weekday, 301, 635, 8.5, false);
+            const ddmmyy = (dp.d + dp.m + dp.yy).slice(0, 6);
+            for (let i = 0; i < ddmmyy.length; i++) {
+              drawCentered(p1, ddmmyy[i], 370 + i * 16.1, 635, 10, true);
+            }
+
+            const locText = (acc.location || '') + (acc.street ? ' - ' + acc.street : '');
+            drawText(p1, safePdfText(locText, 85), 55, 613, 9.5, false);
+
+            if (acc.notes) {
+              drawText(p1, safePdfText(acc.notes, 95), 55, 423, 8.5, false);
+            }
+
+            const vehicles = Array.isArray(acc.vehicles) ? acc.vehicles : [];
+            const v1 = vehicles[0];
+            if (v1) {
+              drawText(p1, safePdfText(v1.reg, 16), 434, 380, 9.5, true);
+              drawText(p1, safePdfText(v1.model, 20), 335, 380, 9, false);
+              drawText(p1, safePdfText(v1.insurance, 28), 335, 347, 8.5, false);
+              const v1Flags = [v1.damage ? ('Dmg: ' + v1.damage) : '', v1.parked ? 'Parked' : '', v1.liable ? 'Liable' : '', v1.towed ? 'Towed' : ''].filter(Boolean).join(' | ');
+              drawText(p1, safePdfText(v1Flags, 40), 335, 309, 8, false);
+            }
+            const v2 = vehicles[1];
+            if (v2) {
+              drawText(p1, safePdfText(v2.reg, 16), 150, 380, 9.5, true);
+              drawText(p1, safePdfText(v2.model, 20), 52, 380, 9, false);
+              drawText(p1, safePdfText(v2.insurance, 28), 52, 347, 8.5, false);
+              const v2Flags = [v2.damage ? ('Dmg: ' + v2.damage) : '', v2.parked ? 'Parked' : '', v2.liable ? 'Liable' : '', v2.towed ? 'Towed' : ''].filter(Boolean).join(' | ');
+              drawText(p1, safePdfText(v2Flags, 40), 52, 309, 8, false);
+            }
+
+            if (acc.roadSurface === 'Dry') drawCentered(p1, '1', 232, 272, 11, true);
+            else if (acc.roadSurface === 'Wet') drawCentered(p1, '2', 232, 272, 11, true);
+
+            const ios = Array.isArray(acc.sceneIOs) && acc.sceneIOs.length ? acc.sceneIOs.join(', ') : '';
+            if (ios) drawText(p1, 'Service No: ' + safePdfText(ios, 36), 370, 84, 8.5, false);
+            drawText(p1, dp.d + '/' + dp.m + '/' + dp.y + ' ' + dp.hh + ':' + dp.mm, 46, 68, 8.5, false);
+          }
+
+          // --- HELPER FOR PERSON BLOCKS (Pages 2 & 3) ---
+          const drawPersonBlock = function (page, yOff, person) {
+            if (!page || !person) return;
+            const roleLabel = person.role ? (' (' + person.role + ')') : '';
+            drawText(page, safePdfText((person.name || '') + roleLabel, 26), 68, 797 + yOff, 8, true);
+            const gCode = person.gender === 'Male' ? 'M' : (person.gender === 'Female' ? 'F' : '');
+            if (gCode) drawText(page, gCode, 22, 797 + yOff, 8.5, true);
+            if (person.age) drawText(page, String(person.age), 495, 770 + yOff, 8.5, false);
+            if (person.phone) drawText(page, safePdfText(person.phone, 18), 210, 770 + yOff, 8.5, false);
+            if (person.address) drawText(page, safePdfText(person.address, 34), 340, 749 + yOff, 8.5, false);
+
+            const idStr = safePdfText(person.idCard || '').replace(/\s+/g, '');
+            if (idStr.length <= 8) {
+              for (let i = 0; i < idStr.length; i++) {
+                drawCentered(page, idStr[i], 354 + i * 20, 682 + yOff, 9.5, true);
+              }
+            } else {
+              drawText(page, idStr.slice(0, 16), 348, 682 + yOff, 8.5, true);
+            }
+
+            const licStr = safePdfText(person.licenseNo || '').replace(/\s+/g, '');
+            if (licStr.length <= 8) {
+              for (let i = 0; i < licStr.length; i++) {
+                drawCentered(page, licStr[i], 354 + i * 20, 661 + yOff, 9.5, true);
+              }
+            } else {
+              drawText(page, licStr.slice(0, 16), 348, 661 + yOff, 8.5, true);
+            }
+            if (person.licenseSeized) {
+              drawText(page, 'SEIZED', 112, 664 + yOff, 8, true);
+            }
+            if (person.injury) {
+              drawText(page, safePdfText(person.injury, 45), 45, 628 + yOff, 8.5, false);
+            }
+          };
+
+          const people = Array.isArray(acc.people) ? acc.people : [];
+          const p2 = pages[1];
+          if (p2) {
+            if (people[0]) drawPersonBlock(p2, 0, people[0]);
+            if (people[1]) drawPersonBlock(p2, -393, people[1]);
+          }
+
+          const p3 = pages[2];
+          if (p3) {
+            const vehicles = Array.isArray(acc.vehicles) ? acc.vehicles : [];
+            const v3 = vehicles[2];
+            if (v3) {
+              drawText(p3, safePdfText(v3.reg, 16), 434, 800, 9.5, true);
+              drawText(p3, safePdfText(v3.model, 20), 335, 800, 9, false);
+              drawText(p3, safePdfText(v3.insurance, 28), 335, 768, 8.5, false);
+            }
+            const v4 = vehicles[3];
+            if (v4) {
+              drawText(p3, safePdfText(v4.reg, 16), 150, 800, 9.5, true);
+              drawText(p3, safePdfText(v4.model, 20), 52, 800, 9, false);
+              drawText(p3, safePdfText(v4.insurance, 28), 52, 768, 8.5, false);
+            }
+            if (people[2]) drawPersonBlock(p3, -82, people[2]);
+            if (people[3]) drawPersonBlock(p3, -445, people[3]);
+          }
+
+          const outBytes = await pdfDoc.save();
+          const blob = new Blob([outBytes], { type: 'application/pdf' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = (acc.id || 'traffic-incident') + '_Traffic_Incident_Form.pdf';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+          showToast('Downloaded filled PDF for ' + (acc.id || 'case') + '.', 'success');
+        } catch (err) {
+          console.error('PDF fill failed:', err);
+          showToast('Could not generate PDF: ' + (err && err.message ? err.message : 'Unknown error'), 'error');
+        }
+      }
+
       // WhatsApp Share Modal logic
       const waModal = document.getElementById('whatsapp-share-modal');
       const waPreview = document.getElementById('wa-message-preview');
-      function openWhatsappModal(msg) {
+      function openWhatsappModal(msg, accObj) {
         if (!waModal || !waPreview) return;
+        currentModalCase = accObj || null;
         waPreview.value = msg || '';
         waModal.classList.remove('hidden');
         if (window.lucide) lucide.createIcons();
@@ -5090,14 +6260,25 @@
         window.open(url, '_blank', 'noopener,noreferrer');
       });
 
-      // Archive WhatsApp share button
+      document.getElementById('wa-download-pdf-btn').addEventListener('click', function () {
+        if (currentModalCase) downloadFilledAccidentPdf(currentModalCase);
+      });
+
+      // Archive PDF & WhatsApp share buttons
       document.getElementById('record-list').addEventListener('click', function (ev) {
+        const pdfBtn = ev.target.closest('.pdf-archive-btn');
+        if (pdfBtn) {
+          const id = pdfBtn.getAttribute('data-pdf-id');
+          const found = accidents.find(function (a) { return a.id === id; });
+          if (found) downloadFilledAccidentPdf(found);
+          return;
+        }
         const waBtn = ev.target.closest('.wa-archive-btn');
         if (!waBtn) return;
         const id = waBtn.getAttribute('data-wa-id');
         const found = accidents.find(function (a) { return a.id === id; });
         if (found) {
-          openWhatsappModal(found.whatsappMessage || buildWhatsappReportMessage(found));
+          openWhatsappModal(found.whatsappMessage || buildWhatsappReportMessage(found), found);
         }
       });
 
@@ -5211,7 +6392,7 @@
         coIoList = [];
         refreshSceneIoUI();
         resetFormRows();
-        openWhatsappModal(newCase.whatsappMessage);
+        openWhatsappModal(newCase.whatsappMessage, newCase);
         showToast('Case ' + newCase.id + ' recorded and synced to /ops.', 'success');
       });
 
