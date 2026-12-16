@@ -793,37 +793,31 @@
   <!-- VIEW 2B: /people (People Directory & Profiles)            -->
   <!-- ========================================================= -->
   <main id="view-people" class="hidden max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
-    <div style="--delay: 0ms;" class="ops-reveal flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-      <div>
-        <h1 class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">People Directory &amp; Profiles</h1>
-        <p class="text-sm text-slate-500 dark:text-slate-400">Search, inspect, and update profiles of drivers, passengers, and pedestrians across recorded incidents.</p>
-      </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <div class="relative min-w-[230px] flex-1 sm:flex-initial">
-          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-          <input id="people-search-input" type="text" placeholder="Search name, ID card, license, phone..." class="w-full sm:w-72 pl-9 pr-3 py-2 rounded-xl bg-white/90 dark:bg-[#12151C]/90 border border-slate-200/80 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+    <div style="--delay: 0ms;" class="ops-reveal">
+      <h1 class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">People Directory &amp; Profiles</h1>
+      <p class="text-sm text-slate-500 dark:text-slate-400">Search, inspect, and update profiles of drivers, passengers, and pedestrians across recorded incidents.</p>
+    </div>
+
+    <div style="--delay: 35ms;" class="ops-reveal relative w-full">
+      <div class="flex items-center gap-2 w-full">
+        <div class="relative flex-1">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input id="people-search-input" type="text" placeholder="Search name, ID card, license, phone..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/90 dark:bg-[#12151C]/90 border border-slate-200/80 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
         </div>
-        <select id="people-filter-select" class="px-3 py-2 rounded-xl text-xs font-semibold bg-white/90 dark:bg-[#12151C]/90 border border-slate-200/80 dark:border-white/[0.08] text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-500">
-          <option value="all">All Roles</option>
-          <option value="Driver">Drivers</option>
-          <option value="Passenger">Passengers</option>
-          <option value="Pedestrian">Pedestrians</option>
-          <option value="injured">Injured</option>
-          <option value="seized">License Seized</option>
-        </select>
-        <button id="people-remote-lookup-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-sky-500/10 hover:bg-sky-500/20 text-sky-600 dark:text-sky-400 border border-sky-500/30 transition-colors" title="Query Supabase by ID Card">
+        <button id="people-remote-lookup-btn" type="button" class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold bg-sky-500/10 hover:bg-sky-500/20 text-sky-600 dark:text-sky-400 border border-sky-500/30 transition-colors" title="Query Supabase by ID Card">
           <i data-lucide="cloud-download" class="w-4 h-4"></i>
           <span>Lookup ID</span>
         </button>
       </div>
+      <div id="people-search-suggestions" class="hidden mt-2 rounded-xl bg-white/95 dark:bg-[#12151C]/95 backdrop-blur-md border border-slate-200/80 dark:border-white/[0.08] divide-y divide-slate-200/70 dark:divide-white/[0.06] max-h-60 overflow-y-auto shadow-lg"></div>
     </div>
 
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-      <div style="--delay: 45ms;" class="ops-reveal bg-white/85 dark:bg-[#12151C]/85 border border-slate-200/80 dark:border-white/[0.08] rounded-xl p-4">
+      <div style="--delay: 65ms;" class="ops-reveal bg-white/85 dark:bg-[#12151C]/85 border border-slate-200/80 dark:border-white/[0.08] rounded-xl p-4">
         <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Profiles</div>
         <div id="people-stat-total" class="text-2xl font-bold font-mono text-slate-900 dark:text-white mt-1">0</div>
       </div>
-      <div style="--delay: 90ms;" class="ops-reveal bg-white/85 dark:bg-[#12151C]/85 border border-slate-200/80 dark:border-white/[0.08] rounded-xl p-4">
+      <div style="--delay: 100ms;" class="ops-reveal bg-white/85 dark:bg-[#12151C]/85 border border-slate-200/80 dark:border-white/[0.08] rounded-xl p-4">
         <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Drivers</div>
         <div id="people-stat-drivers" class="text-2xl font-bold font-mono text-sky-600 dark:text-sky-400 mt-1">0</div>
       </div>
@@ -831,25 +825,15 @@
         <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Injured</div>
         <div id="people-stat-injured" class="text-2xl font-bold font-mono text-amber-600 dark:text-amber-400 mt-1">0</div>
       </div>
-      <div style="--delay: 180ms;" class="ops-reveal bg-white/85 dark:bg-[#12151C]/85 border border-slate-200/80 dark:border-white/[0.08] rounded-xl p-4">
+      <div style="--delay: 170ms;" class="ops-reveal bg-white/85 dark:bg-[#12151C]/85 border border-slate-200/80 dark:border-white/[0.08] rounded-xl p-4">
         <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Licenses Seized</div>
         <div id="people-stat-seized" class="text-2xl font-bold font-mono text-rose-600 dark:text-rose-400 mt-1">0</div>
       </div>
     </div>
 
-    <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
-      <section style="--delay: 220ms;" class="ops-reveal xl:col-span-7 bg-white/85 dark:bg-[#12151C]/85 backdrop-blur-md border border-slate-200/80 dark:border-white/[0.08] rounded-xl overflow-hidden">
-        <div class="px-5 py-3.5 border-b border-slate-200/80 dark:border-white/[0.08] flex items-center justify-between">
-          <h2 class="text-sm font-bold text-slate-900 dark:text-white">Profiles</h2>
-          <span id="people-result-count" class="text-xs font-mono text-slate-500 dark:text-slate-400">0 shown</span>
-        </div>
-        <div id="people-list" class="divide-y divide-slate-200/70 dark:divide-white/[0.06] max-h-[70vh] overflow-y-auto"></div>
-      </section>
-
-      <section id="person-detail-panel" style="--delay: 265ms;" class="ops-reveal xl:col-span-5 xl:sticky xl:top-5 bg-white/85 dark:bg-[#12151C]/85 backdrop-blur-md border border-slate-200/80 dark:border-white/[0.08] rounded-xl p-5 space-y-4">
-        <div class="text-center py-10 text-sm text-slate-500 dark:text-slate-400">Select a person profile to view details, edit contact/license info, and inspect incident history.</div>
-      </section>
-    </div>
+    <section id="person-detail-panel" style="--delay: 210ms;" class="ops-reveal bg-white/85 dark:bg-[#12151C]/85 backdrop-blur-md border border-slate-200/80 dark:border-white/[0.08] rounded-xl p-5 space-y-4">
+      <div class="text-center py-10 text-sm text-slate-500 dark:text-slate-400">Search by ID card, name, or license number above to view and update a person's profile.</div>
+    </section>
   </main>
 
   <!-- ========================================================= -->
@@ -3157,6 +3141,63 @@
         return row;
       }
 
+      let remotePeopleTotalCount = null;
+      let remotePeopleTotalLoading = false;
+
+      async function fetchTotalDatabasePeopleCount(force) {
+        if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return null;
+        if (remotePeopleTotalLoading) return remotePeopleTotalCount;
+        if (!force && remotePeopleTotalCount !== null) return remotePeopleTotalCount;
+        remotePeopleTotalLoading = true;
+        const base = SUPABASE_URL.replace(/\/$/, '');
+        const headers = getSupabaseHeaders();
+        let countVal = null;
+        try {
+          const rpcRes = await fetch(base + '/rest/v1/rpc/count_people', {
+            method: 'POST',
+            headers: headers,
+            body: JSON.stringify({ p_unit_key: DEFAULT_SYNC_PIN })
+          });
+          if (rpcRes.ok) {
+            const data = await rpcRes.json();
+            if (typeof data === 'number' && isFinite(data)) countVal = data;
+            else if (data && typeof data.count === 'number') countVal = data.count;
+            else if (data && typeof data.total === 'number') countVal = data.total;
+            else if (Array.isArray(data) && data[0] != null) {
+              const first = data[0];
+              if (typeof first === 'number') countVal = first;
+              else if (typeof first.count === 'number') countVal = first.count;
+              else if (typeof first.total === 'number') countVal = first.total;
+            }
+          }
+          if (countVal === null) {
+            const tables = ['people', 'citizens'];
+            for (let i = 0; i < tables.length; i++) {
+              const tRes = await fetch(base + '/rest/v1/' + tables[i] + '?select=id_card&limit=1', {
+                method: 'GET',
+                headers: Object.assign({}, headers, { 'Prefer': 'count=exact' })
+              });
+              if (tRes.ok) {
+                const cr = tRes.headers.get('content-range') || '';
+                const m = cr.match(/\/(\d+)$/);
+                if (m) {
+                  countVal = parseInt(m[1], 10);
+                  break;
+                }
+              }
+            }
+          }
+          if (typeof countVal === 'number' && isFinite(countVal) && countVal >= 0) {
+            remotePeopleTotalCount = countVal;
+            const statTotal = document.getElementById('people-stat-total');
+            if (statTotal) statTotal.textContent = remotePeopleTotalCount.toLocaleString();
+          }
+        } catch (e) {} finally {
+          remotePeopleTotalLoading = false;
+        }
+        return remotePeopleTotalCount;
+      }
+
       async function upsertPersonToSupabase(person) {
         if (!person) return false;
         const cleanId = String(person.idCard || person.id_card || '').trim().toUpperCase();
@@ -5173,69 +5214,62 @@
       }
 
       function renderPeopleView() {
-        const listEl = document.getElementById('people-list');
-        if (!listEl) return;
+        const panelEl = document.getElementById('person-detail-panel');
+        if (!panelEl) return;
         const all = buildPeopleDirectory();
         const q = (document.getElementById('people-search-input') ? document.getElementById('people-search-input').value : '').trim().toLowerCase();
-        const filter = document.getElementById('people-filter-select') ? document.getElementById('people-filter-select').value : 'all';
+        const suggEl = document.getElementById('people-search-suggestions');
 
         const statTotal = document.getElementById('people-stat-total');
         const statDrivers = document.getElementById('people-stat-drivers');
         const statInjured = document.getElementById('people-stat-injured');
         const statSeized = document.getElementById('people-stat-seized');
-        if (statTotal) statTotal.textContent = all.length;
+        if (statTotal) {
+          statTotal.textContent = (remotePeopleTotalCount !== null ? Math.max(remotePeopleTotalCount, all.length) : all.length).toLocaleString();
+        }
+        if (typeof fetchTotalDatabasePeopleCount === 'function') {
+          fetchTotalDatabasePeopleCount(false);
+        }
         if (statDrivers) statDrivers.textContent = all.filter(function (p) { return p.roles.has('Driver'); }).length;
         if (statInjured) statInjured.textContent = all.filter(function (p) { return p.injuredCount > 0; }).length;
         if (statSeized) statSeized.textContent = all.filter(function (p) { return p.seizedCount > 0; }).length;
 
-        const filtered = all.filter(function (p) {
-          if (filter === 'Driver' && !p.roles.has('Driver')) return false;
-          if (filter === 'Passenger' && !p.roles.has('Passenger')) return false;
-          if (filter === 'Pedestrian' && !p.roles.has('Pedestrian')) return false;
-          if (filter === 'injured' && p.injuredCount === 0) return false;
-          if (filter === 'seized' && p.seizedCount === 0) return false;
-          if (!q) return true;
-          const hay = [p.name, p.idCard, p.licenseNo, p.phone, p.address].concat(p.incidents.map(function (i) { return i.acc.id + ' ' + i.vehicleReg; })).join(' ').toLowerCase();
-          return hay.indexOf(q) !== -1;
-        });
+        const filtered = q
+          ? all.filter(function (p) {
+              const hay = [p.name, p.idCard, p.licenseNo, p.phone, p.address].concat(p.incidents.map(function (i) { return i.acc.id + ' ' + i.vehicleReg; })).join(' ').toLowerCase();
+              return hay.indexOf(q) !== -1;
+            })
+          : all;
 
-        const countEl = document.getElementById('people-result-count');
-        if (countEl) countEl.textContent = filtered.length + ' shown';
+        if (suggEl) {
+          if (q && filtered.length > 1) {
+            suggEl.innerHTML = filtered.slice(0, 8).map(function (p) {
+              const isSel = p.key === selectedPersonKey;
+              return '<button type="button" data-person-key="' + escapeHtml(p.key) + '" class="w-full text-left px-4 py-2.5 flex items-center justify-between gap-3 transition-colors ' + (isSel ? 'bg-sky-500/10' : 'hover:bg-slate-50/80 dark:hover:bg-white/[0.03]') + '">' +
+                '<div class="flex items-center gap-2.5 min-w-0">' +
+                  '<div class="w-7 h-7 rounded-full bg-sky-600/15 text-sky-600 dark:text-sky-400 text-[11px] font-bold flex items-center justify-center shrink-0">' + escapeHtml(getInitials(p.name)) + '</div>' +
+                  '<div class="min-w-0">' +
+                    '<div class="text-xs font-semibold text-slate-900 dark:text-white truncate">' + escapeHtml(p.name) + '</div>' +
+                    '<div class="text-[11px] font-mono text-slate-500 dark:text-slate-400 truncate">' + [p.idCard || 'No ID', p.licenseNo ? ('Lic ' + p.licenseNo) : '', p.phone || ''].filter(Boolean).join(' · ') + '</div>' +
+                  '</div>' +
+                '</div>' +
+                '<span class="text-[11px] font-mono text-slate-400 shrink-0">' + p.incidents.length + (p.incidents.length === 1 ? ' case' : ' cases') + '</span>' +
+              '</button>';
+            }).join('');
+            suggEl.classList.remove('hidden');
+          } else {
+            suggEl.classList.add('hidden');
+            suggEl.innerHTML = '';
+          }
+        }
 
         if (!filtered.length) {
-          listEl.innerHTML = '<div class="p-8 text-center text-sm text-slate-500 dark:text-slate-400">No matching people found.</div>';
           renderPersonDetail(null);
           return;
         }
 
         let activeProf = filtered.find(function (p) { return p.key === selectedPersonKey; }) || filtered[0];
         selectedPersonKey = activeProf.key;
-
-        listEl.innerHTML = filtered.map(function (p) {
-          const isSel = p.key === selectedPersonKey;
-          const lastInc = p.incidents[0];
-          const lastDt = lastInc ? formatWhatsappDateTime(lastInc.acc.createdAt, lastInc.acc.localDateTime) : '';
-          return '<button type="button" data-person-key="' + escapeHtml(p.key) + '" class="w-full text-left px-5 py-3.5 flex items-center justify-between gap-3 transition-colors ' + (isSel ? 'bg-sky-500/10' : 'hover:bg-slate-50/80 dark:hover:bg-white/[0.03]') + '">' +
-            '<div class="flex items-center gap-3 min-w-0">' +
-              '<div class="w-9 h-9 rounded-full bg-sky-600/15 text-sky-600 dark:text-sky-400 text-xs font-bold flex items-center justify-center shrink-0">' + escapeHtml(getInitials(p.name)) + '</div>' +
-              '<div class="min-w-0">' +
-                '<div class="flex flex-wrap items-center gap-1.5">' +
-                  '<span class="text-sm font-semibold text-slate-900 dark:text-white truncate">' + escapeHtml(p.name) + '</span>' +
-                  (p.seizedCount > 0 ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-500/15 text-rose-500">SEIZED</span>' : '') +
-                  (p.injuredCount > 0 ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-500/15 text-amber-500">INJURED</span>' : '') +
-                '</div>' +
-                '<div class="text-xs text-slate-500 dark:text-slate-400 font-mono truncate">' +
-                  [p.idCard || 'No ID', p.licenseNo ? ('Lic ' + p.licenseNo) : '', p.phone || ''].filter(Boolean).join(' · ') +
-                '</div>' +
-              '</div>' +
-            '</div>' +
-            '<div class="text-right shrink-0">' +
-              '<div class="text-xs font-semibold text-slate-700 dark:text-slate-200">' + p.incidents.length + (p.incidents.length === 1 ? ' case' : ' cases') + '</div>' +
-              (lastDt ? '<div class="text-[11px] font-mono text-slate-400">' + escapeHtml(lastDt) + '</div>' : '') +
-            '</div>' +
-          '</button>';
-        }).join('');
-
         renderPersonDetail(activeProf);
       }
 
@@ -5380,18 +5414,17 @@
       }
 
       const peopleSearchInp = document.getElementById('people-search-input');
-      const peopleFilterSel = document.getElementById('people-filter-select');
-      const peopleListEl = document.getElementById('people-list');
+      const peopleSuggEl = document.getElementById('people-search-suggestions');
       const personDetailEl = document.getElementById('person-detail-panel');
       const peopleRemoteBtn = document.getElementById('people-remote-lookup-btn');
 
       if (peopleSearchInp) peopleSearchInp.addEventListener('input', renderPeopleView);
-      if (peopleFilterSel) peopleFilterSel.addEventListener('change', renderPeopleView);
-      if (peopleListEl) {
-        peopleListEl.addEventListener('click', function (ev) {
+      if (peopleSuggEl) {
+        peopleSuggEl.addEventListener('click', function (ev) {
           const btn = ev.target.closest('[data-person-key]');
           if (!btn) return;
           selectedPersonKey = btn.getAttribute('data-person-key');
+          peopleSuggEl.classList.add('hidden');
           renderPeopleView();
         });
       }
