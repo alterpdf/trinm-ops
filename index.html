@@ -246,6 +246,31 @@
     #login-overlay {
       transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
+    #accident-form input[type="text"]:not([readonly]),
+    #accident-form input[type="date"],
+    #accident-form textarea {
+      transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+    }
+    #accident-form input.field-valid,
+    #accident-form textarea.field-valid {
+      border-color: #10b981 !important;
+      background-color: rgba(16, 185, 129, 0.07) !important;
+    }
+    .dark #accident-form input.field-valid,
+    .dark #accident-form textarea.field-valid {
+      border-color: rgba(52, 211, 153, 0.58) !important;
+      background-color: rgba(16, 185, 129, 0.10) !important;
+    }
+    #accident-form input.field-invalid,
+    #accident-form textarea.field-invalid {
+      border-color: #f43f5e !important;
+      background-color: rgba(244, 63, 94, 0.06) !important;
+    }
+    .dark #accident-form input.field-invalid,
+    .dark #accident-form textarea.field-invalid {
+      border-color: rgba(251, 113, 133, 0.55) !important;
+      background-color: rgba(244, 63, 94, 0.09) !important;
+    }
     #login-overlay.login-fade-out {
       opacity: 0;
       pointer-events: none;
@@ -793,42 +818,33 @@
   <!-- VIEW 2B: /people (People Directory & Profiles)            -->
   <!-- ========================================================= -->
   <main id="view-people" class="hidden max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
-    <div style="--delay: 0ms;" class="ops-reveal">
-      <h1 class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">People Directory &amp; Profiles</h1>
-      <p class="text-sm text-slate-500 dark:text-slate-400">Search, inspect, and update profiles of drivers, passengers, and pedestrians across recorded incidents.</p>
+    <div style="--delay: 0ms;" class="ops-reveal bg-white/85 dark:bg-[#12151C]/85 backdrop-blur-md border border-slate-200/80 dark:border-white/[0.08] rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="min-w-0">
+        <h1 class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">People Directory &amp; Profiles</h1>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Search, inspect, and update profiles of drivers, passengers, and pedestrians across recorded incidents.</p>
+      </div>
+      <div class="shrink-0 sm:border-l sm:border-slate-200/80 sm:dark:border-white/[0.08] sm:pl-6 sm:text-right">
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Profiles</div>
+        <div id="people-stat-total" class="text-3xl font-extrabold font-mono text-slate-900 dark:text-white mt-0.5">0</div>
+      </div>
     </div>
 
-    <div style="--delay: 35ms;" class="ops-reveal relative w-full">
+    <div style="--delay: 50ms;" class="ops-reveal relative w-full">
       <div class="flex items-center gap-2 w-full">
         <div class="relative flex-1">
           <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
           <input id="people-search-input" type="text" placeholder="Search name, ID card, license, phone..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/90 dark:bg-[#12151C]/90 border border-slate-200/80 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
         </div>
+        <button id="people-advanced-search-btn" type="button" class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold bg-white/90 dark:bg-[#12151C]/90 hover:bg-slate-100 dark:hover:bg-white/[0.06] text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/[0.08] transition-colors">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+          <span>Advanced search</span>
+        </button>
         <button id="people-remote-lookup-btn" type="button" class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold bg-sky-500/10 hover:bg-sky-500/20 text-sky-600 dark:text-sky-400 border border-sky-500/30 transition-colors" title="Query Supabase by ID Card">
-          <i data-lucide="cloud-download" class="w-4 h-4"></i>
-          <span>Lookup ID</span>
+          <i data-lucide="search" class="w-4 h-4"></i>
+          <span>Search</span>
         </button>
       </div>
       <div id="people-search-suggestions" class="hidden mt-2 rounded-xl bg-white/95 dark:bg-[#12151C]/95 backdrop-blur-md border border-slate-200/80 dark:border-white/[0.08] divide-y divide-slate-200/70 dark:divide-white/[0.06] max-h-60 overflow-y-auto shadow-lg"></div>
-    </div>
-
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-      <div style="--delay: 65ms;" class="ops-reveal bg-white/85 dark:bg-[#12151C]/85 border border-slate-200/80 dark:border-white/[0.08] rounded-xl p-4">
-        <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Profiles</div>
-        <div id="people-stat-total" class="text-2xl font-bold font-mono text-slate-900 dark:text-white mt-1">0</div>
-      </div>
-      <div style="--delay: 100ms;" class="ops-reveal bg-white/85 dark:bg-[#12151C]/85 border border-slate-200/80 dark:border-white/[0.08] rounded-xl p-4">
-        <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Drivers</div>
-        <div id="people-stat-drivers" class="text-2xl font-bold font-mono text-sky-600 dark:text-sky-400 mt-1">0</div>
-      </div>
-      <div style="--delay: 135ms;" class="ops-reveal bg-white/85 dark:bg-[#12151C]/85 border border-slate-200/80 dark:border-white/[0.08] rounded-xl p-4">
-        <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Injured</div>
-        <div id="people-stat-injured" class="text-2xl font-bold font-mono text-amber-600 dark:text-amber-400 mt-1">0</div>
-      </div>
-      <div style="--delay: 170ms;" class="ops-reveal bg-white/85 dark:bg-[#12151C]/85 border border-slate-200/80 dark:border-white/[0.08] rounded-xl p-4">
-        <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Licenses Seized</div>
-        <div id="people-stat-seized" class="text-2xl font-bold font-mono text-rose-600 dark:text-rose-400 mt-1">0</div>
-      </div>
     </div>
 
     <section id="person-detail-panel" style="--delay: 210ms;" class="ops-reveal bg-white/85 dark:bg-[#12151C]/85 backdrop-blur-md border border-slate-200/80 dark:border-white/[0.08] rounded-xl p-5 space-y-4">
@@ -3063,6 +3079,7 @@
           dobEl.value = String(match.dob).trim().slice(0, 10);
         }
         renderLicenseMetaStrip(scope, match);
+        if (typeof refreshFormValidationStates === 'function') refreshFormValidationStates(scope);
         showToast('Auto-filled details for ' + cleanId + '.', 'success');
       }
 
@@ -3143,6 +3160,45 @@
 
       let remotePeopleTotalCount = null;
       let remotePeopleTotalLoading = false;
+      let peopleStatAnimFrame = null;
+      let peopleStatAnimCurrent = 0;
+      let peopleStatLastTarget = null;
+
+      function animatePeopleTotalCounter(targetValue) {
+        const el = document.getElementById('people-stat-total');
+        const target = Math.max(0, Math.round(Number(targetValue) || 0));
+        if (!el) return;
+        if (peopleStatLastTarget === target) return;
+        peopleStatLastTarget = target;
+        if (peopleStatAnimFrame) {
+          cancelAnimationFrame(peopleStatAnimFrame);
+          peopleStatAnimFrame = null;
+        }
+        const startVal = peopleStatAnimCurrent;
+        if (startVal === target) {
+          el.textContent = target.toLocaleString();
+          return;
+        }
+        const diff = Math.abs(target - startVal);
+        const duration = diff <= 15 ? Math.max(320, diff * 75) : 850;
+        const startTime = performance.now();
+        function step(now) {
+          const elapsed = now - startTime;
+          const t = Math.min(1, elapsed / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          const current = Math.round(startVal + (target - startVal) * eased);
+          peopleStatAnimCurrent = current;
+          el.textContent = current.toLocaleString();
+          if (t < 1) {
+            peopleStatAnimFrame = requestAnimationFrame(step);
+          } else {
+            peopleStatAnimCurrent = target;
+            el.textContent = target.toLocaleString();
+            peopleStatAnimFrame = null;
+          }
+        }
+        peopleStatAnimFrame = requestAnimationFrame(step);
+      }
 
       async function fetchTotalDatabasePeopleCount(force) {
         if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return null;
@@ -3189,8 +3245,7 @@
           }
           if (typeof countVal === 'number' && isFinite(countVal) && countVal >= 0) {
             remotePeopleTotalCount = countVal;
-            const statTotal = document.getElementById('people-stat-total');
-            if (statTotal) statTotal.textContent = remotePeopleTotalCount.toLocaleString();
+            animatePeopleTotalCounter(remotePeopleTotalCount);
           }
         } catch (e) {} finally {
           remotePeopleTotalLoading = false;
@@ -3395,11 +3450,12 @@
         container.innerHTML = '';
         const svg = d3.select(container)
           .append('svg')
-          .attr('width', w)
-          .attr('height', h)
           .attr('viewBox', '0 0 ' + w + ' ' + h)
+          .attr('preserveAspectRatio', 'xMidYMid meet')
           .attr('class', shouldAnimate ? 'map-animate-in' : null)
-          .style('display', 'block');
+          .style('display', 'block')
+          .style('width', '100%')
+          .style('height', '100%');
 
         const mapStyle = options.mode === 'ops' ? currentMapStyle : 'hollow';
         const defs = svg.append('defs');
@@ -3719,6 +3775,8 @@
           if (sideSearch) sideSearch.className = 'sb-btn w-full h-10 flex items-center rounded-xl text-xs font-semibold bg-sky-500/15 text-sky-600 dark:text-sky-400 transition-colors';
           if (sidePeople) sidePeople.className = activeSubCls;
           if (sideTvBtn) sideTvBtn.classList.add('hidden');
+          peopleStatLastTarget = null;
+          peopleStatAnimCurrent = 0;
           if (typeof renderPeopleView === 'function') renderPeopleView();
         } else if (currentRoute === 'vehicles') {
           if (vehiclesView) vehiclesView.classList.remove('hidden');
@@ -4827,7 +4885,14 @@
               '</div>' +
               '<div>' +
                 '<label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">Insurance Details</label>' +
-                '<input type="text" class="v-ins w-full px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs" placeholder="e.g., Allied - Valid" />' +
+                '<select class="v-ins w-full px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs">' +
+                  '<option value="Not Insured">Not Insured</option>' +
+                  '<option value="Allied Insurance">Allied Insurance</option>' +
+                  '<option value="Amana Takaful">Amana Takaful</option>' +
+                  '<option value="Ceylinco Insurance">Ceylinco Insurance</option>' +
+                  '<option value="Dhivehi Insurance">Dhivehi Insurance</option>' +
+                  '<option value="Solarelle Insurance">Solarelle Insurance</option>' +
+                '</select>' +
               '</div>' +
             '</div>' +
 
@@ -5053,7 +5118,7 @@
         const panel = document.getElementById('person-detail-panel');
         if (!panel) return;
         if (!prof) {
-          panel.innerHTML = '<div class="text-center py-10 text-sm text-slate-500 dark:text-slate-400">Select a person profile to view details, edit contact/license info, and inspect incident history.</div>';
+          panel.innerHTML = '<div class="text-center py-10 text-sm text-slate-500 dark:text-slate-400">Search by ID card, name, or license number above to view a person\'s profile and incident history.</div>';
           return;
         }
         const roleBadges = prof.rolesList.map(function (r) {
@@ -5110,19 +5175,18 @@
             '</div>' +
             (prof.idCard ? '<button id="pd-sync-db-btn" type="button" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-sky-500/10 hover:bg-sky-500/20 text-sky-600 dark:text-sky-400 border border-sky-500/25 transition-colors" title="Refresh from Supabase"><i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i><span>Sync DB</span></button>' : '') +
           '</div>' +
-          '<form id="person-detail-form" class="space-y-3">' +
-            '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">' +
-              '<div><label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Full Name</label><input id="pd-name" type="text" value="' + escapeHtml(prof.name) + '" class="w-full px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs text-slate-900 dark:text-white" /></div>' +
-              '<div><label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">ID Card / Passport</label><input id="pd-id" type="text" value="' + escapeHtml(prof.idCard) + '" class="w-full px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-900 dark:text-white" /></div>' +
-              '<div><label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Phone</label><input id="pd-phone" type="text" value="' + escapeHtml(prof.phone) + '" class="w-full px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-900 dark:text-white" /></div>' +
-              '<div><label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">License No</label><input id="pd-license" type="text" value="' + escapeHtml(prof.licenseNo) + '" class="w-full px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-900 dark:text-white" /></div>' +
-              '<div><label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Date of Birth' + (prof.ageGroup ? ' <span class="text-sky-500">(' + escapeHtml(prof.ageGroup) + ')</span>' : '') + '</label><input id="pd-dob" type="date" value="' + escapeHtml(prof.dob) + '" class="w-full px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-900 dark:text-white" /></div>' +
-              '<div><label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Gender</label><select id="pd-gender" class="w-full px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs text-slate-900 dark:text-white"><option value="">--</option><option value="Male"' + (prof.gender === 'Male' ? ' selected' : '') + '>Male</option><option value="Female"' + (prof.gender === 'Female' ? ' selected' : '') + '>Female</option></select></div>' +
+          '<div class="space-y-3">' +
+            '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">' +
+              '<div class="p-2.5 rounded-lg bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.06]"><div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Full Name</div><div class="text-xs font-semibold text-slate-900 dark:text-white mt-0.5">' + escapeHtml(prof.name || '--') + '</div></div>' +
+              '<div class="p-2.5 rounded-lg bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.06]"><div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">ID Card / Passport</div><div class="text-xs font-mono font-semibold text-slate-900 dark:text-white mt-0.5">' + escapeHtml(prof.idCard || '--') + '</div></div>' +
+              '<div class="p-2.5 rounded-lg bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.06]"><div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Phone</div><div class="text-xs font-mono text-slate-900 dark:text-white mt-0.5">' + escapeHtml(prof.phone || '--') + '</div></div>' +
+              '<div class="p-2.5 rounded-lg bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.06]"><div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">License No</div><div class="text-xs font-mono font-semibold text-slate-900 dark:text-white mt-0.5">' + escapeHtml(prof.licenseNo || '--') + '</div></div>' +
+              '<div class="p-2.5 rounded-lg bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.06]"><div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Date of Birth</div><div class="text-xs font-mono text-slate-900 dark:text-white mt-0.5">' + escapeHtml(prof.dob || '--') + (prof.ageGroup ? ' <span class="text-sky-500">(' + escapeHtml(prof.ageGroup) + ')</span>' : '') + '</div></div>' +
+              '<div class="p-2.5 rounded-lg bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.06]"><div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Gender</div><div class="text-xs text-slate-900 dark:text-white mt-0.5">' + escapeHtml(prof.gender || '--') + '</div></div>' +
             '</div>' +
-            '<div><label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Address</label><input id="pd-address" type="text" value="' + escapeHtml(prof.address) + '" class="w-full px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs text-slate-900 dark:text-white" /></div>' +
+            (prof.address ? '<div class="p-2.5 rounded-lg bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.06]"><div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Address</div><div class="text-xs text-slate-900 dark:text-white mt-0.5">' + escapeHtml(prof.address) + '</div></div>' : '') +
             licMetaHtml +
-            '<div class="flex justify-end"><button type="submit" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white transition-colors"><i data-lucide="save" class="w-3.5 h-3.5"></i><span>Save Profile</span></button></div>' +
-          '</form>' +
+          '</div>' +
           '<div class="pt-3 border-t border-slate-200/80 dark:border-white/[0.08] space-y-2">' +
             '<h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Incident History (' + prof.incidents.length + ')</h4>' +
             '<div class="space-y-2 max-h-60 overflow-y-auto pr-1">' + incHtml + '</div>' +
@@ -5144,72 +5208,7 @@
           });
         }
 
-        const form = document.getElementById('person-detail-form');
-        if (form) {
-          form.addEventListener('submit', async function (ev) {
-            ev.preventDefault();
-            const dobVal = document.getElementById('pd-dob').value;
-            const updated = {
-              name: document.getElementById('pd-name').value.trim(),
-              idCard: document.getElementById('pd-id').value.trim().toUpperCase(),
-              phone: document.getElementById('pd-phone').value.trim(),
-              licenseNo: document.getElementById('pd-license').value.trim().toUpperCase(),
-              license: document.getElementById('pd-license').value.trim().toUpperCase(),
-              dob: dobVal,
-              ageGroup: dobVal ? computeAgeGroupFromDob(dobVal) : prof.ageGroup,
-              gender: document.getElementById('pd-gender').value,
-              address: document.getElementById('pd-address').value.trim()
-            };
-            let changed = false;
-            accidents.forEach(function (acc) {
-              (acc.subjects || []).forEach(function (s) {
-                const list = [];
-                if (s.type === 'Vehicle') {
-                  if (s.driver) list.push(s.driver);
-                  if (Array.isArray(s.passengers)) s.passengers.forEach(function (px) { list.push(px); });
-                } else if (s.type === 'Pedestrian' && s.person) {
-                  list.push(s.person);
-                }
-                list.forEach(function (p) {
-                  if (getPersonProfileKey(p) === prof.key) {
-                    if (updated.name) p.name = updated.name;
-                    if (updated.idCard) p.idCard = updated.idCard;
-                    p.phone = updated.phone;
-                    p.license = updated.licenseNo;
-                    p.licenseNo = updated.licenseNo;
-                    p.dob = updated.dob;
-                    p.ageGroup = updated.ageGroup;
-                    p.gender = updated.gender;
-                    p.address = updated.address;
-                    changed = true;
-                  }
-                });
-              });
-              if (Array.isArray(acc.people)) {
-                acc.people.forEach(function (p) {
-                  if (getPersonProfileKey(p) === prof.key) {
-                    if (updated.name) p.name = updated.name;
-                    if (updated.idCard) p.idCard = updated.idCard;
-                    p.phone = updated.phone;
-                    p.license = updated.licenseNo;
-                    p.licenseNo = updated.licenseNo;
-                    p.dob = updated.dob;
-                    p.ageGroup = updated.ageGroup;
-                    p.gender = updated.gender;
-                    p.address = updated.address;
-                    changed = true;
-                  }
-                });
-              }
-            });
-            if (changed) saveAccidents();
-            if (typeof cachePersonRecord === 'function') cachePersonRecord(updated);
-            if (typeof upsertPersonToSupabase === 'function') await upsertPersonToSupabase(updated);
-            selectedPersonKey = getPersonProfileKey(updated);
-            showToast('Updated & synced profile for ' + (updated.name || updated.idCard) + '.', 'success');
-            renderPeopleView();
-          });
-        }
+
         if (window.lucide) lucide.createIcons();
       }
 
@@ -5220,19 +5219,11 @@
         const q = (document.getElementById('people-search-input') ? document.getElementById('people-search-input').value : '').trim().toLowerCase();
         const suggEl = document.getElementById('people-search-suggestions');
 
-        const statTotal = document.getElementById('people-stat-total');
-        const statDrivers = document.getElementById('people-stat-drivers');
-        const statInjured = document.getElementById('people-stat-injured');
-        const statSeized = document.getElementById('people-stat-seized');
-        if (statTotal) {
-          statTotal.textContent = (remotePeopleTotalCount !== null ? Math.max(remotePeopleTotalCount, all.length) : all.length).toLocaleString();
-        }
+        const targetTotal = remotePeopleTotalCount !== null ? Math.max(remotePeopleTotalCount, all.length) : all.length;
+        animatePeopleTotalCounter(targetTotal);
         if (typeof fetchTotalDatabasePeopleCount === 'function') {
           fetchTotalDatabasePeopleCount(false);
         }
-        if (statDrivers) statDrivers.textContent = all.filter(function (p) { return p.roles.has('Driver'); }).length;
-        if (statInjured) statInjured.textContent = all.filter(function (p) { return p.injuredCount > 0; }).length;
-        if (statSeized) statSeized.textContent = all.filter(function (p) { return p.seizedCount > 0; }).length;
 
         const filtered = q
           ? all.filter(function (p) {
@@ -5459,7 +5450,7 @@
           }
         } finally {
           if (peopleRemoteBtn) peopleRemoteBtn.disabled = false;
-          if (labelSpan) labelSpan.textContent = 'Lookup ID';
+          if (labelSpan) labelSpan.textContent = 'Search';
         }
       }
 
@@ -5532,7 +5523,6 @@
           if (!wasExpanded) {
             document.body.classList.add('sidebar-expanded');
             requestAnimationFrame(function () { setSearchSubmenuOpen(true); });
-            setTimeout(function () { if (typeof renderMaps === 'function') renderMaps(); }, 280);
           } else {
             const isOpen = sideSearchSubmenu && sideSearchSubmenu.classList.contains('is-open');
             setSearchSubmenuOpen(!isOpen);
@@ -5560,7 +5550,6 @@
       if (sidebarLogoBtn) {
         sidebarLogoBtn.addEventListener('click', function () {
           document.body.classList.toggle('sidebar-expanded');
-          setTimeout(function () { if (typeof renderMaps === 'function') renderMaps(); }, 280);
         });
       }
       if (sidebarUserBtn) {
@@ -6331,6 +6320,50 @@
 
       document.getElementById('f-datetime').value = getCurrentMaldivesDateTimeInput();
       refreshSceneIoUI();
+
+      function isRecorderFieldValid(el) {
+        if (!el || el.readOnly || el.disabled) return null;
+        if (el.tagName === 'SELECT' || el.type === 'checkbox' || el.type === 'radio' || el.type === 'hidden') return null;
+        const val = String(el.value || '').trim();
+        if (!val) return null;
+        if (el.id === 'f-datetime') {
+          return !!parseMaldivesDateTimeInput(val);
+        }
+        if (el.id === 'f-co-io-input') return null;
+        if (el.classList.contains('p-id')) return val.length >= 5;
+        if (el.classList.contains('p-phone')) return val.replace(/\D/g, '').length >= 7;
+        if (el.classList.contains('p-license')) return val.length >= 4;
+        if (el.classList.contains('v-reg')) return val.length >= 2;
+        if (el.classList.contains('p-dob')) return /^\d{4}-\d{2}-\d{2}$/.test(val);
+        return val.length >= 2;
+      }
+
+      function updateFieldValidationState(el) {
+        if (!el || !el.classList) return;
+        const state = isRecorderFieldValid(el);
+        el.classList.remove('field-valid', 'field-invalid');
+        if (state === true) el.classList.add('field-valid');
+        else if (state === false) el.classList.add('field-invalid');
+      }
+
+      function refreshFormValidationStates(root) {
+        const scope = root || document.getElementById('accident-form');
+        if (!scope) return;
+        scope.querySelectorAll('input, textarea').forEach(updateFieldValidationState);
+      }
+
+      const accidentFormEl = document.getElementById('accident-form');
+      if (accidentFormEl) {
+        accidentFormEl.addEventListener('input', function (ev) {
+          updateFieldValidationState(ev.target);
+        });
+        accidentFormEl.addEventListener('change', function (ev) {
+          updateFieldValidationState(ev.target);
+        });
+        accidentFormEl.addEventListener('reset', function () {
+          setTimeout(function () { refreshFormValidationStates(accidentFormEl); }, 0);
+        });
+      }
 
       document.getElementById('accident-form').addEventListener('submit', function (ev) {
         ev.preventDefault();
