@@ -22,7 +22,6 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -1066,10 +1065,6 @@
       </div>
       <div class="px-5 py-3.5 border-t border-slate-200 dark:border-white/[0.08] flex flex-wrap items-center justify-end gap-2 bg-slate-50/60 dark:bg-slate-900/40">
         <button id="wa-modal-cancel" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">Close</button>
-        <button id="wa-download-pdf-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white transition-colors">
-          <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
-          <span>Download PDF</span>
-        </button>
         <button id="wa-copy-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 transition-colors">
           <i data-lucide="copy" class="w-3.5 h-3.5"></i>
           <span>Copy Message</span>
@@ -4268,9 +4263,6 @@
               (acc.notes ? '<p class="text-xs text-slate-500 dark:text-slate-400 italic">' + escapeHtml(acc.notes) + '</p>' : '') +
             '</div>' +
             '<div class="flex items-center gap-1 shrink-0 self-end sm:self-start">' +
-              '<button type="button" data-pdf-id="' + escapeHtml(acc.id) + '" class="pdf-archive-btn p-1.5 rounded-lg text-sky-600 dark:text-sky-400 hover:bg-sky-500/10 transition-colors" title="Download Filled PDF Form">' +
-                '<i data-lucide="file-down" class="w-4 h-4"></i>' +
-              '</button>' +
               '<button type="button" data-wa-id="' + escapeHtml(acc.id) + '" class="wa-archive-btn p-1.5 rounded-lg text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/10 transition-colors" title="Share WhatsApp Report">' +
                 '<i data-lucide="message-square-share" class="w-4 h-4"></i>' +
               '</button>' +
@@ -5137,7 +5129,6 @@
                   '<div class="text-xs text-slate-700 dark:text-slate-200">' + escapeHtml(item.role) + (item.vehicleReg ? ' · <span class="font-mono font-semibold">' + escapeHtml(item.vehicleReg) + '</span>' : '') + ' · ' + escapeHtml(item.injury) + '</div>' +
                   '<div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">' + escapeHtml(item.acc.location + (item.acc.street ? ' — ' + item.acc.street : '')) + '</div>' +
                 '</div>' +
-                '<button type="button" data-pd-pdf="' + escapeHtml(item.acc.id) + '" class="shrink-0 p-1.5 rounded-lg text-sky-600 dark:text-sky-400 hover:bg-sky-500/10 transition-colors" title="Download Filled PDF"><i data-lucide="file-down" class="w-4 h-4"></i></button>' +
               '</div>';
             }).join('')
           : '<div class="text-xs text-slate-500 dark:text-slate-400 py-2">Cached profile (no recorded incidents yet).</div>';
@@ -5325,7 +5316,6 @@
               '<div class="text-xs text-slate-700 dark:text-slate-200">Driver: ' + escapeHtml(item.driverName) + ' · Damage: ' + escapeHtml(item.vehicle.damage || 'None') + '</div>' +
               '<div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">' + escapeHtml(item.acc.location + (item.acc.street ? ' — ' + item.acc.street : '')) + '</div>' +
             '</div>' +
-            '<button type="button" data-vd-pdf="' + escapeHtml(item.acc.id) + '" class="shrink-0 p-1.5 rounded-lg text-sky-600 dark:text-sky-400 hover:bg-sky-500/10 transition-colors" title="Download Filled PDF"><i data-lucide="file-down" class="w-4 h-4"></i></button>' +
           '</div>';
         }).join('');
 
@@ -5419,14 +5409,6 @@
           renderPeopleView();
         });
       }
-      if (personDetailEl) {
-        personDetailEl.addEventListener('click', function (ev) {
-          const pdfBtn = ev.target.closest('[data-pd-pdf]');
-          if (!pdfBtn) return;
-          const acc = accidents.find(function (a) { return a.id === pdfBtn.getAttribute('data-pd-pdf'); });
-          if (acc) downloadFilledAccidentPdf(acc);
-        });
-      }
       async function runPeopleRemoteLookup() {
         const q = (peopleSearchInp ? peopleSearchInp.value : '').trim().toUpperCase();
         if (!q) {
@@ -5479,14 +5461,6 @@
           if (!btn) return;
           selectedVehicleKey = btn.getAttribute('data-vehicle-reg');
           renderVehiclesView();
-        });
-      }
-      if (vehicleDetailEl) {
-        vehicleDetailEl.addEventListener('click', function (ev) {
-          const pdfBtn = ev.target.closest('[data-vd-pdf]');
-          if (!pdfBtn) return;
-          const acc = accidents.find(function (a) { return a.id === pdfBtn.getAttribute('data-vd-pdf'); });
-          if (acc) downloadFilledAccidentPdf(acc);
         });
       }
 
@@ -6012,243 +5986,7 @@
         }
       });
 
-      // =========================================================
-      // BLANK PDF FORM FILLER (pdf-lib)
-      // =========================================================
-      let cachedBlankFormPdfBytes = null;
       let currentModalCase = null;
-
-      async function getBlankFormPdfBytes() {
-        if (cachedBlankFormPdfBytes) return cachedBlankFormPdfBytes;
-        try {
-          const res = await fetch('./Traffic%20Incident%20Form.pdf', { cache: 'no-cache' });
-          if (res.ok) {
-            cachedBlankFormPdfBytes = await res.arrayBuffer();
-            return cachedBlankFormPdfBytes;
-          }
-        } catch (e) {}
-        return await new Promise(function (resolve, reject) {
-          const inp = document.createElement('input');
-          inp.type = 'file';
-          inp.accept = 'application/pdf';
-          inp.style.display = 'none';
-          inp.addEventListener('change', function () {
-            const file = inp.files && inp.files[0];
-            inp.remove();
-            if (!file) {
-              reject(new Error('No blank PDF selected.'));
-              return;
-            }
-            file.arrayBuffer().then(function (buf) {
-              cachedBlankFormPdfBytes = buf;
-              resolve(buf);
-            }).catch(reject);
-          });
-          document.body.appendChild(inp);
-          showToast('Select your blank "Traffic Incident Form.pdf" template to fill.', 'info');
-          inp.click();
-        });
-      }
-
-      function safePdfText(str, maxLen) {
-        const clean = String(str || '').replace(/[^\x20-\x7E]/g, ' ').replace(/\s+/g, ' ').trim();
-        if (!maxLen || clean.length <= maxLen) return clean;
-        return clean.slice(0, Math.max(0, maxLen - 1)) + '.';
-      }
-
-      function extractMaldivesDateParts(acc) {
-        if (acc.localDateTime && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(acc.localDateTime)) {
-          const y = acc.localDateTime.slice(0, 4);
-          const m = acc.localDateTime.slice(5, 7);
-          const d = acc.localDateTime.slice(8, 10);
-          const hh = acc.localDateTime.slice(11, 13);
-          const mm = acc.localDateTime.slice(14, 16);
-          const dt = new Date(acc.localDateTime + ':00+05:00');
-          const weekday = !isNaN(dt.getTime())
-            ? dt.toLocaleDateString('en-US', { weekday: 'long', timeZone: 'Indian/Maldives' })
-            : '';
-          return { d: d, m: m, y: y, yy: y.slice(2, 4), hh: hh, mm: mm, weekday: weekday };
-        }
-        const dt = acc.createdAt ? new Date(acc.createdAt) : new Date();
-        const parts = new Intl.DateTimeFormat('en-GB', {
-          timeZone: 'Indian/Maldives',
-          weekday: 'long',
-          day: '2-digit',
-          month: '2-digit',
-          year: 'numeric',
-          hour: '2-digit',
-          minute: '2-digit',
-          hour12: false
-        }).formatToParts(dt);
-        const map = {};
-        parts.forEach(function (p) { map[p.type] = p.value; });
-        const hr = map.hour === '24' ? '00' : map.hour;
-        return {
-          d: map.day || '01',
-          m: map.month || '01',
-          y: map.year || '2026',
-          yy: (map.year || '2026').slice(2, 4),
-          hh: hr || '00',
-          mm: map.minute || '00',
-          weekday: map.weekday || ''
-        };
-      }
-
-      async function downloadFilledAccidentPdf(acc) {
-        if (!acc) return;
-        if (typeof window.PDFLib === 'undefined') {
-          showToast('PDF library still loading. Please try again in a moment.', 'error');
-          return;
-        }
-        try {
-          const pdfBytes = await getBlankFormPdfBytes();
-          const { PDFDocument, StandardFonts, rgb } = window.PDFLib;
-          const pdfDoc = await PDFDocument.load(pdfBytes);
-          const fontReg = await pdfDoc.embedFont(StandardFonts.Helvetica);
-          const fontBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
-          const ink = rgb(0.06, 0.09, 0.16);
-          const pages = pdfDoc.getPages();
-
-          const drawText = function (page, text, x, y, size, bold) {
-            const val = safePdfText(text);
-            if (!page || !val) return;
-            page.drawText(val, { x: x, y: y, size: size || 9, font: bold ? fontBold : fontReg, color: ink });
-          };
-          const drawCentered = function (page, text, cx, y, size, bold) {
-            const val = safePdfText(text);
-            if (!page || !val) return;
-            const f = bold ? fontBold : fontReg;
-            const w = f.widthOfTextAtSize(val, size || 9);
-            page.drawText(val, { x: cx - w / 2, y: y, size: size || 9, font: f, color: ink });
-          };
-
-          // --- PAGE 1 ---
-          const p1 = pages[0];
-          if (p1) {
-            const dp = extractMaldivesDateParts(acc);
-            drawText(p1, 'REF: ' + (acc.id || ''), 56, 725, 9.5, true);
-
-            const hhmm = (dp.hh + dp.mm).slice(0, 4);
-            for (let i = 0; i < hhmm.length; i++) {
-              drawCentered(p1, hhmm[i], 278 + i * 15.5, 654, 10, true);
-            }
-            drawCentered(p1, dp.weekday, 301, 635, 8.5, false);
-            const ddmmyy = (dp.d + dp.m + dp.yy).slice(0, 6);
-            for (let i = 0; i < ddmmyy.length; i++) {
-              drawCentered(p1, ddmmyy[i], 370 + i * 16.1, 635, 10, true);
-            }
-
-            const locText = (acc.location || '') + (acc.street ? ' - ' + acc.street : '');
-            drawText(p1, safePdfText(locText, 85), 55, 613, 9.5, false);
-
-            if (acc.notes) {
-              drawText(p1, safePdfText(acc.notes, 95), 55, 423, 8.5, false);
-            }
-
-            const vehicles = Array.isArray(acc.vehicles) ? acc.vehicles : [];
-            const v1 = vehicles[0];
-            if (v1) {
-              drawText(p1, safePdfText(v1.reg, 16), 434, 380, 9.5, true);
-              drawText(p1, safePdfText(v1.model, 20), 335, 380, 9, false);
-              drawText(p1, safePdfText(v1.insurance, 28), 335, 347, 8.5, false);
-              const v1Flags = [v1.damage ? ('Dmg: ' + v1.damage) : '', v1.parked ? 'Parked' : '', v1.liable ? 'Liable' : '', v1.towed ? 'Towed' : ''].filter(Boolean).join(' | ');
-              drawText(p1, safePdfText(v1Flags, 40), 335, 309, 8, false);
-            }
-            const v2 = vehicles[1];
-            if (v2) {
-              drawText(p1, safePdfText(v2.reg, 16), 150, 380, 9.5, true);
-              drawText(p1, safePdfText(v2.model, 20), 52, 380, 9, false);
-              drawText(p1, safePdfText(v2.insurance, 28), 52, 347, 8.5, false);
-              const v2Flags = [v2.damage ? ('Dmg: ' + v2.damage) : '', v2.parked ? 'Parked' : '', v2.liable ? 'Liable' : '', v2.towed ? 'Towed' : ''].filter(Boolean).join(' | ');
-              drawText(p1, safePdfText(v2Flags, 40), 52, 309, 8, false);
-            }
-
-            if (acc.roadSurface === 'Dry') drawCentered(p1, '1', 232, 272, 11, true);
-            else if (acc.roadSurface === 'Wet') drawCentered(p1, '2', 232, 272, 11, true);
-
-            const ios = Array.isArray(acc.sceneIOs) && acc.sceneIOs.length ? acc.sceneIOs.join(', ') : '';
-            if (ios) drawText(p1, 'Service No: ' + safePdfText(ios, 36), 370, 84, 8.5, false);
-            drawText(p1, dp.d + '/' + dp.m + '/' + dp.y + ' ' + dp.hh + ':' + dp.mm, 46, 68, 8.5, false);
-          }
-
-          // --- HELPER FOR PERSON BLOCKS (Pages 2 & 3) ---
-          const drawPersonBlock = function (page, yOff, person) {
-            if (!page || !person) return;
-            const roleLabel = person.role ? (' (' + person.role + ')') : '';
-            drawText(page, safePdfText((person.name || '') + roleLabel, 26), 68, 797 + yOff, 8, true);
-            const gCode = person.gender === 'Male' ? 'M' : (person.gender === 'Female' ? 'F' : '');
-            if (gCode) drawText(page, gCode, 22, 797 + yOff, 8.5, true);
-            if (person.age) drawText(page, String(person.age), 495, 770 + yOff, 8.5, false);
-            if (person.phone) drawText(page, safePdfText(person.phone, 18), 210, 770 + yOff, 8.5, false);
-            if (person.address) drawText(page, safePdfText(person.address, 34), 340, 749 + yOff, 8.5, false);
-
-            const idStr = safePdfText(person.idCard || '').replace(/\s+/g, '');
-            if (idStr.length <= 8) {
-              for (let i = 0; i < idStr.length; i++) {
-                drawCentered(page, idStr[i], 354 + i * 20, 682 + yOff, 9.5, true);
-              }
-            } else {
-              drawText(page, idStr.slice(0, 16), 348, 682 + yOff, 8.5, true);
-            }
-
-            const licStr = safePdfText(person.licenseNo || '').replace(/\s+/g, '');
-            if (licStr.length <= 8) {
-              for (let i = 0; i < licStr.length; i++) {
-                drawCentered(page, licStr[i], 354 + i * 20, 661 + yOff, 9.5, true);
-              }
-            } else {
-              drawText(page, licStr.slice(0, 16), 348, 661 + yOff, 8.5, true);
-            }
-            if (person.licenseSeized) {
-              drawText(page, 'SEIZED', 112, 664 + yOff, 8, true);
-            }
-            if (person.injury) {
-              drawText(page, safePdfText(person.injury, 45), 45, 628 + yOff, 8.5, false);
-            }
-          };
-
-          const people = Array.isArray(acc.people) ? acc.people : [];
-          const p2 = pages[1];
-          if (p2) {
-            if (people[0]) drawPersonBlock(p2, 0, people[0]);
-            if (people[1]) drawPersonBlock(p2, -393, people[1]);
-          }
-
-          const p3 = pages[2];
-          if (p3) {
-            const vehicles = Array.isArray(acc.vehicles) ? acc.vehicles : [];
-            const v3 = vehicles[2];
-            if (v3) {
-              drawText(p3, safePdfText(v3.reg, 16), 434, 800, 9.5, true);
-              drawText(p3, safePdfText(v3.model, 20), 335, 800, 9, false);
-              drawText(p3, safePdfText(v3.insurance, 28), 335, 768, 8.5, false);
-            }
-            const v4 = vehicles[3];
-            if (v4) {
-              drawText(p3, safePdfText(v4.reg, 16), 150, 800, 9.5, true);
-              drawText(p3, safePdfText(v4.model, 20), 52, 800, 9, false);
-              drawText(p3, safePdfText(v4.insurance, 28), 52, 768, 8.5, false);
-            }
-            if (people[2]) drawPersonBlock(p3, -82, people[2]);
-            if (people[3]) drawPersonBlock(p3, -445, people[3]);
-          }
-
-          const outBytes = await pdfDoc.save();
-          const blob = new Blob([outBytes], { type: 'application/pdf' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = (acc.id || 'traffic-incident') + '_Traffic_Incident_Form.pdf';
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
-          showToast('Downloaded filled PDF for ' + (acc.id || 'case') + '.', 'success');
-        } catch (err) {
-          console.error('PDF fill failed:', err);
-          showToast('Could not generate PDF: ' + (err && err.message ? err.message : 'Unknown error'), 'error');
-        }
-      }
 
       // WhatsApp Share Modal logic
       const waModal = document.getElementById('whatsapp-share-modal');
@@ -6282,19 +6020,8 @@
         window.open(url, '_blank', 'noopener,noreferrer');
       });
 
-      document.getElementById('wa-download-pdf-btn').addEventListener('click', function () {
-        if (currentModalCase) downloadFilledAccidentPdf(currentModalCase);
-      });
-
-      // Archive PDF & WhatsApp share buttons
+      // Archive WhatsApp share buttons
       document.getElementById('record-list').addEventListener('click', function (ev) {
-        const pdfBtn = ev.target.closest('.pdf-archive-btn');
-        if (pdfBtn) {
-          const id = pdfBtn.getAttribute('data-pdf-id');
-          const found = accidents.find(function (a) { return a.id === id; });
-          if (found) downloadFilledAccidentPdf(found);
-          return;
-        }
         const waBtn = ev.target.closest('.wa-archive-btn');
         if (!waBtn) return;
         const id = waBtn.getAttribute('data-wa-id');
